@@ -81,6 +81,7 @@ nav{padding:12px 0;flex:1}
 .badge-im{background:#dbeafe;color:#1d4ed8}
 .badge-psych{background:#f3e8ff;color:#7c3aed}
 .badge-both{background:#d1fae5;color:#065f46}
+.badge-rheum{background:#ffedd5;color:#9a3412}
 /* MAIN */
 #main{margin-left:220px;flex:1;padding:28px 32px;min-height:100vh}
 .page{display:none}
@@ -288,6 +289,18 @@ body[data-specialty="Psych"] #study-filter{display:none}
 /* Settings/controls that only make sense when BOTH subjects are in play. */
 body[data-specialty="IM"]    .only-both,
 body[data-specialty="Psych"] .only-both{display:none!important}
+/* ── RHEUMATOLOGY MODE (v5.9 beta) ─────────────────────────────────────
+   A separate card collection on the ABIM Rheumatology blueprint. IM/Psych
+   pages, pickers and panels are hidden; .only-rheum shows only in this mode. */
+body:not([data-specialty="Rheum"]) .only-rheum{display:none!important}
+body[data-specialty="Rheum"] .only-im,
+body[data-specialty="Rheum"] .only-psych,
+body[data-specialty="Rheum"] .only-both,
+body[data-specialty="Rheum"] .not-rheum,
+body[data-specialty="Rheum"] #study-filter,
+body[data-specialty="Rheum"] #browser-subject,
+body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
+.beta-pill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
 /* ── STUDY TIMER + WHAT'S NEW (v5.8) ─────────────────────────────────── */
 #dash-timer{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #dbe3ec;border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;box-shadow:var(--card-shadow)}
 #dash-timer .tm-ring{width:52px;height:52px;flex:none}
@@ -445,7 +458,7 @@ body[data-specialty="Psych"] .only-both{display:none!important}
 <div id="sidebar">
   <div id="sidebar-logo">
     <h1>MedBoard Prep</h1>
-    <p>IM &amp; Psychiatry Boards</p>
+    <p><span class="not-rheum">IM &amp; Psychiatry Boards</span><span class="only-rheum">Rheumatology Boards · beta</span></p>
   </div>
   <nav>
     <div class="nav-item active" onclick="navigate('dashboard')"><span class="nav-icon">📊</span><span>Dashboard</span></div>
@@ -483,7 +496,7 @@ body[data-specialty="Psych"] .only-both{display:none!important}
   <div class="page-header" style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
     <div style="flex:0 1 auto">
       <h2 id="greeting">Good morning</h2>
-      <p>Track your board prep progress across Internal Medicine and Psychiatry</p>
+      <p id="dash-subtitle">Track your board prep progress across Internal Medicine and Psychiatry</p>
     </div>
     <div id="dash-wire" title="Your aviary" style="flex:1 1 180px;min-width:150px;height:74px;align-self:stretch;overflow:visible"></div>
   </div>
@@ -512,7 +525,7 @@ body[data-specialty="Psych"] .only-both{display:none!important}
   <div class="grid-2" style="margin-bottom:16px">
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <div style="font-weight:700;color:var(--navy)">Due Today by Subject</div>
+        <div style="font-weight:700;color:var(--navy)" id="due-title">Due Today by Subject</div>
         <button class="btn-primary" style="padding:7px 14px;font-size:12px" onclick="navigate('study')">Study Now</button>
       </div>
       <div id="due-breakdown"></div>
@@ -945,7 +958,7 @@ NOTES:
           <tbody>
             <tr><td><code>front</code></td><td>Yes</td><td>Question text</td></tr>
             <tr><td><code>back</code></td><td>Yes</td><td>Answer text</td></tr>
-            <tr><td><code>subject</code></td><td>Yes</td><td>IM, Psych, or Both</td></tr>
+            <tr><td><code>subject</code></td><td>Yes</td><td>IM, Psych, or Both (ignored in Rheumatology mode — every card is Rheum)</td></tr>
             <tr><td><code>content_area</code></td><td>Yes</td><td>ABIM or ABPN category name (see lists below)</td></tr>
             <tr><td><code>tags</code></td><td>No</td><td>Comma-separated tag list</td></tr>
           </tbody>
@@ -967,10 +980,11 @@ front,back,subject,content_area,tags<br>
 
 <!-- ANALYTICS -->
 <div id="page-analytics" class="page">
-  <div class="page-header"><h2>Analytics</h2><p>Performance by ABIM &amp; ABPN content areas</p></div>
+  <div class="page-header"><h2>Analytics</h2><p id="analytics-sub">Performance by ABIM &amp; ABPN content areas</p></div>
   <div class="tab-row">
     <button class="tab-btn active only-im" id="tab-abim" onclick="switchTab('analytics','abim',this)">ABIM (Internal Medicine)</button>
     <button class="tab-btn only-psych" id="tab-abpn" onclick="switchTab('analytics','abpn',this)">ABPN (Psychiatry)</button>
+    <button class="tab-btn only-rheum" id="tab-rheum" onclick="switchTab('analytics','rheum',this)">ABIM Rheumatology</button>
     <button class="tab-btn" onclick="switchTab('analytics','trends',this)">Trends</button>
   </div>
   <div id="analytics-tab-abim" class="tab-content active">
@@ -993,6 +1007,17 @@ front,back,subject,content_area,tags<br>
       <span><span class="legend-dot" style="background:#f3f4f6"></span>no cards</span>
     </div>
     <div class="category-grid" id="abpn-grid"></div>
+  </div>
+  <div id="analytics-tab-rheum" class="tab-content">
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:#d1fae5"></span>≥80% command (strong)</span>
+      <span><span class="legend-dot" style="background:#dbeafe"></span>60–79% (solid)</span>
+      <span><span class="legend-dot" style="background:#fef3c7"></span>40–59% (needs work)</span>
+      <span><span class="legend-dot" style="background:#fee2e2"></span>&lt;40% (weak)</span>
+      <span><span class="legend-dot" style="background:#f3f4f6"></span>no cards</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">The 13 content areas of the <strong>ABIM Rheumatology Certification Exam blueprint</strong> (January 2026), ordered by exam weight. Big number = your <strong>command</strong> of the area: accuracy, scaled by how much of the area is mature.</p>
+    <div class="category-grid" id="rheum-grid"></div>
   </div>
   <div id="analytics-tab-trends" class="tab-content">
     <div class="panel" id="retention-panel" style="margin-bottom:16px">
@@ -1290,13 +1315,17 @@ front,back,subject,content_area,tags<br>
     </div>
     <div class="panel settings-section">
       <h3>Specialty</h3>
-      <div class="setting-row">
+      <div class="setting-row" id="row-specialty-select">
         <div><div class="setting-label">Training program</div><div class="setting-desc">Categorical residents can hide the other specialty entirely — its board-exam pages (ITE &amp; MKSAP for IM, PRITE for Psych), content areas, analytics and exam dates. Nothing is deleted; switch back anytime.</div></div>
         <select id="set-specialty" onchange="saveSpecialty(this.value)" style="padding:6px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px">
           <option value="both">Med-Psych (both)</option>
           <option value="IM">Internal Medicine only</option>
           <option value="Psych">Psychiatry only</option>
         </select>
+      </div>
+      <div class="setting-row" id="row-rheum-beta">
+        <div><div class="setting-label">Rheumatology mode <span class="beta-pill">BETA</span></div><div class="setting-desc" id="rheum-beta-desc">For rheumatology fellows. Switches MedBoard to the ABIM Rheumatology blueprint with its own card collection. Your Internal Medicine and Psychiatry cards, reviews and progress are kept and come back when you switch back.</div></div>
+        <button class="btn-secondary" id="rheum-beta-btn" onclick="toggleRheumMode()" style="white-space:nowrap">Turn on</button>
       </div>
     </div>
     <div class="panel settings-section">
@@ -1428,14 +1457,14 @@ front,back,subject,content_area,tags<br>
         <button class="btn-secondary" onclick="exportAllCSV()">Export CSV</button>
       </div>
       <div class="setting-row">
-        <div><div class="setting-label">Reset all data</div><div class="setting-desc" style="color:#dc2626">Permanently delete all cards and progress</div></div>
+        <div><div class="setting-label">Reset all data</div><div class="setting-desc" id="reset-desc" style="color:#dc2626">Permanently delete all cards and progress</div></div>
         <button class="btn-danger" onclick="confirmReset()">Reset</button>
       </div>
     </div>
     <div class="panel">
       <h3 style="margin-bottom:12px">About</h3>
       <p style="font-size:13px;color:var(--muted);line-height:1.7">
-        Content areas sourced from the official <strong>ABIM Internal Medicine Certification Exam Blueprint</strong> (January 2026) and <strong>ABPN Psychiatry Certification Content Specifications</strong> (September 2025). Spaced repetition uses <strong>FSRS-5</strong> (default parameters trained on ~700M Anki reviews) with classic SM-2 selectable above. Cards reviewed under SM-2 migrate automatically on their next review — no progress is lost when switching.
+        Content areas sourced from the official <strong>ABIM Internal Medicine Certification Exam Blueprint</strong> (January 2026) and <strong>ABPN Psychiatry Certification Content Specifications</strong> (September 2025). Rheumatology mode (beta) uses the <strong>ABIM Rheumatology Certification Exam Blueprint</strong> (January 2026). Spaced repetition uses <strong>FSRS-5</strong> (default parameters trained on ~700M Anki reviews) with classic SM-2 selectable above. Cards reviewed under SM-2 migrate automatically on their next review — no progress is lost when switching.
       </p>
     </div>
   </div>
@@ -1668,6 +1697,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
     <div class="grid-2">
       <div class="setting-row only-im"><div><div class="setting-label">ABIM (Internal Medicine)</div><div class="setting-desc">Set your IM board date</div></div><input type="date" id="exam-date-IM" onchange="saveExamDate('IM',this.value)" style="padding:6px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px"></div>
       <div class="setting-row only-psych"><div><div class="setting-label">ABPN (Psychiatry)</div><div class="setting-desc">Set your Psych board / PRITE date</div></div><input type="date" id="exam-date-Psych" onchange="saveExamDate('Psych',this.value)" style="padding:6px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px"></div>
+      <div class="setting-row only-rheum"><div><div class="setting-label">ABIM Rheumatology board exam</div><div class="setting-desc">Set your certification exam date (ABIM lists Nov 10, 2027 — confirm on abim.org)</div></div><input type="date" id="exam-date-Rheum" onchange="saveExamDate('Rheum',this.value)" style="padding:6px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px"></div>
     </div>
     <div id="exam-cap-note" style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55"></div>
   </div>
@@ -1682,7 +1712,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 
   <div id="readiness-body"></div>
 
-  <div class="panel" style="margin-top:20px">
+  <div class="panel not-rheum" style="margin-top:20px">
     <div style="font-weight:700;color:var(--navy);margin-bottom:4px">🧩 Tested-Topic Coverage</div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Whether your current cards cover the specific topics you were tested on and missed, pulled from your ITE &amp; MKSAP educational objectives. A topic counts as covered if any card in your deck addresses it. Gaps are real tested content you have no card for.</div>
     <div id="coverage-body"></div>
@@ -1991,8 +2021,8 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 // ═══════════════════════════════════════════════════════════
 // Bump this on every release. The sidebar renders from it, and it re-checks
 // for an optional sw.js after an update. The other copy lives in sw.js (CACHE).
-const APP_VERSION='5.8';
-const APP_UPDATED='2026-11-23';   // shown in the sidebar so users can see which build they have
+const APP_VERSION='5.9';
+const APP_UPDATED='2026-12-08';   // shown in the sidebar so users can see which build they have
 
 const ABIM_CATEGORIES = [
   {name:'Cardiovascular Disease',pct:14},
@@ -2043,6 +2073,72 @@ const ABPN_CATEGORIES = [
 ];
 
 const ALL_CATEGORIES = [...ABIM_CATEGORIES.map(c=>c.name), ...ABPN_CATEGORIES.map(c=>c.name)];
+
+// v5.9 (beta): ABIM Rheumatology Certification Exam blueprint, January 2026.
+// The 13 top-level categories and their share of a typical exam (sums to 100).
+const RHEUM_CATEGORIES = [
+  {name:'Other Rheumatic & Connective Tissue Disorders',pct:16.5},
+  {name:'Rheumatoid Arthritis',pct:13},
+  {name:'Lupus Erythematosus',pct:9},
+  {name:'Nonrheumatic Systemic Disorders',pct:9},
+  {name:'Vasculitides',pct:8.5},
+  {name:'Basic & Clinical Sciences',pct:7},
+  {name:'Nonarticular & Regional MSK Disorders',pct:7},
+  {name:'Spondyloarthritis',pct:6.5},
+  {name:'Infections & Related Arthritides',pct:6},
+  {name:'Metabolic Bone Disease',pct:5.5},
+  {name:'Crystal-induced Arthropathies',pct:5},
+  {name:'Osteoarthritis & Related Disorders',pct:5},
+  {name:'Miscellaneous (Rheum)',pct:2},
+];
+const RHEUM_BLUEPRINT_LABEL='ABIM Rheumatology Certification Exam blueprint (January 2026)';
+// Largest category weight per subject — the priority score scales exam weight
+// against it. IM and Psych keep the 14 they have always used.
+const SUBJECT_MAX_PCT={IM:14, Psych:14, Rheum:16.5};
+
+// ── Subject helpers (v5.9) ──────────────────────────────────────────────
+function isRheumMode(){ return currentSpecialty()==='Rheum'; }
+function categoriesForSubject(subject){
+  if(subject==='Rheum') return RHEUM_CATEGORIES;
+  if(subject==='Psych') return ABPN_CATEGORIES;
+  if(subject==='IM') return ABIM_CATEGORIES;
+  return [...ABIM_CATEGORIES,...ABPN_CATEGORIES];
+}
+// Category groups offered in pickers for the current specialty mode.
+function modeCategoryGroups(){
+  const sp=currentSpecialty(), g=[];
+  if(sp==='Rheum') return [{label:'ABIM Rheumatology',cats:RHEUM_CATEGORIES}];
+  if(sp!=='Psych') g.push({label:'ABIM (Internal Medicine)',cats:ABIM_CATEGORIES});
+  if(sp!=='IM')    g.push({label:'ABPN (Psychiatry)',cats:ABPN_CATEGORIES});
+  return g;
+}
+function modeCategoryNames(){ return isRheumMode()?RHEUM_CATEGORIES.map(c=>c.name):ALL_CATEGORIES; }
+function allCategories(){ return [...ABIM_CATEGORIES,...ABPN_CATEGORIES,...RHEUM_CATEGORIES]; }
+// Subject a content area belongs to, or `fallback` if it is in no list.
+function subjectOfArea(area, fallback){
+  if(RHEUM_CATEGORIES.some(c=>c.name===area)) return 'Rheum';
+  if(ABIM_CATEGORIES.some(c=>c.name===area)) return 'IM';
+  if(ABPN_CATEGORIES.some(c=>c.name===area)) return 'Psych';
+  return fallback;
+}
+// Subject to give a card whose area was just set by hand or by the classifier.
+// Rheumatology mode holds only Rheum cards, whatever the area.
+function subjectForAreaChange(area){
+  if(isRheumMode()) return 'Rheum';
+  return ABIM_CATEGORIES.some(k=>k.name===area)?'IM':'Psych';
+}
+const SUBJECT_INFO={
+  IM:{label:'Internal Medicine', short:'IM', col:'#2d6a9f'},
+  Psych:{label:'Psychiatry', short:'Psych', col:'#7c3aed'},
+  Rheum:{label:'Rheumatology', short:'Rheum', col:'#c2410c'},
+};
+// Subjects whose exam dates/readiness apply in the current mode.
+function modeExamSubjects(){
+  const sp=currentSpecialty();
+  if(sp==='Rheum') return ['Rheum'];
+  if(sp==='IM'||sp==='Psych') return [sp];
+  return ['IM','Psych'];
+}
 
 // ═══════════════════════════════════════════════════════════
 // AUTO-CATEGORIZATION
@@ -2144,6 +2240,45 @@ for(const [cat,extra] of Object.entries(CATEGORY_KEYWORDS_EXTRA)){
   CATEGORY_KEYWORDS[cat]=base.concat(extra.filter(k=>!seen.has(k)));
 }
 
+// v5.9 (beta): keyword signatures for the 13 ABIM Rheumatology categories.
+// Used only when a card's subject is Rheum, so they never touch IM/Psych
+// sorting. Drug names live in Basic & Clinical Sciences (pharmacology) unless
+// the drug is used almost only for one disease; a card that also names its
+// disease still lands with the disease, because disease phrases score higher.
+const RHEUM_KEYWORDS = {
+  'Rheumatoid Arthritis':['rheumatoid arthritis','rheumatoid','rheumatoid factor','anti-ccp','anti ccp','anticitrullinated','anti-citrullinated','citrullinated','felty','felty syndrome','rheumatoid nodule','caplan','atlantoaxial','atlantoaxial subluxation','cervical myelopathy','cricoarytenoid','palindromic rheumatism','seronegative polyarthritis','seronegative inflammatory','inflammatory polyarthritis','swan neck','swan-neck','boutonniere','ulnar deviation','metacarpophalangeal','das28','cdai','sdai','treat to target','treat-to-target','early ra','large granular lymphocyte','rheumatoid vasculitis','marginal erosions','juxta-articular','periarticular osteopenia','difficult-to-treat'],
+  'Lupus Erythematosus':['lupus','systemic lupus erythematosus','lupus nephritis','anti-dsdna','anti dsdna','dsdna','double-stranded dna','anti-smith','anti-sm','anti-histone','antihistone','drug-induced lupus','cutaneous lupus','discoid','discoid lupus','subacute cutaneous','malar rash','neonatal lupus','congenital heart block','libman-sacks','neuropsychiatric lupus','lupus pregnancy','sledai','sledai-2k','belimumab','anifrolumab','voclosporin','hypocomplementemia','low complement','serositis','lupus pneumonitis','shrinking lung','procainamide','hydralazine'],
+  'Vasculitides':['vasculitis','vasculitides','giant cell arteritis','temporal arteritis','temporal artery','temporal artery biopsy','jaw claudication','takayasu','takayasu arteritis','polyarteritis nodosa','polyarteritis','kawasaki','anca','anca-associated','granulomatosis with polyangiitis','granulomatosis','wegener','microscopic polyangiitis','eosinophilic granulomatosis','churg','churg-strauss','pr3','pr3-anca','mpo','mpo-anca','proteinase 3','myeloperoxidase','iga vasculitis','henoch','henoch-schonlein','cryoglobulinemia','cryoglobulinemic','cryoglobulin','behcet','behçet','cogan','urticarial vasculitis','hypocomplementemic urticarial','cutaneous small vessel','leukocytoclastic','leukocytoclastic vasculitis','primary angiitis','cns vasculitis','buerger','thromboangiitis','avacopan','alveolar hemorrhage','pulmonary-renal','pauci-immune','aortitis','large vessel','large-vessel','medium vessel','medium-vessel','small vessel','small-vessel','single-organ'],
+  'Spondyloarthritis':['spondyloarthritis','spondyloarthropathy','axial spondyloarthritis','ankylosing spondylitis','ankylosing','nonradiographic','non-radiographic','sacroiliitis','sacroiliac','hla-b27','hla b27','b27','enthesitis','enthesopathy','dactylitis','sausage digit','psoriatic arthritis','psoriatic','psoriasis','caspar','asas','basdai','asdas','reactive arthritis','reiter','keratoderma blennorrhagicum','circinate balanitis','enteropathic','enteropathic arthritis','ibd-associated arthritis','inflammatory back pain','bamboo spine','syndesmophyte','romanus','anterior uveitis','pencil-in-cup','arthritis mutilans','sapho','secukinumab','ixekizumab','bimekizumab','il-17','il-17a','apremilast','guselkumab','risankizumab','ustekinumab'],
+  'Crystal-induced Arthropathies':['gout','gouty','gouty arthritis','tophus','tophi','tophaceous','urate','uric acid','serum urate','hyperuricemia','monosodium urate','negatively birefringent','negative birefringence','needle-shaped','allopurinol','febuxostat','probenecid','pegloticase','colchicine','urate-lowering','urate lowering','podagra','pseudogout','cppd','calcium pyrophosphate','chondrocalcinosis','positively birefringent','positive birefringence','rhomboid','basic calcium phosphate','hydroxyapatite','milwaukee shoulder','calcific tendinitis','calcific tendinopathy','calcific periarthritis','hla-b*5801','hla-b5801','double contour','dual-energy ct','lesch-nyhan','hgprt','flare prophylaxis'],
+  'Osteoarthritis & Related Disorders':['osteoarthritis','degenerative joint','heberden','bouchard','erosive osteoarthritis','erosive hand','gull-wing','gull wing','first cmc','carpometacarpal','joint space narrowing','subchondral sclerosis','osteophyte','subchondral cyst','diffuse idiopathic skeletal hyperostosis','forestier','hypertrophic osteoarthropathy','clubbing','digital clubbing','periostitis','osteonecrosis','avascular necrosis','bone infarct','pigmented villonodular','pvns','tenosynovial giant cell','chondrosarcoma','osteosarcoma','osteoid osteoma','bone tumor','enchondroma','synovial chondromatosis','knee osteoarthritis','hip osteoarthritis','hand osteoarthritis','total knee','total hip','arthroplasty','viscosupplementation','hyaluronic acid'],
+  'Metabolic Bone Disease':['osteoporosis','osteopenia','low bone mass','bone mineral density','bmd','dxa','dexa','t-score','z-score','frax','fragility fracture','vertebral fracture','vertebral compression fracture','hip fracture','bisphosphonate','alendronate','risedronate','ibandronate','zoledronic','zoledronate','denosumab','romosozumab','teriparatide','abaloparatide','raloxifene','atypical femoral fracture','osteonecrosis of the jaw','glucocorticoid-induced osteoporosis','paget','paget disease','paget\'s disease','osteitis deformans','osteomalacia','rickets','vitamin d deficiency','renal osteodystrophy','ckd-mbd','renal bone disease','tumor-induced osteomalacia','fgf23','fgf-23','hypophosphatasia','hypophosphatemic','x-linked hypophosphatemia','looser zones','pseudofracture','bone turnover markers','drug holiday'],
+  'Infections & Related Arthritides':['septic arthritis','infectious arthritis','bacterial arthritis','nongonococcal','gonococcal','disseminated gonococcal','gonorrhea','neisseria','staphylococcus aureus','staph aureus','mrsa','prosthetic joint infection','periprosthetic','osteomyelitis','discitis','vertebral osteomyelitis','lyme','lyme arthritis','borrelia','erythema migrans','syphilis','treponema','parvovirus','parvovirus b19','hepatitis b arthritis','hepatitis c arthritis','hiv-associated','chikungunya','rubella','tuberculous','pott','mycobacterial','fungal arthritis','sporotrichosis','coccidioidomycosis','whipple','tropheryma','brucella','brucellosis','rheumatic fever','acute rheumatic fever','post-streptococcal','poststreptococcal','jones criteria','antistreptolysin','synovial fluid culture'],
+  'Other Rheumatic & Connective Tissue Disorders':['systemic sclerosis','scleroderma','diffuse cutaneous','limited cutaneous','crest','sclerodactyly','calcinosis','digital ulcer','scleroderma renal crisis','renal crisis','anti-scl-70','scl-70','anti-topoisomerase','topoisomerase','anticentromere','anti-centromere','rna polymerase iii','anti-rna polymerase','nailfold capillaroscopy','capillaroscopy','modified rodnan','rodnan','morphea','eosinophilic fasciitis','nephrogenic systemic fibrosis','scleredema','scleromyxedema','raynaud','raynaud phenomenon','myositis','inflammatory myopathy','idiopathic inflammatory myopathy','dermatomyositis','polymyositis','inclusion body myositis','necrotizing myopathy','immune-mediated necrotizing','anti-hmgcr','hmgcr','anti-srp','anti-jo-1','jo-1','antisynthetase','anti-synthetase','mechanic\'s hands','mechanics hands','anti-mda5','mda5','anti-tif1','tif1-gamma','anti-nxp2','anti-mi-2','gottron','heliotrope','shawl sign','creatine kinase','aldolase','muscle biopsy','sjogren','sjögren','sicca','xerostomia','keratoconjunctivitis sicca','schirmer','anti-ro','anti-la','ssa','ssb','parotid','minor salivary gland','antiphospholipid','antiphospholipid syndrome','lupus anticoagulant','anticardiolipin','beta-2 glycoprotein','beta2 glycoprotein','catastrophic antiphospholipid','livedo','livedo reticularis','still disease','still\'s disease','adult-onset still','adult onset still','macrophage activation','macrophage activation syndrome','hemophagocytic','familial mediterranean fever','periodic fever','autoinflammatory','cryopyrin','mevalonate','hyper-igd','schnitzler','vexas','anakinra','canakinumab','rilonacept','juvenile idiopathic arthritis','systemic jia','oligoarticular','juvenile dermatomyositis','pediatric','sarcoidosis','sarcoid','lofgren','löfgren','relapsing polychondritis','polychondritis','igg4','igg4-related','mixed connective tissue','anti-u1 rnp','u1 rnp','u1-rnp','undifferentiated connective tissue','overlap syndrome','erythema nodosum','pyoderma gangrenosum','sweet syndrome','panniculitis','retroperitoneal fibrosis','polymyalgia rheumatica','rs3pe'],
+  'Nonrheumatic Systemic Disorders':['paraneoplastic','malignancy-associated','multiple myeloma','myeloma','amyloidosis','amyloid','lymphoma','leukemia','immune checkpoint','checkpoint inhibitor','immune-related adverse','pembrolizumab','nivolumab','ipilimumab','graft-versus-host','sickle cell','hemophilia','hemarthrosis','hemochromatosis','iron overload','wilson disease','ochronosis','alkaptonuria','acromegaly','hypothyroidism','hyperthyroidism','thyroid','diabetic cheiroarthropathy','cheiroarthropathy','limited joint mobility','diabetes','diabetic','dupuytren','charcot joint','neuropathic arthropathy','gaucher','fabry','hyperlipoproteinemia','xanthoma','multicentric reticulohistiocytosis','ehlers-danlos','ehlers danlos','marfan','osteogenesis imperfecta','joint hypermobility','hypermobility','pseudoxanthoma','immunodeficiency','common variable immunodeficiency','complement deficiency','hypogammaglobulinemia','hiv','celiac','calciphylaxis','oxalosis','dialysis-related amyloid','beta-2 microglobulin','erdheim-chester','histiocytosis','castleman','hereditary','inborn error'],
+  'Nonarticular & Regional MSK Disorders':['fibromyalgia','widespread pain','chronic widespread pain','nociplastic','central sensitization','myofascial','complex regional pain','reflex sympathetic dystrophy','carpal tunnel','cubital tunnel','tarsal tunnel','entrapment neuropathy','radiculopathy','sciatica','spinal stenosis','lumbar spinal stenosis','low back pain','back pain','neck pain','cervical radiculopathy','rotator cuff','subacromial','impingement','adhesive capsulitis','frozen shoulder','bicipital','lateral epicondylitis','medial epicondylitis','tennis elbow','olecranon bursitis','de quervain','trigger finger','stenosing tenosynovitis','ganglion','trochanteric bursitis','greater trochanteric pain','gluteal tendinopathy','pes anserine','anserine bursitis','prepatellar bursitis','baker cyst','popliteal cyst','meniscal','meniscus','patellofemoral','iliotibial','plantar fasciitis','achilles tendinopathy','morton neuroma','thoracic outlet','spondylolisthesis','spondylolysis','compartment syndrome','stress fracture','costochondritis','tietze','tendinopathy','bursitis','tendinitis','tendonitis','shoulder pain','knee pain','hip pain','heel pain','wrist pain'],
+  'Basic & Clinical Sciences':['immunology','cytokine','interleukin','il-6','il-1','tnf','tumor necrosis factor','type i interferon','interferon','complement','t cell','b cell','t-cell','b-cell','hla','mhc','autoantibody','innate immunity','adaptive immunity','toll-like','inflammasome','th17','regulatory t','immune complex','pathogenesis','mechanism of action','pharmacology','pharmacokinetics','drug interaction','adverse effect','toxicity','methotrexate','leflunomide','sulfasalazine','hydroxychloroquine','azathioprine','tpmt','mycophenolate','cyclophosphamide','cyclosporine','tacrolimus','calcineurin','glucocorticoid','prednisone','corticosteroid','tnf inhibitor','anti-tnf','infliximab','adalimumab','etanercept','golimumab','certolizumab','rituximab','tocilizumab','sarilumab','abatacept','jak inhibitor','tofacitinib','baricitinib','upadacitinib','ivig','intravenous immunoglobulin','biosimilar','retinal toxicity','retinopathy','latent tuberculosis','latent tb','igra','quantiferon','hepatitis b reactivation','vaccination','vaccine','live vaccine','lactation','breastfeeding','teratogenic','contraception','sensitivity','specificity','positive predictive value','negative predictive value','likelihood ratio','study design','cohort study','case-control','confidence interval','odds ratio','relative risk','number needed to treat','synovial fluid','synovial fluid analysis','antinuclear','antinuclear antibody','ana','ana titer','erythrocyte sedimentation','c-reactive protein','musculoskeletal ultrasound','power doppler','cartilage','collagen','proteoglycan','synovium'],
+  'Miscellaneous (Rheum)':['arthrocentesis','joint aspiration','joint injection','intra-articular injection','intraarticular injection','corticosteroid injection','injection technique','adherence','nonadherence','professionalism','ethics','ethical','informed consent','shared decision','shared decision-making','conflict of interest','health literacy','telehealth','telemedicine','cardiovascular risk','preventive care'],
+};
+Object.assign(CATEGORY_KEYWORDS, RHEUM_KEYWORDS);
+// Rheum shorthand, expanded only for Rheum cards. These override the general
+// map where the two disagree ('dm' is dermatomyositis here, not diabetes).
+// 'as', 'pm' and 'rf' are left out — they are common words or ambiguous.
+const RHEUM_ABBREV = {
+  'ra':'rheumatoid arthritis','psa':'psoriatic arthritis','axspa':'axial spondyloarthritis','nr-axspa':'nonradiographic axial spondyloarthritis',
+  'spa':'spondyloarthritis','ssc':'systemic sclerosis','dcssc':'diffuse cutaneous systemic sclerosis','lcssc':'limited cutaneous systemic sclerosis',
+  'dm':'dermatomyositis','jdm':'juvenile dermatomyositis','ibm':'inclusion body myositis','imnm':'immune-mediated necrotizing','iim':'idiopathic inflammatory myopathy',
+  'aps':'antiphospholipid syndrome','mctd':'mixed connective tissue','uctd':'undifferentiated connective tissue',
+  'aav':'anca-associated vasculitis','mpa':'microscopic polyangiitis','egpa':'eosinophilic granulomatosis','gpa':'granulomatosis with polyangiitis',
+  'cppd':'calcium pyrophosphate','bcp':'basic calcium phosphate','dish':'diffuse idiopathic skeletal hyperostosis','avn':'avascular necrosis',
+  'giop':'glucocorticoid-induced osteoporosis','jia':'juvenile idiopathic arthritis','sjia':'systemic juvenile idiopathic arthritis',
+  'aosd':'adult-onset still','mas':'macrophage activation syndrome','hlh':'hemophagocytic','fmf':'familial mediterranean fever',
+  'dgi':'disseminated gonococcal','pji':'prosthetic joint infection','crps':'complex regional pain','irae':'immune-related adverse',
+  'mtx':'methotrexate','hcq':'hydroxychloroquine','ssz':'sulfasalazine','lef':'leflunomide','mmf':'mycophenolate','aza':'azathioprine',
+  'cyc':'cyclophosphamide','tnfi':'tnf inhibitor','ivig':'intravenous immunoglobulin','ln':'lupus nephritis','dle':'discoid lupus',
+  'scle':'subacute cutaneous','cle':'cutaneous lupus','igg4-rd':'igg4-related','ccp':'anti-ccp','ana':'antinuclear antibody',
+};
+
 // Curated medical abbreviation / synonym expansions. Applied to card text
 // BEFORE keyword scoring so shorthand cards ("STEMI", "COPD", "SLE", "DKA")
 // match the same content-area keywords as spelled-out ones. Each expansion is
@@ -2192,8 +2327,8 @@ const ABBREV_MAP = {
   'mgus':'monoclonal gammopathy','mds':'myelodysplastic syndrome','cbc':'complete blood count',
   'sglt2':'sodium glucose cotransporter','glp1':'glucagon like peptide',
 };
-function expandAbbrev(text){
-  return String(text||'').replace(/[a-z0-9][a-z0-9\-]*/g, w=>{ const e=ABBREV_MAP[w]; return e?(w+' '+e):w; });
+function expandAbbrev(text, extra){
+  return String(text||'').replace(/[a-z0-9][a-z0-9\-]*/g, w=>{ const e=(extra&&extra[w])||ABBREV_MAP[w]; return e?(w+' '+e):w; });
 }
 // Cross-cutting symptom words that are too generic to reliably indicate an area.
 const GENERIC_KW = new Set(['pain','mass','fever','fatigue','weakness','malaise','swelling','dizziness']);
@@ -2246,12 +2381,14 @@ function scoreKeywords(text, keywords){
 // often names a shared treatment, so front matches count more. Anki/CSV tags
 // are curated topic hints and count most.
 function autoCategorize(front, back, subject, tags){
-  const f=expandAbbrev(stripHtmlFast(front||'').toLowerCase());
-  const b=expandAbbrev(stripHtmlFast(back||'').toLowerCase());
+  const ex = subject==='Rheum' ? RHEUM_ABBREV : null;
+  const f=expandAbbrev(stripHtmlFast(front||'').toLowerCase(), ex);
+  const b=expandAbbrev(stripHtmlFast(back||'').toLowerCase(), ex);
   let tagText = Array.isArray(tags)?tags.join(' '):(tags?String(tags):'');
-  tagText = ' '+expandAbbrev(tagText.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())+' ';
+  tagText = ' '+expandAbbrev(tagText.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(), ex)+' ';
   let cats;
-  if(subject==='IM') cats=ABIM_CATEGORIES;
+  if(subject==='Rheum') cats=RHEUM_CATEGORIES;
+  else if(subject==='IM') cats=ABIM_CATEGORIES;
   else if(subject==='Psych') cats=ABPN_CATEGORIES;
   else cats=[...ABIM_CATEGORIES,...ABPN_CATEGORIES];
   // ── Pass 1: which keywords does each category match, and how often ────────
@@ -2304,6 +2441,7 @@ function autoCategorize(front, back, subject, tags){
 // Categorize across BOTH taxonomies and also infer the subject (IM vs Psych)
 // from the winning content area — used by the Anki importer's Auto-detect mode.
 function categorizeCard(front, back, tags){
+  if(isRheumMode()) return { area:autoCategorize(front, back, 'Rheum', tags), subject:'Rheum' };
   const area = autoCategorize(front, back, 'Both', tags);
   if(area==='Uncategorized') return { area, subject:'IM' };   // neutral default
   const isIM = ABIM_CATEGORIES.some(c=>c.name===area);
@@ -2460,7 +2598,7 @@ function collectImgNames(html, set){
 // Filenames referenced by <img> tags across the collection.
 function referencedImageNames(){
   const names=new Set();
-  (DB.cards||[]).forEach(c=>{ collectImgNames(c.front,names); collectImgNames(c.back,names); });
+  (DB.cards||[]).concat(PARKED.cards).forEach(c=>{ collectImgNames(c.front,names); collectImgNames(c.back,names); });
   return names;
 }
 // Swap bare filenames for object URLs at render time; anything still missing
@@ -2626,6 +2764,65 @@ function referencedImageNamesCached(){
 }
 function invalidateImageIndex(){ _refImgCache=null; }
 
+// ── SPECIALTY PARTITION (v5.9) ─────────────────────────────────────────────
+// Rheumatology mode (beta) studies a completely separate collection. Rather
+// than teach every DB.cards call site to skip the other side, the side that
+// is NOT active is parked here when the DB loads and merged back on every
+// write. While Rheum is on, IM/Psych cards, their review history and captured
+// concepts are out of reach of every page and bulk tool — and vice versa —
+// so nothing on the hidden side can be changed, rescheduled or deleted.
+let PARKED={cards:[],reviewLog:[],concepts:[]};
+function parkedCount(){ return PARKED.cards.length+PARKED.reviewLog.length+PARKED.concepts.length; }
+function totalCardCount(){ return (DB.cards||[]).length+PARKED.cards.length; }
+function unparkAll(){
+  if(PARKED.cards.length) DB.cards=(DB.cards||[]).concat(PARKED.cards);
+  if(PARKED.reviewLog.length) DB.reviewLog=(DB.reviewLog||[]).concat(PARKED.reviewLog);
+  if(PARKED.concepts.length) DB.concepts=(DB.concepts||[]).concat(PARKED.concepts);
+  PARKED={cards:[],reviewLog:[],concepts:[]};
+}
+// Split the whole collection by the current mode. Each side keeps its own
+// original order, so per-side review history stays chronological.
+function partitionForMode(){
+  unparkAll();
+  const rheum=isRheumMode();
+  const cards=DB.cards||[], rheumIds=new Set();
+  cards.forEach(c=>{ if(c&&c.subject==='Rheum') rheumIds.add(c.id); });
+  const onRheumSide=c=>!!c&&c.subject==='Rheum';
+  DB.cards=[]; cards.forEach(c=>{ (onRheumSide(c)===rheum?DB.cards:PARKED.cards).push(c); });
+  const log=DB.reviewLog||[];
+  DB.reviewLog=[]; log.forEach(x=>{ const r=!!x&&(x.rh===1||rheumIds.has(x.c)); (r===rheum?DB.reviewLog:PARKED.reviewLog).push(x); });
+  const con=DB.concepts||[];
+  DB.concepts=[]; con.forEach(c=>{ (onRheumSide(c)===rheum?DB.concepts:PARKED.concepts).push(c); });
+}
+// What actually gets written: the active side plus everything parked.
+function dbForStorage(){
+  if(!parkedCount()) return DB;
+  return Object.assign({}, DB, {
+    cards:(DB.cards||[]).concat(PARKED.cards),
+    reviewLog:(DB.reviewLog||[]).concat(PARKED.reviewLog),
+    concepts:(DB.concepts||[]).concat(PARKED.concepts)
+  });
+}
+// Changing to or from Rheumatology mode re-splits the collection, so it is
+// saved first and the app reloads into the new mode with clean state.
+async function switchSpecialtyAndReload(val){
+  const prev=DB.settings.specialty;
+  DB.settings.specialty=val;
+  let ok=false;
+  try{ ok=await flushDBNow(); }catch(e){ ok=false; }
+  if(!ok){ DB.settings.specialty=prev; toast('Could not save — nothing was changed'); return; }
+  location.reload();
+}
+function toggleRheumMode(){
+  const on=isRheumMode();
+  const msg=on
+    ? 'Leave Rheumatology mode?\n\nYour rheumatology cards and progress are kept and will be here when you come back.'
+    : 'Turn on Rheumatology mode (beta)?\n\nMedBoard switches to the ABIM Rheumatology blueprint with its own card collection. Your Internal Medicine and Psychiatry cards, reviews and progress are kept and come back when you switch back.';
+  if(!confirm(msg)) return;
+  if(on) switchSpecialtyAndReload(DB.settings.preRheumSpecialty||'both');
+  else { DB.settings.preRheumSpecialty=currentSpecialty(); switchSpecialtyAndReload('Rheum'); }
+}
+
 async function loadDB(){
   idb=await idbOpen();
   try{ await primeMediaCache(); }catch(e){}
@@ -2666,6 +2863,7 @@ async function loadDB(){
   DB.mksapReports=DB.mksapReports||[];
   DB.priteReports=DB.priteReports||[];
   DB.concepts=DB.concepts||[];      // v4.5: Captured Concepts (MedBoard Capture extension)
+  partitionForMode();               // v5.9: park the side of the collection this mode doesn't use
 }
 // saveDB keeps its synchronous signature (called from ~37 places) but is now
 // write-behind: it marks the DB dirty and flushes to IndexedDB shortly after,
@@ -2682,9 +2880,9 @@ function flushDB(){
   if(!dbDirty) return;
   dbDirty=false;
   if(idb){
-    idbSet('db',DB).then(ok=>{ if(!ok) toast('Warning: could not save to storage'); });
+    idbSet('db',dbForStorage()).then(ok=>{ if(!ok) toast('Warning: could not save to storage'); });
   } else {
-    try{ localStorage.setItem('medboard_v1',JSON.stringify(DB)); }
+    try{ localStorage.setItem('medboard_v1',JSON.stringify(dbForStorage())); }
     catch(e){ toast('Warning: Storage may be full'); }
   }
 }
@@ -2746,7 +2944,7 @@ function currentStreak(){
   if(!l) return 0;
   return (l===t||l===addDays(t,-1))?(DB.streak.current||0):0;
 }
-function subjectBadge(s){return `<span class="subject-badge badge-${String(s||'IM').toLowerCase()}">${s==='IM'?'IM':s==='Psych'?'Psych':'Both'}</span>`;}
+function subjectBadge(s){return `<span class="subject-badge badge-${String(s||'IM').toLowerCase()}">${s==='IM'?'IM':s==='Psych'?'Psych':s==='Rheum'?'Rheum':'Both'}</span>`;}
 function stripHtml(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent||d.innerText||'';}
 // Regex-only text extraction. stripHtml() above assigns to innerHTML, and the
 // browser then tries to FETCH every <img> in the string — harmless for one
@@ -2778,7 +2976,10 @@ function sanitizeHtml(h){
   return d.innerHTML;
 }
 // Normalize a CSV-supplied subject to the canonical 'IM' / 'Psych' / 'Both'.
-function normSubject(s){s=String(s||'').trim().toLowerCase();return (s==='psych'||s==='psychiatry')?'Psych':s==='both'?'Both':'IM';}
+function normSubject(s){
+  if(isRheumMode()) return 'Rheum';               // Rheumatology mode holds only Rheum cards
+  s=String(s||'').trim().toLowerCase();return (s==='psych'||s==='psychiatry')?'Psych':s==='both'?'Both':'IM';
+}
 // If the Chart.js CDN failed (offline), hide the canvas and show a note
 // instead of throwing and killing the rest of the page render.
 function chartUnavailable(canvasId){
@@ -3097,13 +3298,16 @@ function importHealthCards(){
 // so it is useful before much history exists.
 function recordReadinessSnapshot(){
   const ex=(DB.settings&&DB.settings.examDates)||{};
-  if(!ex.IM && !ex.Psych) return;                    // nothing to track against
+  // v5.9: only subjects whose cards are loaded in this mode can be scored —
+  // in Rheumatology mode the IM/Psych cards are parked.
+  const subs=isRheumMode()?['Rheum']:['IM','Psych'];
+  if(!subs.some(k=>ex[k])) return;                   // nothing to track against
   DB.readinessLog=DB.readinessLog||[];
   const t=today();
   const last=DB.readinessLog[DB.readinessLog.length-1];
   if(last && last.d===t) return;                     // once per day is plenty
   const snap={d:t};
-  ['IM','Psych'].forEach(s=>{ if(ex[s]){ try{ snap[s]=computeReadiness(s).readiness; }catch(e){} } });
+  subs.forEach(s=>{ if(ex[s]){ try{ snap[s]=computeReadiness(s).readiness; }catch(e){} } });
   if(Object.keys(snap).length<2) return;
   DB.readinessLog.push(snap);
   if(DB.readinessLog.length>800) DB.readinessLog.splice(0,DB.readinessLog.length-800);
@@ -3127,8 +3331,8 @@ function renderReadinessTrend(big){
   const panel=document.getElementById('readiness-trend-panel'+sfx); if(!panel) return;
   const ex=(DB.settings&&DB.settings.examDates)||{};
   const sp=currentSpecialty();
-  const subs=[{k:'IM',label:'Internal Medicine',col:'#2d6a9f'},{k:'Psych',label:'Psychiatry',col:'#7c3aed'}]
-    .filter(s=>ex[s.k] && (sp==='both'||sp===s.k));
+  const subs=modeExamSubjects().map(k=>({k,label:SUBJECT_INFO[k].label,col:SUBJECT_INFO[k].col}))
+    .filter(s=>ex[s.k]);
   if(!subs.length){
     panel.style.display='none';
     // With no exam date the dashboard row holds one chart — let it fill the width.
@@ -3171,10 +3375,10 @@ function renderReadinessTrend(big){
       const perWeek=(slope*7).toFixed(1);
       notes.push(`<strong style="color:${s.col}">${s.label}</strong>: ${cur}% now, gaining ~<strong>${perWeek}</strong> points/week → about <strong>${proj}%</strong> in ${span} days.`+
         (days>HORIZON?` <span style="color:var(--muted)">${days} days until the exam; pace usually slows as cards mature, so treat this as a short-range estimate.</span>`:''));
-      shortNotes.push(`<strong style="color:${s.col}">${s.k==='IM'?'IM':'Psych'} ${cur}%</strong> <span style="color:var(--muted)">+${perWeek}/wk</span>`);
+      shortNotes.push(`<strong style="color:${s.col}">${SUBJECT_INFO[s.k].short} ${cur}%</strong> <span style="color:var(--muted)">+${perWeek}/wk</span>`);
     } else {
       notes.push(`<strong style="color:${s.col}">${s.label}</strong>: ${cur}% now · ${days>0?days+' days to go':'exam date has passed'}${pts.length<3?' — a trend line appears after a few days of tracking':''}`);
-      shortNotes.push(`<strong style="color:${s.col}">${s.k==='IM'?'IM':'Psych'} ${cur}%</strong> <span style="color:var(--muted)">${days>0?days+'d left':'passed'}</span>`);
+      shortNotes.push(`<strong style="color:${s.col}">${SUBJECT_INFO[s.k].short} ${cur}%</strong> <span style="color:var(--muted)">${days>0?days+'d left':'passed'}</span>`);
     }
   });
   const subEl=document.getElementById('readiness-trend-sub');
@@ -3206,7 +3410,7 @@ const BACKUP_NUDGE_DAYS=7;
 function renderBackupNudge(){
   const el=document.getElementById('backup-nudge'); if(!el) return;
   const t=today();
-  const cards=(DB.cards||[]).length;
+  const cards=totalCardCount();
   const reviews=Object.values(DB.dailyLog||{}).reduce((n,v)=>n+(v.reviews||0),0);
   // Nothing to protect yet — don't nag a brand-new user.
   if(cards<25 && reviews<20){ el.style.display='none'; return; }
@@ -3236,6 +3440,7 @@ const REVIEW_LOG_MAX=60000;
 function pushReviewLog(cardId, entry){
   DB.reviewLog=DB.reviewLog||[];
   entry.c=cardId;
+  if(isRheumMode()) entry.rh=1;      // v5.9: keeps rheum history on its own side
   DB.reviewLog.push(entry);
   if(DB.reviewLog.length>REVIEW_LOG_MAX) DB.reviewLog.splice(0, DB.reviewLog.length-REVIEW_LOG_MAX);
 }
@@ -3398,6 +3603,10 @@ function updateStreak(){
 // silently gives you a second copy of everything with no way to tell which
 // batch is which.
 function newCard(front, back, subject, contentArea, tags='', meta=null){
+  // v5.9: Rheumatology mode is a separate collection — anything created there
+  // is Rheum, and nothing created elsewhere can be.
+  if(isRheumMode()) subject='Rheum';
+  else if(subject==='Rheum') subject='IM';
   const c={
     id:uuid(), front:front.trim(), back:back.trim(),
     subject, contentArea, tags:tags.split(',').map(t=>t.trim()).filter(Boolean),
@@ -3543,7 +3752,7 @@ function todayBusyNotes(){
   return s;
 }
 function newCardSubject(c){
-  if(c.subject==='IM'||c.subject==='Psych') return c.subject;
+  if(c.subject==='IM'||c.subject==='Psych'||c.subject==='Rheum') return c.subject;
   return areaSubject(c.contentArea,'IM');
 }
 // Share of new cards per subject. Weighted mode squares each subject's
@@ -3730,7 +3939,15 @@ function renderDashboard(){
   document.getElementById('stat-due').textContent=dueAll.length;
   document.getElementById('stat-total').textContent=DB.cards.length;
   const spNow=currentSpecialty();
+  const subEl=document.getElementById('dash-subtitle');
+  if(subEl) subEl.textContent = spNow==='Rheum' ? 'Track your rheumatology board prep — ABIM Rheumatology blueprint (beta)'
+    : spNow==='IM' ? 'Track your Internal Medicine board prep progress'
+    : spNow==='Psych' ? 'Track your Psychiatry board prep progress'
+    : 'Track your board prep progress across Internal Medicine and Psychiatry';
+  const dueTitle=document.getElementById('due-title');
+  if(dueTitle) dueTitle.textContent = spNow==='Rheum' ? 'Due Today' : 'Due Today by Subject';
   document.getElementById('stat-im-psych').textContent=
+    spNow==='Rheum' ? DB.cards.length+' Rheum cards' :
     spNow==='IM' ? totalIM+' IM cards' :
     spNow==='Psych' ? totalPs+' Psych cards' :
     totalIM+' IM · '+totalPs+' Psych';
@@ -3751,6 +3968,17 @@ function renderDashboard(){
   if(dueAll.length>0){badge.textContent=dueAll.length;badge.style.display='';}else{badge.style.display='none';}
 
   // due breakdown
+  if(spNow==='Rheum'){
+    const n=dueAll.length;
+    document.getElementById('due-breakdown').innerHTML=`
+    <div style="display:flex;gap:16px;margin-bottom:16px">
+      <div style="flex:1;background:${n?'#ffedd5':'#f3f4f6'};padding:14px;border-radius:8px;text-align:center">
+        <div style="font-size:24px;font-weight:800;color:${n?'#c2410c':'#9ca3af'}">${n}</div>
+        <div style="font-size:12px;font-weight:600;color:${n?'#c2410c':'#9ca3af'}">Rheumatology Due</div>
+      </div>
+    </div>
+    ${n===0?(DB.cards.length?'<p style="color:var(--muted);font-size:14px;text-align:center">🎉 All caught up for today!</p>':'<p style="color:var(--muted);font-size:14px;text-align:center">No rheumatology cards yet — add or import some from <strong>Cards</strong>.</p>'):''}`;
+  } else
   document.getElementById('due-breakdown').innerHTML=`
     <div style="display:flex;gap:16px;margin-bottom:16px">
       <div style="flex:1;background:${dueIM.length?'#dbeafe':'#f3f4f6'};padding:14px;border-radius:8px;text-align:center">
@@ -3782,7 +4010,7 @@ function renderDashboard(){
       </div>`;
     }).join('');
   } else {
-    weakEl.innerHTML='<p style="color:var(--muted);font-size:14px">No priorities yet — study cards or load an ITE/MKSAP report and your ranked list appears here.</p>';
+    weakEl.innerHTML='<p style="color:var(--muted);font-size:14px">'+(isRheumMode()?'No priorities yet — study cards or capture concepts and your ranked list appears here.':'No priorities yet — study cards or load an ITE/MKSAP report and your ranked list appears here.')+'</p>';
   }
 
   // activity chart
@@ -4606,12 +4834,19 @@ function studyDeleteCard(){
 // ═══════════════════════════════════════════════════════════
 // CREATE CARD
 // ═══════════════════════════════════════════════════════════
+// New-card forms keep the chosen area only if it belongs to the new subject's
+// list (v5.9) — otherwise an IM area would sit at the top of a Psych or Rheum list.
+function keepAreaIfValid(selectId, subject){
+  const sel=document.getElementById(selectId); const cur=sel?sel.value:'';
+  return categoriesForSubject(subject).some(c=>c.name===cur)?cur:'';
+}
 function updateContentAreaOptions(){
   const subj=document.getElementById('card-subject').value;
-  populateContentAreas('card-content-area', subj);
+  populateContentAreas('card-content-area', subj, keepAreaIfValid('card-content-area', subj));
 }
 function updateBatchContentArea(){
-  populateContentAreas('batch-content-area', document.getElementById('batch-subject').value);
+  const subj=document.getElementById('batch-subject').value;
+  populateContentAreas('batch-content-area', subj, keepAreaIfValid('batch-content-area', subj));
 }
 function updateEditContentArea(){
   populateContentAreas('edit-content-area', document.getElementById('edit-subject').value);
@@ -4619,9 +4854,7 @@ function updateEditContentArea(){
 
 function populateContentAreas(selectId, subject, ensureValue){
   const sel=document.getElementById(selectId);
-  const cats = subject==='Psych' ? ABPN_CATEGORIES :
-               subject==='IM' ? ABIM_CATEGORIES :
-               [...ABIM_CATEGORIES, ...ABPN_CATEGORIES];
+  const cats = categoriesForSubject(subject);
   const current = ensureValue!==undefined ? ensureValue : sel.value;
   let opts = cats.map(c=>`<option value="${c.name}">${c.name} (${c.pct}%)</option>`).join('');
   // Preserve a non-standard current area (e.g. "Uncategorized" or a custom CSV
@@ -4955,7 +5188,7 @@ function setCardArea(id,val){
   if(!val) return;
   const c=DB.cards.find(x=>x.id===id); if(!c) return;
   c.contentArea=val;
-  if(c.subject!=='Both') c.subject = ABIM_CATEGORIES.some(k=>k.name===val)?'IM':'Psych';
+  if(c.subject!=='Both'||isRheumMode()) c.subject = subjectForAreaChange(val);
   saveDB();
   renderBrowser();
   toast('Moved to '+val);
@@ -4983,7 +5216,7 @@ function bestGuessCategory(front, back, tags){
   const f=stripHtmlFast(front||'').toLowerCase(), b=stripHtmlFast(back||'').toLowerCase();
   let tagText=' '+String(Array.isArray(tags)?tags.join(' '):(tags||'')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
   let best=null,bestScore=-1;
-  [...ABIM_CATEGORIES,...ABPN_CATEGORIES].forEach(c=>{
+  (isRheumMode()?RHEUM_CATEGORIES:[...ABIM_CATEGORIES,...ABPN_CATEGORIES]).forEach(c=>{
     const kws=CATEGORY_KEYWORDS[c.name]||[];
     const s=2*scoreKeywords(f,kws)+scoreKeywords(b,kws)+3*scoreKeywords(tagText,kws);
     if(s>bestScore){bestScore=s;best=c;}
@@ -4994,8 +5227,7 @@ function cleanupOptionsHtml(selected){
   const grp=(label,cats)=>'<optgroup label="'+label+'">'+cats.map(c=>`<option value="${c.name}"${c.name===selected?' selected':''}>${c.name}</option>`).join('')+'</optgroup>';
   const sp=currentSpecialty();
   let out='<option value="">— leave uncategorized —</option>';
-  if(sp!=='Psych') out+=grp('ABIM (Internal Medicine)',ABIM_CATEGORIES);
-  if(sp!=='IM')    out+=grp('ABPN (Psychiatry)',ABPN_CATEGORIES);
+  modeCategoryGroups().forEach(g=>{ out+=grp(g.label,g.cats); });
   return out;
 }
 
@@ -5006,7 +5238,7 @@ function cleanupOptionsHtml(selected){
 // its analytics tab, and the now-pointless subject pickers.
 // ═══════════════════════════════════════════════════════════
 function currentSpecialty(){ return (DB.settings&&DB.settings.specialty)||'both'; }
-function specialtyLabel(sp){ return sp==='IM'?'Internal Medicine':sp==='Psych'?'Psychiatry':'Med-Psych (both)'; }
+function specialtyLabel(sp){ return sp==='Rheum'?'Rheumatology (beta)':sp==='IM'?'Internal Medicine':sp==='Psych'?'Psychiatry':'Med-Psych (both)'; }
 // Pages that belong to one specialty only.
 const SPECIALTY_PAGES={ite:'IM',mksap:'IM',prite:'Psych'};
 function pageAllowed(page){
@@ -5019,6 +5251,13 @@ function defaultSubject(){ const sp=currentSpecialty(); return sp==='both'?'IM':
 function applySpecialty(){
   const sp=currentSpecialty();
   document.body.setAttribute('data-specialty',sp);
+  // v5.9: the subject pickers only carry a Rheum option in Rheumatology mode.
+  ['card-subject','batch-subject','edit-subject','bulk-subject','extra-subject','apkg-subject'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    const has=[...el.options].find(o=>o.value==='Rheum');
+    if(sp==='Rheum'&&!has){ const o=document.createElement('option'); o.value='Rheum'; o.textContent='Rheumatology'; el.appendChild(o); }
+    if(sp!=='Rheum'&&has) has.remove();
+  });
   if(sp!=='both'){
     // Lock every subject picker to the resident's specialty and hide it —
     // there is no meaningful choice left to make.
@@ -5049,6 +5288,8 @@ function applySpecialty(){
   }
 }
 function saveSpecialty(val){
+  // Crossing into or out of Rheumatology mode re-splits the collection.
+  if((val==='Rheum')!==isRheumMode()){ switchSpecialtyAndReload(val); return; }
   DB.settings.specialty=val;
   saveDB();
   applySpecialty();
@@ -5115,8 +5356,9 @@ function aiReviewInstructions(){
   const sp=currentSpecialty();
   const im=ABIM_CATEGORIES.map(c=>c.name), ps=ABPN_CATEGORIES.map(c=>c.name);
   let lists='';
-  if(sp!=='Psych') lists+='\n# INTERNAL MEDICINE (use for rows where subject=IM):\n'+im.map(n=>'#   '+n).join('\n');
-  if(sp!=='IM')    lists+='\n# PSYCHIATRY (use for rows where subject=Psych):\n'+ps.map(n=>'#   '+n).join('\n');
+  if(sp==='Rheum') lists+='\n# RHEUMATOLOGY (ABIM Rheumatology blueprint — every row is subject=Rheum):\n'+RHEUM_CATEGORIES.map(c=>'#   '+c.name).join('\n');
+  else if(sp!=='Psych') lists+='\n# INTERNAL MEDICINE (use for rows where subject=IM):\n'+im.map(n=>'#   '+n).join('\n');
+  if(sp!=='IM'&&sp!=='Rheum') lists+='\n# PSYCHIATRY (use for rows where subject=Psych):\n'+ps.map(n=>'#   '+n).join('\n');
   return `# MEDBOARD PREP — CARD CATEGORY REVIEW
 #
 # TASK: Below is a flashcard collection. Each row has a card's id, the content
@@ -5179,7 +5421,7 @@ function applyCorrectionsFile(ev){
     if(h.includes('id')||h.includes('card_id')) start=1;
     const byId=new Map((DB.cards||[]).map(c=>[c.id,c]));
     let unknownCard=0, unknownArea=0, unchanged=0;
-    const areaSet=new Set(ALL_CATEGORIES);
+    const areaSet=new Set(modeCategoryNames());
     // Build the proposed changes WITHOUT touching anything — a corrections file
     // can rewrite thousands of cards at once, so it goes through the same
     // review-then-approve path as every other bulk change in the app.
@@ -5270,7 +5512,7 @@ function applyReEvaluate(){
     const c=DB.cards.find(x=>x.id===r.id); if(!c) return;
     c.contentArea=r.sug;
     // Keep subject consistent with the taxonomy the new area belongs to.
-    if(c.subject!=='Both') c.subject = ABIM_CATEGORIES.some(k=>k.name===r.sug)?'IM':'Psych';
+    if(c.subject!=='Both'||isRheumMode()) c.subject = subjectForAreaChange(r.sug);
     n++;
   });
   saveDB();
@@ -5318,7 +5560,7 @@ function saveCleanup(){
     if(!val) return;
     const c=DB.cards.find(x=>x.id===id); if(!c) return;
     c.contentArea=val;
-    c.subject = ABIM_CATEGORIES.some(k=>k.name===val)?'IM':'Psych';
+    c.subject = subjectForAreaChange(val);
     assigned++;
   });
   saveDB();
@@ -5378,8 +5620,8 @@ function updateBulkBar(){
   const areaSel=document.getElementById('bulk-area');
   if(areaSel&&areaSel.children.length===0){
     areaSel.innerHTML='<option value="">— set content area —</option>'
-      +'<optgroup label="ABIM (Internal Medicine)">'+ABIM_CATEGORIES.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')+'</optgroup>'
-      +'<optgroup label="ABPN (Psychiatry)">'+ABPN_CATEGORIES.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')+'</optgroup>';
+      +(isRheumMode()?[{label:'ABIM Rheumatology',cats:RHEUM_CATEGORIES}]:[{label:'ABIM (Internal Medicine)',cats:ABIM_CATEGORIES},{label:'ABPN (Psychiatry)',cats:ABPN_CATEGORIES}])
+        .map(g=>'<optgroup label="'+g.label+'">'+g.cats.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')+'</optgroup>').join('');
   }
 }
 function applyBulkChanges(){
@@ -5798,6 +6040,7 @@ function cancelImport(kind){
 // The subject a content area implies (an ABPN area makes the card Psych).
 function areaSubject(area,fallback){
   if(!area||area==='Uncategorized') return fallback;
+  if(isRheumMode()||RHEUM_CATEGORIES.some(k=>k.name===area)) return 'Rheum';
   return ABIM_CATEGORIES.some(k=>k.name===area)?'IM':'Psych';
 }
 
@@ -5816,11 +6059,11 @@ function importRowInfo(kind,i,ctx){
   const c=pendingList(kind)[i]; if(!c) return null;
   ctx=ctx||importCtx(kind);
   const front=(c.front||'').trim(), back=(c.back||'').trim();
-  const base=kind==='csv'?c.subject:ctx.eff;
+  const base=isRheumMode()?'Rheum':(kind==='csv'?c.subject:ctx.eff);
   let area='', origin='';
   if(c.userArea){ area=c.userArea; origin='user'; }
   else if(ctx.forced){ area=ctx.forced; origin='all'; }
-  else if(kind==='csv' && c.contentArea && ALL_CATEGORIES.includes(c.contentArea)){ area=c.contentArea; origin='file'; }
+  else if(kind==='csv' && c.contentArea && modeCategoryNames().includes(c.contentArea)){ area=c.contentArea; origin='file'; }
   else { area=autoCategorize(front,back,base,c.tags); origin='auto'; }
   // An area chosen deliberately also settles the subject; auto/file keep theirs.
   const subject=(origin==='user'||origin==='all')?areaSubject(area,base):base;
@@ -6579,6 +6822,7 @@ function detectDeckSubject(cards){
 // is opened (parseApkg clears it).
 let apkgDetectedSubject=null;
 function effectiveApkgSubject(mode){
+  if(isRheumMode()) return 'Rheum';
   if(mode!=='Auto') return mode;
   if(apkgDetectedSubject===null) apkgDetectedSubject=detectDeckSubject(pendingApkg);
   return apkgDetectedSubject;
@@ -6592,8 +6836,7 @@ function populateAreaSelect(id, blankLabel){
   const sp=currentSpecialty();
   const grp=(label,cats)=>'<optgroup label="'+label+'">'+cats.map(c=>`<option value="${escHtml(c.name)}">${escHtml(c.name)}</option>`).join('')+'</optgroup>';
   let html='<option value="">'+(blankLabel||'Sort each card automatically')+'</option>';
-  if(sp!=='Psych') html+=grp('ABIM (Internal Medicine)',ABIM_CATEGORIES);
-  if(sp!=='IM')    html+=grp('ABPN (Psychiatry)',ABPN_CATEGORIES);
+  modeCategoryGroups().forEach(g=>{ html+=grp(g.label,g.cats); });
   sel.innerHTML=html;
   if(keep) sel.value=keep;
 }
@@ -6603,7 +6846,7 @@ function showApkgPreview(){
   const mode=document.getElementById('apkg-subject').value;
   const eff=effectiveApkgSubject(mode);
   const forced=(document.getElementById('apkg-area')||{}).value||'';
-  const label={IM:'Internal Medicine',Psych:'Psychiatry',Both:'Both'}[eff]||eff;
+  const label={IM:'Internal Medicine',Psych:'Psychiatry',Both:'Both',Rheum:'Rheumatology'}[eff]||eff;
   const detNote = mode==='Auto' ? ` · detected subject: <strong>${label}</strong>` : '';
   const areaNote = forced ? ` · <strong style="color:#16a34a">all filed under ${escHtml(forced)}</strong>` : '';
   // Surface how much scheduling actually came across, so the choice to keep it
@@ -6712,15 +6955,19 @@ function getContentAreaStats(){
 
 function renderAnalytics(){
   // Psych-only residents open straight to the ABPN tab (ABIM is hidden).
-  const sp=currentSpecialty(), tab=sp==='Psych'?'abpn':'abim';
-  const btn=document.getElementById(sp==='Psych'?'tab-abpn':'tab-abim');
+  const sp=currentSpecialty(), tab=sp==='Rheum'?'rheum':sp==='Psych'?'abpn':'abim';
+  const btn=document.getElementById('tab-'+tab);
   if(btn){ document.querySelectorAll('#page-analytics .tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  document.querySelectorAll('#page-analytics .tab-content').forEach(t=>t.classList.toggle('active', t.id==='analytics-tab-'+tab));
+  const sub=document.getElementById('analytics-sub');
+  if(sub) sub.innerHTML = sp==='Rheum' ? 'Performance by ABIM Rheumatology content areas' : sp==='IM' ? 'Performance by ABIM content areas' : sp==='Psych' ? 'Performance by ABPN content areas' : 'Performance by ABIM &amp; ABPN content areas';
   renderAnalyticsTab(tab);
 }
 
 function renderAnalyticsTab(tab){
   if(tab==='abim') renderCategoryGrid('abim-grid', ABIM_CATEGORIES, 'IM');
   if(tab==='abpn') renderCategoryGrid('abpn-grid', ABPN_CATEGORIES, 'Psych');
+  if(tab==='rheum') renderCategoryGrid('rheum-grid', RHEUM_CATEGORIES, 'Rheum');
   if(tab==='trends') renderTrends();
 }
 
@@ -6913,6 +7160,7 @@ const EXAM_WINDOW_DAYS=30, EXAM_BUFFER_DAYS=3;
 function examDateForCard(c){
   const ex=(DB.settings&&DB.settings.examDates)||{}, t=today();
   const fut=d=>(d&&d>t)?d:null;
+  if(c.subject==='Rheum') return fut(ex.Rheum);
   const im=fut(ex.IM), ps=fut(ex.Psych);
   if(c.subject==='IM') return im;
   if(c.subject==='Psych') return ps;
@@ -6953,7 +7201,7 @@ function applyExamCaps(){
 }
 function examCapSummary(){
   const ex=(DB.settings&&DB.settings.examDates)||{}, t=today(), out=[];
-  ['IM','Psych'].forEach(k=>{
+  (isRheumMode()?['Rheum']:['IM','Psych']).forEach(k=>{
     const d=ex[k]; if(!d||d<=t) return;
     const winStart=addDays(d,-EXAM_WINDOW_DAYS);
     const n=(DB.cards||[]).filter(c=>!c.suspended&&(c.totalReviews||0)>0&&examDateForCard(c)===d&&c.dueDate>=winStart&&c.dueDate<=d).length;
@@ -6974,7 +7222,7 @@ function saveExamDate(subject, val){
 }
 
 function computeReadiness(subject){
-  const cats = subject==='IM' ? ABIM_CATEGORIES : ABPN_CATEGORIES;
+  const cats = categoriesForSubject(subject);
   const stats = getContentAreaStats();
   let wsum=0, cwsum=0, cards=0, newRemaining=0;
   const rows = cats.map(cat=>{
@@ -6989,7 +7237,7 @@ function computeReadiness(subject){
   // new cards still to learn for this subject
   DB.cards.forEach(c=>{
     if(c.suspended) return;
-    const inSubj = subject==='IM' ? c.subject!=='Psych' : c.subject!=='IM';
+    const inSubj = subject==='Rheum' ? c.subject==='Rheum' : subject==='IM' ? c.subject!=='Psych' : c.subject!=='IM';
     if(inSubj && (c.totalReviews||0)===0) newRemaining++;
   });
   const readiness = wsum>0 ? Math.round(cwsum/wsum) : 0;
@@ -7000,17 +7248,16 @@ function readinessColor(pct){ return pct>=75?'#16a34a':pct>=50?'#2d6a9f':pct>=30
 
 function renderExamCapNote(){
   const el=document.getElementById('exam-cap-note'); if(!el) return;
-  const sum=examCapSummary().filter(x=>currentSpecialty()==='both'||currentSpecialty()===x.k);
+  const sum=examCapSummary().filter(x=>modeExamSubjects().includes(x.k));
   const base='Exam-aware scheduling: no card\'s next review is allowed to skip the final '+EXAM_WINDOW_DAYS+' days before its exam — anything that would come due after the exam is brought back once in that last month, spread out so it doesn\'t pile up.';
-  el.innerHTML=base+(sum.length?' '+sum.map(x=>`<strong>${x.k==='IM'?'IM':'Psych'}</strong>: ${x.n.toLocaleString()} card${x.n===1?'':'s'} currently due in the month before ${x.d}.`).join(' '):'');
+  el.innerHTML=base+(sum.length?' '+sum.map(x=>`<strong>${SUBJECT_INFO[x.k].short}</strong>: ${x.n.toLocaleString()} card${x.n===1?'':'s'} currently due in the month before ${x.d}.`).join(' '):'');
 }
 function renderReadiness(){
   renderExamCapNote();
   const t=today();
-  ['IM','Psych'].forEach(s=>{ const el=document.getElementById('exam-date-'+s); if(el) el.value=(DB.settings.examDates&&DB.settings.examDates[s])||''; });
-  const sp=currentSpecialty();
-  const subjects=[{key:'IM',label:'Internal Medicine (ABIM)'},{key:'Psych',label:'Psychiatry (ABPN)'}]
-    .filter(s=>sp==='both'||s.key===sp);
+  ['IM','Psych','Rheum'].forEach(s=>{ const el=document.getElementById('exam-date-'+s); if(el) el.value=(DB.settings.examDates&&DB.settings.examDates[s])||''; });
+  const READY_LABELS={IM:'Internal Medicine (ABIM)',Psych:'Psychiatry (ABPN)',Rheum:'Rheumatology (ABIM)'};
+  const subjects=modeExamSubjects().map(k=>({key:k,label:READY_LABELS[k]}));
   const body=document.getElementById('readiness-body');
   const blocks=subjects.map(sub=>{
     const r=computeReadiness(sub.key);
@@ -7057,6 +7304,7 @@ function renderReadiness(){
   }).join('');
   body.innerHTML=blocks;
   renderReadinessTrend(true);
+  if(isRheumMode()) return;      // v5.9: ITE/MKSAP coverage and IM/ABPN blueprint panels don't apply
   renderCoverage();
   renderBlueprintCoverage('psych');
   renderBlueprintCoverage('im');
@@ -7403,7 +7651,7 @@ function recheckCoverage(){
 let coverageMode='tested'; // 'tested' (ITE/MKSAP misses), 'blueprint' (ABPN spec) or 'captured' (ticked Captured Concepts)
 let coverageTargets=[];    // [{area, objectives:[text]}] — current batch
 let coverageAllAreas=[];   // every area in the full gap set (for AREA matching)
-function subjectForArea(area){ return ABIM_CATEGORIES.some(c=>c.name===area)?'IM':(ABPN_CATEGORIES.some(c=>c.name===area)?'Psych':defaultSubject()); }
+function subjectForArea(area){ if(isRheumMode()) return 'Rheum'; return ABIM_CATEGORIES.some(c=>c.name===area)?'IM':(ABPN_CATEGORIES.some(c=>c.name===area)?'Psych':defaultSubject()); }
 // v5.7: which sources a card or practice question may cite. ABIM and ABPN
 // test US standard of care, so US guidelines come first, then the
 // international guidelines US practice actually follows. A single non-US
@@ -7417,6 +7665,19 @@ const SOURCE_RULES_BLOCK=`SOURCES — cite the highest tier that covers the fact
 - Do NOT cite a single non-US national society guideline or a regional consensus statement. If that is all you find, look for the tier 1 or tier 2 guideline by name; if none covers the fact, write "Citation: general reference" and treat the card as a verify card (rule 6 below).
 - Where US and international guidelines differ, the card gives the US position. Where the US guideline is clearly outdated, use the newer tier 2 source and say so on the card.`;
 const SOURCE_RULES_LINE=`- Pick the source in this order: (1) US guidelines — the relevant US specialty society (e.g. ACC/AHA, IDSA, ADA, APA), USPSTF, CDC or VA/DoD; (2) widely adopted international guidelines where they are the de facto US standard or no current US guideline covers the point (e.g. KDIGO, GOLD, GINA, ESC, NICE, CANMAT); (3) landmark trials and standard texts. Do not cite a single non-US national society guideline or a regional consensus statement. Where US and international guidance differ, give the US answer.`;
+// v5.9 (beta): the rheumatology version of the same rules. ACR first; joint
+// ACR/EULAR and EULAR documents next; when ACR guidance is older than a
+// EULAR update the card says so and still gives the US position.
+const SOURCE_RULES_BLOCK_RHEUM=`SOURCES — cite the highest tier that covers the fact
+1. ACR guidelines first (e.g. ACR 2025 SLE, ACR 2024 lupus nephritis, ACR 2026 axial spondyloarthritis, ACR 2026 osteoarthritis, ACR 2026 JIA), plus the US bodies that own a topic: CDC/ACIP for vaccines, IDSA for infections, AAO for hydroxychloroquine retinal screening, USPSTF.
+2. Joint ACR/EULAR classification criteria and recommendations, then EULAR recommendations — when no current ACR guideline covers the fact, or the ACR document is clearly older (e.g. polymyalgia rheumatica: 2015 EULAR/ACR recommendations, with EULAR 2025 updates). KDIGO where ACR is silent on a kidney question.
+3. Landmark trials and standard texts: e.g. Kelley & Firestein's Textbook of Rheumatology, Primer on the Rheumatic Diseases, Harrison's.
+- Do NOT cite a single non-US national society guideline (e.g. BSR) or a regional consensus statement. If that is all you find, look for the tier 1 or tier 2 document by name; if none covers the fact, write "Citation: general reference" and treat the card as a verify card (rule 6 below).
+- Where ACR and EULAR differ, the card gives the ACR position and notes that EULAR differs. Classification criteria are built for research, not diagnosis — say so on the card when it matters.
+- ACR released several new guidelines in 2024–2026; never cite a superseded version when a newer one exists.`;
+const SOURCE_RULES_LINE_RHEUM=`- Pick the source in this order: (1) ACR guidelines, plus CDC/ACIP, IDSA, AAO or USPSTF where they own the topic; (2) joint ACR/EULAR criteria and recommendations, then EULAR, when no current ACR guideline covers the point or the ACR document is clearly older; (3) landmark trials and standard texts (e.g. Kelley & Firestein's). Do not cite a single non-US national society guideline (e.g. BSR) or a regional consensus statement. Where ACR and EULAR differ, give the ACR position and note the difference. Never cite a superseded guideline version.`;
+function sourceRulesBlock(){ return isRheumMode()?SOURCE_RULES_BLOCK_RHEUM:SOURCE_RULES_BLOCK; }
+function sourceRulesLine(){ return isRheumMode()?SOURCE_RULES_LINE_RHEUM:SOURCE_RULES_LINE; }
 // The card and accuracy rules every deck prompt shares. `tag` is the tag the
 // deck already uses, repeated in the [VERIFY] instruction.
 function cardRulesText(tag){
@@ -7426,7 +7687,7 @@ function cardRulesText(tag){
 - Where a number matters (dose, cutoff, timing, score), put the number on the card.
 - End every answer with a citation: guideline or reference plus year, chosen by the SOURCES rules below — e.g. "Citation: IDSA 2023" or "Citation: Harrison's 21e Ch. 245".
 
-${SOURCE_RULES_BLOCK}
+${sourceRulesBlock()}
 
 ACCURACY REQUIREMENTS — read carefully
 These cards get memorised by spaced repetition, so an error becomes a memorised error that is hard to unlearn. Therefore:
@@ -7449,13 +7710,13 @@ function buildCoveragePrompt(groups){
   if(coverageMode==='captured') return buildCapturedPrompt(groups);
   const area=groups[0].area;
   const subject=subjectForArea(area);
-  const subjName=subject==='Psych'?'psychiatry':'internal medicine';
+  const subjName=subject==='Rheum'?'rheumatology':subject==='Psych'?'psychiatry':'internal medicine';
   const objectives=groups.reduce((a,g)=>a.concat(g.objectives),[]);
   const safeFile=area.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
   const intro = coverageMode==='blueprint'
     ? `Below are ${objectives.length} topic${objectives.length===1?'':'s'} from the official ABPN psychiatry certification content specification (Dimension 1) that their collection has NO flashcard covering.`
     : `Below are ${objectives.length} educational objective${objectives.length===1?'':'s'} they were tested on, answered incorrectly, and currently have NO flashcard covering.`;
-  return `You are helping a ${subjName} resident build board-prep flashcards for the content area "${area}".
+  return `You are helping a ${subjName} ${subject==='Rheum'?'fellow':'resident'} build board-prep flashcards for the content area "${area}".
 
 ${intro}
 
@@ -7593,7 +7854,14 @@ function renderSettings(){
   document.getElementById('set-scheduler').value=DB.settings.scheduler||'fsrs';
   document.getElementById('set-retention').value=DB.settings.targetRetention||90;
   document.getElementById('row-retention').style.display=(DB.settings.scheduler||'fsrs')==='fsrs'?'':'none';
-  const spSel=document.getElementById('set-specialty'); if(spSel) spSel.value=currentSpecialty();
+  const spSel=document.getElementById('set-specialty'); if(spSel&&!isRheumMode()) spSel.value=currentSpecialty();
+  const rb=document.getElementById('rheum-beta-btn'), rd=document.getElementById('rheum-beta-desc');
+  if(rb) rb.textContent=isRheumMode()?'Turn off':'Turn on';
+  if(rd) rd.textContent=isRheumMode()
+    ? `On. You're studying the ABIM Rheumatology blueprint with its own card collection. Your ${PARKED.cards.length.toLocaleString()} Internal Medicine / Psychiatry card${PARKED.cards.length===1?' is':'s are'} kept, with all progress, and come back when you turn this off.`
+    : 'For rheumatology fellows. Switches MedBoard to the ABIM Rheumatology blueprint with its own card collection. Your Internal Medicine and Psychiatry cards, reviews and progress are kept and come back when you switch back.';
+  const rs=document.getElementById('reset-desc');
+  if(rs) rs.textContent=isRheumMode()?'Permanently delete your Rheumatology cards and progress (Internal Medicine and Psychiatry cards are not affected)':'Permanently delete all cards and progress';
   const mixSel=document.getElementById('set-newmix'); if(mixSel) mixSel.value=DB.settings.newCardMix||'weighted';
   renderAudioSettings();
   renderTimerSettings();
@@ -7639,19 +7907,22 @@ function exportBackup(){
   // The whole DB travels in `data` — cards, scheduling, settings, streak,
   // aviary AND the parsed ITE/MKSAP/PRITE score reports. The counts below are
   // informational so a backup file can be identified without opening the app.
+  // v5.9: the backup always holds BOTH sides of the collection (Rheumatology
+  // mode keeps IM/Psych parked, and vice versa).
+  const full=dbForStorage();
   const payload={
     format:'medboard-backup',
     version:2,
     exportedAt:new Date().toISOString(),
-    cardCount:DB.cards.length,
-    reviewLogCount:(DB.reviewLog||[]).length,
+    cardCount:(full.cards||[]).length,
+    reviewLogCount:(full.reviewLog||[]).length,
     reportCounts:{
       ite:(DB.iteReports||[]).length,
       mksap:(DB.mksapReports||[]).length,
       prite:(DB.priteReports||[]).length
     },
-    conceptCount:(DB.concepts||[]).length,
-    data:DB
+    conceptCount:(full.concepts||[]).length,
+    data:full
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -7662,11 +7933,11 @@ function exportBackup(){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   // Remember when this happened so the app can nudge if it's been a while.
   DB.settings.lastBackup=today();
-  DB.settings.lastBackupCards=DB.cards.length;
+  DB.settings.lastBackupCards=payload.cardCount;
   saveDB();
   const nb=document.getElementById('backup-nudge'); if(nb) nb.style.display='none';
   const nRep=payload.reportCounts.ite+payload.reportCounts.mksap+payload.reportCounts.prite;
-  toast(`Backed up ${DB.cards.length} cards${nRep?` + ${nRep} score report${nRep===1?'':'s'}`:''}`);
+  toast(`Backed up ${payload.cardCount} cards${nRep?` + ${nRep} score report${nRep===1?'':'s'}`:''}`);
 }
 
 function handleBackupFile(e){
@@ -7692,6 +7963,7 @@ function restoreBackup(incoming, mode){
   const inCards=(incoming.cards||[]).filter(c=>c&&c.front&&c.back);
   if(mode==='replace'){
     if(!confirm(`Replace ALL current data with this backup (${inCards.length} cards)? Your current cards will be deleted.`)) return;
+    PARKED={cards:[],reviewLog:[],concepts:[]};   // v5.9: replace means the hidden side too
     DB.cards=inCards.map(normalizeCard);
     DB.settings=Object.assign({newPerDay:10,dailyGoal:50}, incoming.settings||{});
     if(DB.settings.newCardMix!=='weighted' && DB.settings.newCardMix!=='even') DB.settings.newCardMix='weighted';
@@ -7708,7 +7980,11 @@ function restoreBackup(incoming, mode){
     DB.mksapReports=incoming.mksapReports||[];
     DB.priteReports=incoming.priteReports||[];
     DB.concepts=incoming.concepts||[];
+    partitionForMode();                           // the backup's own mode decides what is shown
+    applySpecialty();
   } else {
+    // v5.9: merge against the WHOLE collection, then split again by mode.
+    unparkAll();
     // Merge: add cards whose id isn't already present (fall back to front+back key).
     const have=new Set(DB.cards.map(c=>c.id));
     const haveKey=new Set(DB.cards.map(c=>(c.front+'||'+c.back)));
@@ -7784,6 +8060,7 @@ function restoreBackup(incoming, mode){
       });
     }
 
+    partitionForMode();
     saveDB();
     renderSettings();
     const repBits=[];
@@ -7799,7 +8076,7 @@ function restoreBackup(incoming, mode){
   renderSettings();
   navigate('dashboard');
   applyExamCaps();
-  toast(`Restored ${DB.cards.length} cards from backup`);
+  toast(`Restored ${totalCardCount()} cards from backup`);
 }
 
 // Ensure a card from an external backup has all the fields the app expects.
@@ -7841,8 +8118,21 @@ function downloadSampleCSV(){
 }
 
 function confirmReset(){
+  // v5.9: in Rheumatology mode, reset clears only the rheumatology collection;
+  // the parked Internal Medicine / Psychiatry cards and progress are untouched.
+  if(isRheumMode()){
+    if(confirm('This will permanently delete your Rheumatology cards and their progress. Your Internal Medicine and Psychiatry cards are not affected. Are you sure?')){
+      if(confirm('Really? This cannot be undone.')){
+        DB.cards=[]; DB.reviewLog=[]; DB.concepts=[];
+        if(DB.settings.examDates) DB.settings.examDates.Rheum=null;
+        saveDB(); toast('Rheumatology data reset'); navigate('dashboard');
+      }
+    }
+    return;
+  }
   if(confirm('This will permanently delete ALL cards and progress. Are you sure?')){
     if(confirm('Really? This cannot be undone.')){
+      PARKED={cards:[],reviewLog:[],concepts:[]};
       DB={cards:[],settings:{newPerDay:10,dailyGoal:50},dailyLog:{},streak:{current:0,longest:0,lastDate:null},aviary:{revealed:0,current:0,earned:[],lastDate:null},legends:{earned:[]},reviewLog:[]};
       // Also clear the v2 localStorage snapshot so a reset can't be silently
       // undone by the one-time migration re-importing stale data later.
@@ -9003,7 +9293,7 @@ const W_CAPTURED=0.6;                 // Study Next weight — same as estimated
 let mcFilter={view:'open',area:'*',q:''}, mcShow=40, mcEditing=null;   // area '*' = all, '' = no area yet
 const mcSelected=new Set();           // concept ids ticked for the flashcard prompt
 
-function conceptAreaNames(){ return [...ABIM_CATEGORIES,...ABPN_CATEGORIES].map(c=>c.name); }
+function conceptAreaNames(){ return isRheumMode()?RHEUM_CATEGORIES.map(c=>c.name):[...ABIM_CATEGORIES,...ABPN_CATEGORIES].map(c=>c.name); }
 function conceptKey(c){ return String(c.text||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,200); }
 function conceptDue(c, step, from){
   const days=RECHECK_STEPS[Math.min(step||0,RECHECK_STEPS.length-1)];
@@ -9022,6 +9312,7 @@ function shortDate(d){ try{ return parseLocalDate(d).toLocaleDateString(undefine
 function conceptAreaOptions(selected){
   const opt=n=>`<option value="${escHtml(n)}"${n===selected?' selected':''}>${escHtml(n)}</option>`;
   const sp=currentSpecialty();
+  if(sp==='Rheum') return `<option value="">No area yet</option><optgroup label="Rheumatology (ABIM)">${RHEUM_CATEGORIES.map(c=>opt(c.name)).join('')}</optgroup>`;
   return `<option value="">No area yet</option>`
     +(sp!=='Psych'?`<optgroup label="Internal Medicine (ABIM)">${ABIM_CATEGORIES.map(c=>opt(c.name)).join('')}</optgroup>`:'')
     +(sp!=='IM'?`<optgroup label="Psychiatry (ABPN)">${ABPN_CATEGORIES.map(c=>opt(c.name)).join('')}</optgroup>`:'');
@@ -9055,6 +9346,7 @@ function importCaptures(items){
   DB.concepts=DB.concepts||[];
   const byId=new Map(), byKey=new Map();
   DB.concepts.forEach(c=>{ (c.ids||[c.id]).forEach(i=>byId.set(i,c)); byKey.set(conceptKey(c),c); });
+  PARKED.concepts.forEach(c=>{ (c.ids||[c.id]).forEach(i=>{ if(!byId.has(i)) byId.set(i,c); }); });
   items.slice(0,2000).forEach(raw=>{
     if(raw&&typeof raw.id==='string') res.ids.push(raw.id);
     const c=normalizeConcept(raw); if(!c) return;
@@ -9079,8 +9371,8 @@ function importCaptures(items){
 // a capture from its inbox once MedBoard has it safely stored.
 async function flushDBNow(){
   clearTimeout(dbFlushTimer); dbFlushTimer=null; dbDirty=false;
-  if(idb) return await idbSet('db',DB);
-  try{ localStorage.setItem('medboard_v1',JSON.stringify(DB)); return true; }catch(e){ return false; }
+  if(idb) return await idbSet('db',dbForStorage());
+  try{ localStorage.setItem('medboard_v1',JSON.stringify(dbForStorage())); return true; }catch(e){ return false; }
 }
 
 // ── Bridge to the MedBoard Capture extension ──────────────────────────────
@@ -9223,7 +9515,7 @@ function markConceptsPrompted(ids){
 function buildCapturedPrompt(groups){
   const named=groups.filter(g=>g.area);
   const subjects=new Set(named.map(g=>subjectForArea(g.area)));
-  const subjName=subjects.size>1?'internal medicine and psychiatry':(subjects.has('Psych')?'psychiatry':'internal medicine');
+  const subjName=subjects.has('Rheum')?'rheumatology':subjects.size>1?'internal medicine and psychiatry':(subjects.has('Psych')?'psychiatry':'internal medicine');
   const n=groups.reduce((k,g)=>k+g.objectives.length,0);
   const slug=a=>a.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
   const single=groups.length===1&&groups[0].area;
@@ -9234,7 +9526,7 @@ function buildCapturedPrompt(groups){
                      :`## Area not set  (subject: ${subjectForArea('')} · content_area: leave blank so MedBoard sorts it · tag: no-area)`;
     return head+'\n'+g.objectives.map(o=>`- ${o}`).join('\n');
   }).join('\n\n');
-  return `You are helping ${/^[aeiou]/i.test(subjName)?'an':'a'} ${subjName} resident build board-prep flashcards.
+  return `You are helping ${/^[aeiou]/i.test(subjName)?'an':'a'} ${subjName} ${subjects.has('Rheum')?'fellow':'resident'} build board-prep flashcards.
 
 Below are ${n} concept${n===1?'':'s'} they flagged while doing practice questions as something they do NOT know, grouped by board content area. Many are passages they highlighted from question explanations — pull out the testable point in each rather than making a card per sentence.
 
@@ -9676,7 +9968,7 @@ const RECALL_WINDOW_DAYS=90, RECALL_HALF_LIFE=45, RECALL_MIN_REVIEWS=8;
 // wildly over-missed, so they are left out of the estimate.
 const MKSAP_EST_AREAS=['Cardiovascular Disease','Dermatology','Endocrinology, Diabetes & Metabolism','Gastroenterology','Hematology','Medical Oncology','Infectious Disease','Nephrology & Urology','Neurology','Pulmonary Disease','Rheumatology & Orthopedics'];
 
-function catPct(name){ const c=[...ABIM_CATEGORIES,...ABPN_CATEGORIES].find(x=>x.name===name); return c?c.pct:2; }
+function catPct(name){ const c=allCategories().find(x=>x.name===name); return c?c.pct:2; }
 function clamp01(x){ return Math.max(0,Math.min(1,x)); }
 function normCdf(z){
   const t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
@@ -9827,7 +10119,7 @@ function computeStudyPriorities(){
   crossRefITEMKSAP().forEach(o=>{ const abim=ITE_TO_ABIM[o.area]; if(!abim) return;
     overlapN[abim]=(overlapN[abim]||0)+1; overlapW[abim]=(overlapW[abim]||0)+iteW(o.year); });
 
-  const catByName={}; [...ABIM_CATEGORIES,...ABPN_CATEGORIES].forEach(c=>catByName[c.name]=c);
+  const catByName={}; allCategories().forEach(c=>catByName[c.name]=c);
   const areaSet=new Set([...Object.keys(iteSig),...Object.keys(mkSig),...Object.keys(priteSig),...Object.keys(capSig)]);
   stats.forEach(s=>{ if(s.name&&s.name!=='Uncategorized'&&s.total>0) areaSet.add(s.name); });
   areaSet.delete('Uncategorized');
@@ -9835,7 +10127,7 @@ function computeStudyPriorities(){
   const rows=[];
   areaSet.forEach(area=>{
     const cat=catByName[area], examPct=cat?cat.pct:2;
-    const subject=ABIM_CATEGORIES.some(c=>c.name===area)?'IM':(ABPN_CATEGORIES.some(c=>c.name===area)?'Psych':'IM');
+    const subject=subjectOfArea(area, isRheumMode()?'Rheum':'IM');
     const ite=iteSig[area], mk=mkSig[area], pr=priteSig[area], rc=recall[area], st=statBy[area], cp=capSig[area];
     let sw=SIG_PRIOR_W, sg=SIG_PRIOR*SIG_PRIOR_W; const reasons=[];
     const add=(g,w)=>{ sg+=g*w; sw+=w; };
@@ -9851,7 +10143,7 @@ function computeStudyPriorities(){
     if(ovw>0) weakness=Math.min(1,weakness+0.08*Math.min(ovw,5));
     const coverage=(st&&st.total>0)?(st.total-st.studied)/st.total:0;
     if(st&&coverage>=0.25) reasons.push({t:`${Math.round(coverage*100)}% unseen`,weak:false});
-    const priority=Math.round((0.8*weakness+0.2*coverage)*(0.6+0.4*(examPct/14))*100);
+    const priority=Math.round((0.8*weakness+0.2*coverage)*(0.6+0.4*(examPct/(SUBJECT_MAX_PCT[subject]||14)))*100);
     rows.push({area,subject,examPct,command:st?st.command:null,ite,mk,pr,recall:rc,weakness,coverage,
       overlaps:overlapN[area]||0,priority,reasons,objN:objectivesForABIM(area).length});
   });
@@ -9867,7 +10159,7 @@ function sendAreaToPractice(area,subject){
 function renderStudyNext(containerId, limit){
   const el=document.getElementById(containerId); if(!el) return false;
   const rows=getPriorityModel().rows;
-  if(!rows.length){ el.innerHTML='<p style="color:var(--muted);font-size:13px">Add an ITE report, MKSAP subcategory, or study some cards and your priority order builds here.</p>'; return false; }
+  if(!rows.length){ el.innerHTML='<p style="color:var(--muted);font-size:13px">'+(isRheumMode()?'Study some cards or capture concepts and your priority order builds here.':'Add an ITE report, MKSAP subcategory, or study some cards and your priority order builds here.')+'</p>'; return false; }
   const show=limit?rows.slice(0,limit):rows;
   el.innerHTML=show.map((r,i)=>{
     const chips=r.reasons.map(x=>`<span class="sn-chip${x.weak?' sn-weak':''}">${x.t}</span>`).join('')
@@ -9939,7 +10231,7 @@ function openPractice(name, subject, objectives, tag){
 function buildPracticePrompt(){
   if(!practiceArea) return;
   const n=document.getElementById('practice-count').value;
-  const subjName=practiceArea.subject==='Psych'?'ABPN psychiatry':practiceArea.subject==='IM'?'ABIM internal medicine':'medical board';
+  const subjName=practiceArea.subject==='Rheum'?'ABIM rheumatology':practiceArea.subject==='Psych'?'ABPN psychiatry':practiceArea.subject==='IM'?'ABIM internal medicine':'medical board';
   if(practiceObjectives && practiceObjectives.length){
     const prompt=
 `You are a board-exam question writer. I got the following ${subjName} educational objectives WRONG on my practice exams and need to learn them. Write ONE high-yield, board-style question for EACH objective below, in the same order.
@@ -9951,7 +10243,7 @@ Requirements:
 - One single-best-answer clinical vignette per objective (age/sex, presentation, key finding → diagnosis, next step or mechanism), teaching exactly that point. Use a direct question only where a vignette doesn't fit.
 - Under every answer, add one line starting "Why:" — the reasoning or the feature that rules out the look-alike.
 - After every answer, add a citation to a reputable source (textbook chapter, clinical guideline, or peer-reviewed article with year — e.g., "UpToDate 2024", "Harrison's 21e, Ch. 245", "APA Practice Guideline 2020", or a PMID).
-${SOURCE_RULES_LINE}
+${sourceRulesLine()}
 - Format EXACTLY like this, with ONE blank line between pairs and no numbering:
 
 Q: [vignette / question]
@@ -9967,7 +10259,7 @@ Requirements:
 - Each should be a realistic single-best-answer clinical vignette (age/sex, presentation, key finding → diagnosis, next step or mechanism) on a concept tested on ${subjName} boards. Use a direct question only where a vignette doesn't fit.
 - Under every answer, add one line starting "Why:" — the reasoning or the feature that rules out the look-alike.
 - After every answer, add a citation to a reputable source (textbook chapter, clinical guideline, or peer-reviewed article with year — e.g., "UpToDate 2024", "Harrison's 21e, Ch. 245", "APA Practice Guideline 2020", or a PMID).
-${SOURCE_RULES_LINE}
+${sourceRulesLine()}
 - Format EXACTLY like this, with ONE blank line between pairs and no numbering:
 
 Q: [vignette / question]
@@ -11119,6 +11411,7 @@ const TUTORIAL_STEPS=[
     <p style="margin-top:8px">Every card is auto-sorted into official ABIM/ABPN exam content areas.</p>`},
   {icon:'📄',title:'Your score reports work here',body:()=>{
     const sp=currentSpecialty();
+    if(sp==='Rheum') return `<p>Score-report pages (ITE, MKSAP, PRITE) belong to Internal Medicine and Psychiatry, so they are hidden in Rheumatology mode (beta). Your priorities come from how much each area is tested, your recall, and the concepts you capture.</p>`;
     const which = sp==='Psych' ? '<strong>PRITE</strong>'
                 : sp==='IM'    ? '<strong>ITE</strong> and <strong>MKSAP</strong>'
                 :                '<strong>ITE</strong>, <strong>MKSAP</strong>, and <strong>PRITE</strong>';
@@ -11165,6 +11458,7 @@ let tutStep=0;
 // First-run specialty choice — applies immediately so the rest of the tour
 // (and the app behind it) already reflects the resident's program.
 function tutorialPickSpecialty(val){
+  if((val==='Rheum')!==isRheumMode()){ switchSpecialtyAndReload(val); return; }
   DB.settings.specialty=val;
   saveDB();
   applySpecialty();
@@ -11427,6 +11721,9 @@ function setupStudyTimer(){
 // see one short pop-up listing everything newer than the last version they
 // opened — several skipped versions are combined into one pop-up.
 const CHANGELOG=[
+  {v:'5.9', items:[
+    '🩺 <strong>Rheumatology mode (beta)</strong> for rheum fellows — Settings → Specialty. Uses the ABIM Rheumatology blueprint with its own cards; your IM &amp; Psych cards and progress are kept and return when you turn it off.'
+  ]},
   {v:'5.8', items:[
     '⏱ <strong>Study timer</strong> — turn it on in Settings. Start it in Study; time left shows on the Dashboard, with an alert when time\'s up.',
     '🆕 This pop-up now lists what changed after each update.'
@@ -11524,7 +11821,7 @@ async function init(){
 
 // Seed starter cards into an empty collection (first launch or after a reset).
 function seedSampleCards(){
-  if(DB.cards.length>0) return;
+  if(DB.cards.length>0 || PARKED.cards.length>0 || isRheumMode()) return;
   const samples=[
       ['What is the most common cause of community-acquired pneumonia?','Streptococcus pneumoniae (most common). Mycoplasma pneumoniae common in young adults (atypical). Also: H. influenzae, Legionella, viruses.','IM','Infectious Disease'],
       ['A patient with HTN is found to have elevated K+ and low aldosterone. Most likely cause?','Primary adrenal insufficiency (Addison disease) — deficiency of aldosterone + cortisol leads to hyperkalemia, hyponatremia, hypotension.','IM','Endocrinology, Diabetes & Metabolism'],
