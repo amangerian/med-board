@@ -450,6 +450,229 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
   .lgo-shine,.lgo-flash,.lgo-spark{display:none!important}
   .lg-blink{transform:scaleY(.02)!important}
 }
+/* ── v6.0 RHEUMATOLOGY FEATURES ─────────────────────────── */
+/* Guidelines */
+.gl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gl-toolbar label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--navy);font-weight:600;cursor:pointer}
+#gl-summary{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.gl-area{margin-top:18px}
+.gl-area-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.gl-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--white);border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.gl-row.done{border-left:4px solid #16a34a}
+.gl-main{min-width:0;flex:1}
+.gl-title{font-weight:700;color:var(--navy);font-size:14px}
+.gl-tag{font-size:10px;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 5px;font-weight:600;vertical-align:middle}
+.gl-meta,.gl-counts{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.gl-meta a{color:var(--blue);font-weight:600;text-decoration:none}
+.gl-note{font-size:11.5px;color:#92400e;margin-top:3px}
+.gl-id{font-size:11px;background:#f1f5f9;border-radius:4px;padding:0 4px;color:#475569}
+.gl-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex-shrink:0;max-width:46%}
+.gl-btn{padding:6px 11px!important;font-size:12px!important;white-space:nowrap}
+.gl-done{font-size:12px;color:#15803d;font-weight:700;white-space:nowrap}
+.gl-add{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gl-add input,.gl-add select{padding:8px 10px;border:2px solid #e5e7eb;border-radius:8px;font-size:13px;font-family:inherit;min-width:0}
+@media(max-width:640px){.gl-row{flex-direction:column}.gl-actions{max-width:none;justify-content:flex-start}.gl-add{grid-template-columns:1fr}}
+.rh-dash-note{margin-bottom:16px;font-size:13.5px;color:var(--navy)}
+.rh-link{color:var(--blue);font-weight:600;cursor:pointer;white-space:nowrap}
+.rh-iod{margin-bottom:16px}
+.rh-iod-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.rh-iod-sub{font-size:11.5px;color:var(--muted);font-weight:500}
+.rh-iod img{max-height:320px}
+/* Criteria */
+#crit-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#crit-set{padding:8px 10px;border:2px solid #e5e7eb;border-radius:8px;font-size:13px;font-family:inherit}
+#crit-modes{margin:0}
+.crit-case{background:#f8faff;border:1px solid #e0e7ff;border-radius:10px;padding:16px}
+.crit-set-name{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.crit-text{font-size:15.5px;line-height:1.6;color:var(--navy)}
+.crit-answer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.crit-score-l{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--navy)}
+.crit-score-l input{width:80px;padding:8px 10px;border:2px solid #e5e7eb;border-radius:8px;font-size:15px}
+.crit-cls{display:flex;gap:6px}
+.crit-cls .btn-secondary.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.crit-hint{font-size:11.5px;color:var(--muted);margin-top:8px}
+.crit-verdict{margin-top:16px;padding:10px 12px;border-radius:8px;font-weight:700;font-size:14px}
+.crit-verdict.good{background:#dcfce7;color:#166534}
+.crit-verdict.bad{background:#fee2e2;color:#991b1b}
+.crit-why{font-size:13px;color:var(--navy);margin-top:8px;line-height:1.55}
+.crit-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.crit-table th,.crit-table td{padding:6px 8px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top}
+.crit-table th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.crit-table tr.muted td{color:#9aa5b8}
+.crit-table tr.crit-g td{background:#f1f5f9;font-weight:700;color:var(--navy);font-size:12px}
+.crit-rule-tag{font-weight:500;color:var(--muted);font-size:11px;margin-left:6px}
+.crit-cite{font-size:11px;color:var(--muted);margin-top:8px}
+.crit-stats{font-size:12px;color:var(--muted);margin-top:14px}
+.crit-learn{background:var(--white);border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.crit-learn-h{font-weight:700;color:var(--navy);font-size:14.5px;margin-bottom:6px}
+.crit-rule{font-size:12.5px;color:var(--navy);margin-top:3px}
+.crit-notes{margin:8px 0 0 18px;font-size:12.5px;color:var(--navy);line-height:1.55}
+.crit-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.crit-opt{padding:14px 10px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;font-size:16px;font-weight:700;color:var(--navy);cursor:pointer}
+.crit-opt:hover:not(:disabled){border-color:var(--blue)}
+.crit-opt.good{border-color:#16a34a;background:#dcfce7;color:#166534}
+.crit-opt.bad{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+/* Drugs */
+#drug-tabs{margin-bottom:14px}
+.drug-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.drug-list{background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:10px;max-height:70vh;overflow-y:auto}
+.drug-list input{width:100%;padding:8px 10px;border:2px solid #e5e7eb;border-radius:8px;font-size:13px;margin-bottom:6px;font-family:inherit}
+.drug-cls{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:10px 4px 4px}
+.drug-item{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 8px;border-radius:6px;font-size:13px;color:var(--navy);cursor:pointer;font-family:inherit}
+.drug-item:hover{background:#f1f5f9}
+.drug-item.on{background:#e0e7ff;font-weight:700}
+.drug-detail{background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:18px 20px}
+.drug-name{font-size:19px;font-weight:700;color:var(--navy)}
+.drug-cls-l{font-size:12px;color:var(--muted);margin-bottom:8px}
+.drug-f{border-top:1px solid #eef2f7;padding:9px 0}
+.drug-fk{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#475569}
+.drug-fv{font-size:13.5px;color:var(--navy);line-height:1.55;margin-top:2px}
+.drug-src{font-size:11px;color:var(--muted);margin-top:2px}
+.drug-table td{font-size:12.5px;line-height:1.5}
+.drug-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:12px 14px}
+.drug-check{font-size:13px;color:var(--navy);display:flex;gap:6px;align-items:center;cursor:pointer}
+.drug-start-list{background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:6px 18px 10px;margin-top:12px}
+@media(max-width:760px){.drug-layout{grid-template-columns:1fr}.drug-list{max-height:none}}
+/* Image occlusion */
+.io-wrap{position:relative;display:inline-block;max-width:100%;line-height:0;vertical-align:top}
+.io-wrap img{display:block;max-width:100%;height:auto}
+.io-mask{position:absolute;background:#f6c560;border:2px solid #b7791f;border-radius:3px;box-sizing:border-box;pointer-events:none}
+.io-mask.io-active{background:#f87171;border-color:#b91c1c}
+.io-mask.io-revealed{background:transparent;border:3px solid #16a34a}
+.io-label{font-size:11px;color:#6b7a90;margin-top:6px;line-height:1.3}
+.img-credit{font-size:11px;color:#6b7a90;margin-top:8px;line-height:1.4}
+#io-stage{background:#f8faff;border:2px dashed #cbd5e1;border-radius:10px;min-height:180px;display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto;max-height:52vh}
+.io-empty{font-size:13px;color:var(--muted)}
+.io-edit{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.io-edit .io-mask{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center;font:700 12px/1 Arial,sans-serif;color:#fff;background:rgba(246,197,96,.85)}
+.io-edit .io-mask.io-active{background:rgba(248,113,113,.85)}
+/* ── Antibody Escape (from Wizard's Escape, MPboardstudy) ── */
+#ab-game{--wiz-wall:#241c44;--wiz-wall-dark:#140f2a;--arcane:#7cf0d8;--arcane-deep:#2fae95;--violet:#b98cff;--violet-deep:#6a3fd6;--ember:#ff9d3c;--wood:#6b4526;--wood-dark:#3d2614;--wood-light:#8a5c33;
+  background:radial-gradient(ellipse at 50% 0%,#1c1440 0%,#09061a 70%);border-radius:14px;padding:18px;color:#eae4ff;font-family:Arial,sans-serif;min-height:420px}
+#ab-game h3{font-family:Georgia,serif;font-size:24px;color:#fff;margin:0 0 6px}
+#ab-game p{font-size:13.5px;line-height:1.55;color:#cdbdf5;margin:0 0 14px}
+#ab-game kbd{background:#0b0722;border:1px solid var(--violet);color:var(--violet);border-radius:4px;padding:0 5px;font-size:11px}
+#ab-game .ab-setup{display:flex;gap:22px;align-items:flex-start}
+#ab-game .ab-hero{flex:0 0 150px}
+#ab-game .ab-hero svg{width:150px;height:auto;filter:drop-shadow(0 0 22px rgba(124,240,216,.25))}
+#ab-game .ab-hero.small{margin:0 auto 6px;width:90px;flex:none}
+#ab-game .ab-hero.small svg{width:90px}
+#ab-game .ab-setup-main{flex:1;min-width:0}
+#ab-game .ab-label{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--arcane);margin:12px 0 6px;font-weight:700}
+#ab-game .ab-chips{display:flex;flex-wrap:wrap;gap:6px}
+#ab-game .ab-chip{display:flex;gap:6px;align-items:center;border:1px solid #3d2f6b;border-radius:20px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:#d4c9f5}
+#ab-game .ab-chip span{color:#8f80bf;font-size:11px}
+#ab-game .ab-chip.on{border-color:var(--arcane);background:rgba(47,174,149,.16);color:#eafff9}
+#ab-game .ab-chip input{accent-color:var(--arcane-deep)}
+#ab-game .ab-seg{display:inline-flex;border:1px solid #3d2f6b;border-radius:9px;overflow:hidden}
+#ab-game .ab-seg button{background:none;border:none;color:#d4c9f5;padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+#ab-game .ab-seg button.on{background:rgba(124,240,216,.18);color:#fff;box-shadow:inset 0 0 0 1px var(--arcane)}
+#ab-game .ab-start{display:block;margin-top:16px;background:linear-gradient(180deg,var(--arcane),var(--arcane-deep));color:#04231c;border:none;border-radius:10px;padding:11px 22px;font-weight:900;font-size:14px;letter-spacing:.5px;cursor:pointer;font-family:inherit}
+#ab-game .ab-start:disabled{opacity:.4;cursor:default}
+#ab-game .ab-start.ghost{background:none;color:var(--arcane);border:1px solid var(--arcane)}
+#ab-game .ab-result .ab-start{display:inline-block}
+#ab-game .ab-best,#ab-game .ab-keys{font-size:12px;color:#a99ccd;margin-top:12px;line-height:1.6}
+#ab-game .ab-hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#ab-game .ab-hud-l{display:flex;align-items:baseline;gap:10px}
+#ab-game .ab-score{font-family:Georgia,serif;font-weight:900;font-size:20px;color:#ffd166}
+#ab-game .ab-depth{font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d4c9f5}
+#ab-game .ab-power{flex:1 1 200px;min-width:160px}
+#ab-game .ab-power-label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#a99ccd;margin-bottom:4px}
+#ab-game .ab-power-track{height:9px;border-radius:6px;overflow:hidden;background:rgba(10,6,26,.8);border:1px solid #3d2f6b}
+#ab-game .ab-power-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--violet),var(--arcane));transform-origin:left center}
+#ab-game .ab-power-track.hot{border-color:#ff6b6b}
+#ab-game .ab-power-track.hot .ab-power-fill{background:linear-gradient(90deg,var(--ember),#ff5a5a)}
+#ab-game .ab-hud-r{display:flex;gap:5px;align-items:center}
+#ab-game .ab-flee{background:none;border:1px solid #4a3a7d;color:#cdbdf5;border-radius:7px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+#ab-game .pip{width:9px;height:9px;transform:rotate(45deg);border:1px solid #4a3a7d;border-radius:2px;display:inline-block}
+#ab-game .pip.on{background:var(--arcane);border-color:var(--arcane);box-shadow:0 0 8px rgba(124,240,216,.7)}
+#ab-game .life{width:11px;height:14px;border-radius:50% 50% 46% 46%;display:inline-block;background:radial-gradient(ellipse at 50% 70%,#fff6dd 0%,var(--ember) 45%,#c2410c 100%);box-shadow:0 0 9px rgba(255,157,60,.85)}
+#ab-game .life.out{background:#241c44;box-shadow:none;opacity:.55}
+#ab-game .ab-scene{position:relative;height:clamp(320px,56vh,540px);border-radius:12px;overflow:hidden;border:2px solid #3d2f6b;background-color:var(--wiz-wall);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.30) 0 3px,transparent 3px 84px),repeating-linear-gradient(180deg,rgba(0,0,0,.30) 0 3px,transparent 3px 48px),radial-gradient(ellipse 70% 55% at 50% 42%,#372a63 0%,var(--wiz-wall) 45%,var(--wiz-wall-dark) 100%);isolation:isolate}
+#ab-game .ab-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,transparent 3px 70px),linear-gradient(180deg,#1d1638 0%,#120d26 100%);box-shadow:inset 0 8px 18px rgba(0,0,0,.6);z-index:1}
+#ab-game .vignette{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse 78% 70% at 50% 45%,transparent 40%,rgba(5,3,15,.82) 100%)}
+#ab-game .ab-scene.flash-good .vignette{background:radial-gradient(ellipse 78% 70% at 50% 45%,rgba(124,240,216,.35) 0%,rgba(5,3,15,.82) 100%);transition:background .18s ease}
+#ab-game .ab-scene.flash-bad .vignette{background:radial-gradient(ellipse 78% 70% at 50% 45%,rgba(255,90,90,.28) 0%,rgba(5,3,15,.85) 100%);transition:background .18s ease}
+#ab-game .door{position:absolute;left:55.5%;bottom:20%;height:53%;transform:translateX(-50%);z-index:2}
+#ab-game .door svg{height:100%;width:auto;display:block}
+#ab-game .door-glow{opacity:0;transition:opacity .5s ease}
+#ab-game .ab-scene.open .door-glow{opacity:1}
+#ab-game .room-prompt{position:absolute;top:0;left:0;right:0;z-index:6;background:linear-gradient(180deg,rgba(9,6,26,.97),rgba(14,9,34,.88));border-bottom:2px solid var(--violet-deep);box-shadow:0 6px 16px rgba(0,0,0,.5);padding:9px 14px 11px;max-height:34%;overflow-y:auto;text-align:center}
+#ab-game .room-prompt .cat{display:block;font:700 10px/1 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--arcane);margin-bottom:5px}
+#ab-game .room-prompt .text{font-family:Georgia,serif;font-size:clamp(14px,1.6vw,19px);line-height:1.35;color:#f4efff}
+#ab-game .torch{position:absolute;top:36%;height:24%;z-index:3}
+#ab-game .torch.l{left:4%}
+#ab-game .torch.r{right:3%}
+#ab-game .torch svg{height:100%;width:auto;display:block}
+#ab-game .flame{transform-origin:50% 100%;animation:abFlicker 1.6s ease-in-out infinite}
+#ab-game .torch.r .flame{animation-delay:-.7s}
+@keyframes abFlicker{0%,100%{transform:scale(1) translateY(0);opacity:.95}30%{transform:scale(1.12,.92) translateY(-1px);opacity:1}55%{transform:scale(.92,1.1) translateY(1px);opacity:.85}75%{transform:scale(1.05,.97);opacity:1}}
+#ab-game .torch-light{position:absolute;top:12%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,157,60,.30) 0%,transparent 65%);z-index:2;pointer-events:none;animation:abFlicker 2.3s ease-in-out infinite}
+#ab-game .torch-light.l{left:-6%}
+#ab-game .torch-light.r{right:-6%}
+#ab-game .web{position:absolute;top:33%;width:15%;opacity:.28;z-index:3}
+#ab-game .web.l{left:0}
+#ab-game .web.r{right:0;transform:scaleX(-1)}
+#ab-game .web svg{width:100%;height:auto;display:block}
+#ab-game .ab-scene .wizard{position:absolute;left:1%;bottom:3%;height:36%;z-index:5;pointer-events:none}
+#ab-game .ab-scene .wizard svg{height:100%;width:auto;display:block}
+#ab-game .staff-arm{transform-origin:62% 55%;transition:transform .18s ease}
+#ab-game .ab-scene.casting .wizard .staff-arm{transform:rotate(-16deg)}
+#ab-game .orb{transform-origin:center;transform-box:fill-box}
+#ab-game .ab-scene.casting .wizard .orb{animation:abOrb .5s ease-out}
+@keyframes abOrb{0%{transform:scale(1)}45%{transform:scale(1.9)}100%{transform:scale(1)}}
+#ab-game .furni-row{position:absolute;left:0;right:0;bottom:3%;height:58%;display:flex;align-items:stretch;justify-content:center;gap:2.5%;padding:0 3% 0 14%;z-index:4}
+#ab-game .furni{position:relative;flex:1 1 0;max-width:31%;min-width:0;background:none;border:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-family:Arial,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ab-game .furni .art{flex:1 1 auto;min-height:0;min-width:0;width:100%;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));transition:transform .14s ease,filter .14s ease}
+#ab-game .furni .art svg{height:100%;width:auto;max-width:100%;display:block}
+@media(hover:hover){#ab-game .furni:hover:not(:disabled) .art{transform:translateY(-5px);filter:drop-shadow(0 10px 14px rgba(124,240,216,.4))}}
+#ab-game .furni:focus-visible{outline:none}
+#ab-game .furni:focus-visible .label{border-color:var(--arcane);box-shadow:0 0 0 2px rgba(124,240,216,.5)}
+#ab-game .furni .label{flex:0 0 auto;width:100%;background:linear-gradient(180deg,rgba(15,10,34,.97),rgba(9,6,24,.97));border:2px solid #6b58ad;border-radius:8px;padding:8px 8px 9px;font-size:clamp(13px,1.6vw,18px);line-height:1.22;font-weight:700;color:#f4efff;text-align:center;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.4em;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#ab-game .furni .key{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0b0722;border:1px solid var(--violet);color:var(--violet);border-radius:5px;font-size:10px;font-weight:900;padding:1px 7px;letter-spacing:1px;z-index:1}
+#ab-game .furni.wrong{animation:abShake .45s ease}
+#ab-game .furni.wrong .label{border-color:#ff6b6b;color:#ffc9c9}
+#ab-game .furni.wrong .art{filter:grayscale(.55) brightness(.65)}
+#ab-game .furni:disabled{cursor:default}
+#ab-game .furni.spent .art{animation:abShatter .5s ease-in forwards}
+#ab-game .furni.spent .label{animation:abLabelFade .35s ease forwards}
+#ab-game .furni.reveal .label{border-color:var(--arcane);background:rgba(47,174,149,.3);color:#eafff9}
+@keyframes abShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-2deg)}45%{transform:translateX(5px) rotate(1.5deg)}70%{transform:translateX(-3px)}}
+@keyframes abShatter{0%{transform:scale(1);opacity:1}22%{transform:scale(1.1);filter:brightness(3)}100%{transform:scale(.55) rotate(6deg);opacity:0}}
+@keyframes abLabelFade{to{opacity:0;transform:translateY(6px)}}
+#ab-game .fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#ab-game .bolt{position:absolute;height:4px;border-radius:4px;transform-origin:left center;background:linear-gradient(90deg,rgba(185,140,255,0),var(--violet) 25%,var(--arcane) 75%,#fff);box-shadow:0 0 14px var(--arcane),0 0 26px var(--violet);animation:abBolt .3s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes abBolt{0%{clip-path:inset(0 100% 0 0);opacity:0}18%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1}}
+#ab-game .shard{position:absolute;width:11px;height:13px;background:var(--wood-light);box-shadow:0 0 8px rgba(124,240,216,.5);animation:abShard .75s ease-out forwards}
+@keyframes abShard{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+#ab-game .puff{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,110,.75),transparent 70%);animation:abPuff .6s ease-out forwards}
+@keyframes abPuff{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2) translateY(-22px);opacity:0}}
+#ab-game .ab-toast{position:absolute;left:50%;top:38%;transform:translateX(-50%);font-family:Georgia,serif;font-weight:900;font-size:clamp(16px,2.6vw,28px);color:var(--arcane);text-shadow:0 0 18px rgba(124,240,216,.9),0 2px 0 #04231c;animation:abToastUp 1.1s ease-out forwards;white-space:nowrap}
+#ab-game .ab-toast.bad{top:52%;color:#ff8f8f;text-shadow:0 0 16px rgba(255,80,80,.8)}
+@keyframes abToastUp{0%{opacity:0;transform:translate(-50%,14px) scale(.8)}22%{opacity:1;transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+#ab-game .ab-result{text-align:center;max-width:680px;margin:0 auto}
+#ab-game .ab-result-score{color:#cdbdf5;font-size:14px}
+#ab-game .ab-new-best{color:#ffd166;font-weight:700}
+#ab-game .ab-missed{text-align:left;display:flex;flex-direction:column;gap:8px}
+#ab-game .ab-miss{border:1px solid #3d2f6b;border-radius:10px;padding:10px 12px;background:rgba(10,6,26,.5)}
+#ab-game .ab-miss-q{font-family:Georgia,serif;color:#f4efff;font-size:14px}
+#ab-game .ab-miss-a{font-size:13px;color:#cdbdf5;margin-top:4px}
+#ab-game .ab-miss-a strong{color:var(--arcane)}
+#ab-game .ab-miss-p{font-size:11.5px;color:#ff9f9f;margin-top:3px}
+@media(max-width:640px){
+  #ab-game{padding:12px}
+  #ab-game .ab-setup{flex-direction:column;align-items:center;text-align:left}
+  #ab-game .ab-hero{flex:none}
+  #ab-game .ab-hero svg{width:110px}
+  #ab-game .furni-row{padding:0 1.5% 0 23%;gap:1.5%}
+  #ab-game .furni{max-width:33%}
+  #ab-game .ab-scene .wizard{height:21%;left:0}
+  #ab-game .furni .label{font-size:10.5px;letter-spacing:-.1px;padding:6px 2px 7px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+}
+@media(prefers-reduced-motion:reduce){#ab-game .flame,#ab-game .torch-light{animation:none}}
+
+.rh-iod-back{margin-top:10px;padding-top:10px;border-top:1px solid #eef2f7;font-size:14.5px;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -470,6 +693,10 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
     <div class="nav-item only-im" onclick="navigate('ite')"><span class="nav-icon">📄</span><span>ITE Analyzer</span></div>
     <div class="nav-item only-im" onclick="navigate('mksap')"><span class="nav-icon">📚</span><span>MKSAP</span></div>
     <div class="nav-item only-psych" onclick="navigate('prite')"><span class="nav-icon">🧠</span><span>PRITE</span></div>
+    <div class="nav-item only-rheum" onclick="navigate('guidelines')"><span class="nav-icon">📘</span><span>Guidelines</span></div>
+    <div class="nav-item only-rheum" onclick="navigate('criteria')"><span class="nav-icon">🧮</span><span>Criteria</span></div>
+    <div class="nav-item only-rheum" onclick="navigate('drugs')"><span class="nav-icon">💊</span><span>Drug Safety</span></div>
+    <div class="nav-item only-rheum" onclick="navigate('abgame')"><span class="nav-icon">🧪</span><span>Antibody Escape</span></div>
     <div class="nav-item" onclick="navigate('readiness')"><span class="nav-icon">🎓</span><span>Exam Readiness</span></div>
     <div class="nav-item" onclick="navigate('streak')"><span class="nav-icon">🔥</span><span>Streak &amp; Aviary</span></div>
     <div class="nav-item" onclick="navigate('settings')"><span class="nav-icon">⚙️</span><span>Settings</span></div>
@@ -538,6 +765,7 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
       <div id="weak-areas-list"></div>
     </div>
   </div>
+  <div id="rh-dash" class="only-rheum"></div>
   <div class="grid-2" id="dash-charts-row">
     <div class="panel">
       <div style="font-weight:700;color:var(--navy);margin-bottom:14px">7-Day Review Activity</div>
@@ -687,9 +915,14 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
           <input type="text" id="card-tags" placeholder="e.g. cardiology, high-yield, weak-area" autocomplete="off">
           <div class="tag-suggest" id="card-tags-suggest"></div>
         </div>
-        <div style="display:flex;gap:10px">
+        <div class="form-group">
+          <label>Image credit / license (optional)</label>
+          <input type="text" id="card-imgcredit" placeholder="e.g. J. Smith, Wikimedia Commons, CC BY 4.0" autocomplete="off">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn-primary" onclick="createSingleCard()">Add Card</button>
           <button class="btn-secondary" onclick="clearCreateForm()">Clear</button>
+          <button class="btn-secondary" onclick="openIOEditor()">🖼️ Image occlusion</button>
         </div>
       </div>
       <div class="panel" id="card-preview">
@@ -1732,6 +1965,77 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 </div>
 
 <!-- STREAK & AVIARY -->
+
+<!-- GUIDELINES (v6.0, Rheumatology mode) -->
+<div id="page-guidelines" class="page">
+  <div class="page-header">
+    <h2>📘 Guidelines</h2>
+    <p>Mark a guideline reviewed and its cards join your new-card rotation, ahead of other new cards for 30 days</p>
+  </div>
+  <div class="panel">
+    <div class="gl-toolbar">
+      <label><input type="checkbox" id="gl-hold" onchange="glSetHold(this.checked)"> Hold back a guideline's new cards until I mark it reviewed</label>
+    </div>
+    <div id="gl-summary"></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">A card links to a guideline when it has the tag <code>gl:&lt;id&gt;</code> or its <em>Citation:</em> line names the guideline's society, topic and year (for example "Citation: ACR 2020 gout guideline"). Cards citing an older version are counted as superseded.</div>
+  </div>
+  <div id="gl-body"></div>
+  <details class="panel" style="margin-top:18px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--navy)">➕ Add another guideline</summary>
+    <div class="gl-add">
+      <input id="gl-new-name" placeholder="Name (e.g. Behçet disease)">
+      <input id="gl-new-org" placeholder="Society (e.g. EULAR)">
+      <input id="gl-new-year" placeholder="Year" inputmode="numeric">
+      <input id="gl-new-url" placeholder="Link (https://…)">
+      <input id="gl-new-key" placeholder="Citation keyword (e.g. behçet)">
+      <select id="gl-new-area"></select>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Cards link when their Citation line contains the keyword and the year, or when they carry the tag shown on the guideline.</div>
+    <button class="btn-primary" style="margin-top:10px" onclick="glAddCustom()">Add guideline</button>
+  </details>
+</div>
+
+<!-- CLASSIFICATION CRITERIA (v6.0) -->
+<div id="page-criteria" class="page">
+  <div class="page-header">
+    <h2>🧮 Classification Criteria</h2>
+    <p>Score generated cases against ACR/EULAR criteria, drill item weights, or review the tables</p>
+  </div>
+  <div id="crit-controls">
+    <select id="crit-set" onchange="critSetSet(this.value)"></select>
+    <div class="tab-row" id="crit-modes">
+      <button class="tab-btn" data-mode="case" onclick="critSetMode('case')">Score a case</button>
+      <button class="tab-btn" data-mode="points" onclick="critSetMode('points')">Points quiz</button>
+      <button class="tab-btn" data-mode="learn" onclick="critSetMode('learn')">Learn</button>
+    </div>
+  </div>
+  <div class="panel" id="crit-body"></div>
+  <div style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5">Classification criteria define cohorts for research; they are not diagnostic criteria. Cases are generated at random from the published items.</div>
+</div>
+
+<!-- DRUG SAFETY (v6.0) -->
+<div id="page-drugs" class="page">
+  <div class="page-header">
+    <h2>💊 Drug Safety</h2>
+    <p>Screening, monitoring, toxicities, pregnancy, breastfeeding, surgery and vaccines for rheumatology drugs</p>
+  </div>
+  <div class="tab-row" id="drug-tabs">
+    <button class="tab-btn" data-tab="ref" onclick="drugSetTab('ref')">Drug reference</button>
+    <button class="tab-btn" data-tab="preg" onclick="drugSetTab('preg')">Pregnancy &amp; breastfeeding</button>
+    <button class="tab-btn" data-tab="start" onclick="drugSetTab('start')">Before starting</button>
+  </div>
+  <div id="drug-body"></div>
+</div>
+
+<!-- ANTIBODY ESCAPE (v6.0) -->
+<div id="page-abgame" class="page">
+  <div class="page-header">
+    <h2>🧪 Antibody Escape</h2>
+    <p>Match antibodies to their diseases before the spell runs out</p>
+  </div>
+  <div id="ab-game"></div>
+</div>
+
 <div id="page-streak" class="page">
   <div class="page-header">
     <h2>🔥 Streak &amp; Aviary</h2>
@@ -1931,6 +2235,37 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
   </div>
 </div>
 
+<!-- IMAGE OCCLUSION EDITOR (v6.0) -->
+<div id="io-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:18px">
+  <div style="background:#fff;border-radius:14px;padding:22px;width:100%;max-width:820px;max-height:92vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <div style="font-size:17px;font-weight:700;color:var(--navy)">🖼️ Image occlusion</div>
+      <button onclick="closeIOEditor()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted)">×</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Choose or paste an image, then drag boxes over the labels to hide. Each box becomes one card. Use images you made or that are openly licensed, and credit them below.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+      <label class="btn-secondary" style="padding:7px 14px;font-size:12.5px;cursor:pointer">Choose image<input type="file" accept="image/*" onchange="ioHandleFile(event)" style="display:none"></label>
+      <button class="btn-secondary" style="padding:7px 14px;font-size:12.5px" onclick="ioUndo()">Undo last box</button>
+      <button class="btn-secondary" style="padding:7px 14px;font-size:12.5px" onclick="ioDeleteSel()">Delete selected</button>
+      <span id="io-count" style="font-size:12.5px;color:var(--muted)"></span>
+    </div>
+    <div id="io-stage"></div>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="form-group"><label>Question (optional)</label><input type="text" id="io-header" placeholder="e.g. Name the highlighted structure"></div>
+      <div class="form-group"><label>Content Area</label><select id="io-area"></select></div>
+    </div>
+    <div class="form-group"><label>Extra on the back (optional)</label><input type="text" id="io-extra" placeholder="Teaching point shown with the answer"></div>
+    <div class="form-group"><label>Image credit / license</label><input type="text" id="io-credit" placeholder="e.g. Own image · or · J. Smith, Wikimedia Commons, CC BY 4.0"></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--navy);margin-bottom:12px">
+      <label><input type="radio" name="io-mode" value="one" checked> Hide one, guess one</label>
+      <label><input type="radio" name="io-mode" value="all"> Hide all, guess one</label>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-primary" id="io-create" onclick="ioCreateCards()" disabled>Create cards</button>
+      <button class="btn-secondary" onclick="closeIOEditor()">Cancel</button>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <!-- EDIT CARD MODAL -->
@@ -1947,6 +2282,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
       <div class="form-group"><label>Content Area</label><select id="edit-content-area"></select></div>
     </div>
     <div class="form-group"><label>Tags</label><input type="text" id="edit-tags" autocomplete="off"><div class="tag-suggest" id="edit-tags-suggest"></div></div>
+    <div class="form-group"><label>Image credit / license</label><input type="text" id="edit-imgcredit" autocomplete="off" placeholder="Shown under the answer"></div>
     <div style="display:flex;gap:10px;margin-top:8px">
       <button class="btn-primary" onclick="saveEditCard()">Save</button>
       <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
@@ -2021,7 +2357,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 // ═══════════════════════════════════════════════════════════
 // Bump this on every release. The sidebar renders from it, and it re-checks
 // for an optional sw.js after an update. The other copy lives in sw.js (CACHE).
-const APP_VERSION='5.9';
+const APP_VERSION='6.0';
 const APP_UPDATED='2026-12-08';   // shown in the sidebar so users can see which build they have
 
 const ABIM_CATEGORIES = [
@@ -2863,6 +3199,10 @@ async function loadDB(){
   DB.mksapReports=DB.mksapReports||[];
   DB.priteReports=DB.priteReports||[];
   DB.concepts=DB.concepts||[];      // v4.5: Captured Concepts (MedBoard Capture extension)
+  DB.glReview=DB.glReview||{};      // v6.0: guideline id → {date} when marked reviewed
+  DB.customGuidelines=DB.customGuidelines||[];
+  DB.critStats=DB.critStats||{};    // v6.0: classification-criteria drill results
+  DB.abBest=DB.abBest||{};          // v6.0: Antibody Escape best scores
   partitionForMode();               // v5.9: park the side of the collection this mode doesn't use
 }
 // saveDB keeps its synchronous signature (called from ~37 places) but is now
@@ -2873,6 +3213,7 @@ function saveDB(){
   invalidateImageIndex();   // card text may have changed which images are referenced
   invalidateTagIndex();     // tags may have been added or edited
   invalidatePriorityCache(); // reports, imports and edits can all shift the rankings
+  invalidateGlIndex();       // v6.0: guideline links follow card citations and tags
   if(!dbFlushTimer) dbFlushTimer=setTimeout(flushDB,300);
 }
 function flushDB(){
@@ -3782,6 +4123,9 @@ function subjectShares(subjects, model){
 function selectNewCards(pool, limit, opts){
   opts=opts||{};
   if(limit<=0 || !pool.length) return [];
+  // v6.0: in Rheumatology mode, guideline-linked cards wait for that guideline
+  // to be marked reviewed, then go first for a while (see glSelectNew).
+  if(!opts._gl && isRheumMode()) return glSelectNew(pool, limit, opts);
   const t=today();
   const model=getPriorityModel();
   const pri=model.byArea;
@@ -3884,6 +4228,7 @@ function navigate(page){
   // Guard: a hidden specialty page can still be reached by stale UI or a
   // mode switch mid-session — send those back to the dashboard.
   if(!pageAllowed(page)) page='dashboard';
+  if(page!=='abgame' && typeof abState!=='undefined' && abState.run) abFlee();   // v6.0: leaving ends the run
   const navKey=CARDS_SUBS.includes(page)?'cards':page;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -3905,7 +4250,1697 @@ function navigate(page){
   if(page==='prite') renderPRITE();
   if(page==='readiness') renderReadiness();
   if(page==='streak') renderStreak();
+  if(page==='guidelines') renderGuidelines();
+  if(page==='criteria') renderCriteria();
+  if(page==='drugs') renderDrugs();
+  if(page==='abgame') renderAbGame();
   if(page==='settings') renderSettings();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RHEUMATOLOGY MODE CONTENT (v6.0)
+// Guidelines, classification criteria, drug safety and the antibody game.
+// Content is written from the primary documents named on each entry.
+// ═══════════════════════════════════════════════════════════
+
+// ── Guidelines ─────────────────────────────────────────────
+// A card is linked to a guideline when it carries the tag gl:<id>, or when the
+// "Citation:" line on its back names the guideline's organisation, topic and
+// one of its years. A citation naming an older year in `old` is flagged as
+// citing a superseded version. Citations mentioning classification criteria
+// are never linked — criteria are not treatment guidelines.
+const GL_ACR=/\bacr\b|american college of rheumatology/;
+const RH_GUIDELINES=[
+  {id:'ra-2021', short:'Rheumatoid arthritis — treatment', org:'ACR', year:2021, area:'Rheumatoid Arthritis',
+   url:'https://rheumatology.org/rheumatoid-arthritis-guideline', supersedes:'2015 ACR RA guideline',
+   topic:/\bra\b|rheumatoid/, not:/integrative|exercise|diet|rehab/, years:[2021], old:[2015,2012,2008]},
+  {id:'ra-integrative-2022', short:'RA — exercise, rehabilitation, diet & integrative care', org:'ACR', year:2022, area:'Rheumatoid Arthritis',
+   url:'https://rheumatology.org/integrative-ra-treatment-guideline',
+   topic:/(\bra\b|rheumatoid)[\s\S]*(integrative|exercise|diet|rehab)|(integrative|exercise|diet|rehab)[\s\S]*(\bra\b|rheumatoid)/, years:[2022], old:[]},
+  {id:'sle-2025', short:'Systemic lupus erythematosus — treatment', org:'ACR', year:2025, area:'Lupus Erythematosus',
+   url:'https://rheumatology.org/lupus-guideline', note:'Non-renal SLE; lupus nephritis has its own guideline.',
+   topic:/\bsle\b|lupus/, not:/nephritis|\bln\b|neonatal/, years:[2025,2026], old:[]},
+  {id:'ln-2024', short:'Lupus nephritis — screening & treatment', org:'ACR', year:2024, area:'Lupus Erythematosus',
+   url:'https://rheumatology.org/lupus-guideline', supersedes:'2012 ACR lupus nephritis guideline',
+   topic:/lupus nephritis|\bln\b/, years:[2024,2025], old:[2012]},
+  {id:'axspa-2026', short:'Axial spondyloarthritis', org:'ACR', year:2026, area:'Spondyloarthritis',
+   url:'https://rheumatology.org/axial-spondyloarthritis-guideline', supersedes:'2019 ACR/SAA/SPARTAN axSpA guideline',
+   note:'Summary released June 2026 with a companion juvenile axSpA guideline; full manuscript pending.',
+   topic:/axspa|axial spondylo|ankylosing|spondyloarthritis|\bspa\b/, not:/psoriatic|\bpsa\b/, years:[2026], old:[2019,2015]},
+  {id:'psa-2018', short:'Psoriatic arthritis', org:'ACR/NPF', year:2018, area:'Spondyloarthritis',
+   url:'https://rheumatology.org/psoriatic-arthritis-guideline',
+   orgRe:/\bacr\b|american college of rheumatology|\bnpf\b|psoriasis foundation/, topic:/psoriatic|\bpsa\b/, years:[2018], old:[]},
+  {id:'gout-2020', short:'Gout', org:'ACR', year:2020, area:'Crystal-induced Arthropathies',
+   url:'https://rheumatology.org/gout-guideline', supersedes:'2012 ACR gout guidelines',
+   topic:/gout|urate|hyperuric/, years:[2020], old:[2012]},
+  {id:'oa-2026', short:'Osteoarthritis of the hand, hip & knee', org:'ACR', year:2026, area:'Osteoarthritis & Related Disorders',
+   url:'https://rheumatology.org/osteoarthritis-guideline', supersedes:'2019 ACR/Arthritis Foundation OA guideline',
+   note:'Summary released September 2026; the full manuscript may still be pending.',
+   topic:/osteoarthritis|\boa\b/, not:/arthroplasty|joint replacement|\btha\b|\btka\b/, years:[2026], old:[2019,2012,2009]},
+  {id:'arthroplasty-2023', short:'Timing of elective hip & knee arthroplasty', org:'ACR/AAHKS', year:2023, area:'Osteoarthritis & Related Disorders',
+   url:'https://rheumatology.org/indications-for-total-hip-and-knee-arthroplasty-guideline',
+   orgRe:/\bacr\b|american college of rheumatology|aahks/, topic:/arthroplasty|joint replacement|\btha\b|\btka\b/, not:/perioperative|peri-operative/, years:[2023], old:[]},
+  {id:'giop-2022', short:'Glucocorticoid-induced osteoporosis', org:'ACR', year:2022, area:'Metabolic Bone Disease',
+   url:'https://rheumatology.org/glucocorticoid-induced-osteoporosis-guideline', supersedes:'2017 ACR GIOP guideline',
+   topic:/giop|glucocorticoid[- ]induced osteo|steroid[- ]induced osteo/, years:[2022,2023], old:[2017,2010]},
+  {id:'ild-2023', short:'ILD in systemic autoimmune rheumatic disease — screening, monitoring & treatment', org:'ACR/CHEST', year:2023, area:'Other Rheumatic & Connective Tissue Disorders',
+   url:'https://rheumatology.org/interstitial-lung-disease-guideline', note:'Two companion guidelines: screening & monitoring, and treatment.',
+   orgRe:/\bacr\b|american college of rheumatology|chest/, topic:/\bild\b|interstitial lung/, years:[2023,2024], old:[]},
+  {id:'vasc-2021', short:'Vasculitis — AAV, GCA, Takayasu, PAN, Kawasaki', org:'ACR/VF', year:2021, area:'Vasculitides',
+   url:'https://rheumatology.org/vasculitis-guideline',
+   orgRe:/\bacr\b|american college of rheumatology|vasculitis foundation|\bvf\b/,
+   topic:/vasculitis|\bgca\b|giant cell arteritis|takayasu|polyarteritis|\bpan\b|kawasaki|\baav\b|anca|\bgpa\b|\bmpa\b|\begpa\b|polyangiitis/, years:[2021], old:[]},
+  {id:'pmr-2015', short:'Polymyalgia rheumatica', org:'EULAR/ACR', year:2015, area:'Other Rheumatic & Connective Tissue Disorders',
+   url:'https://doi.org/10.1002/art.39333', note:'Joint EULAR/ACR recommendations (Dejaco et al., Arthritis Rheumatol 2015) — still the latest the ACR has co-signed. EULAR alone updated them in 2026 (entry below).',
+   orgRe:/eular|\bacr\b|american college of rheumatology/, topic:/\bpmr\b|polymyalgia/, years:[2015], old:[]},
+  {id:'pmr-lvv-eular-2025', short:'PMR & large-vessel vasculitis (EULAR)', org:'EULAR', year:2025, area:'Vasculitides',
+   url:'https://doi.org/10.1016/j.ard.2026.06.009', note:'EULAR only, published July 2026 (Mukhtyar et al., Ann Rheum Dis); updates the 2015 PMR and 2018 GCA/Takayasu EULAR recommendations. Not co-signed by the ACR, so older cards are not flagged.',
+   orgRe:/eular/, topic:/\bpmr\b|polymyalgia|\bgca\b|giant cell arteritis|takayasu|\btak\b|large[- ]vessel/, years:[2025,2026], old:[]},
+  {id:'jia-2026', short:'Juvenile idiopathic arthritis', org:'ACR', year:2026, area:'Miscellaneous (Rheum)',
+   url:'https://rheumatology.org/juvenile-idiopathic-arthritis-guideline',
+   note:'Summary released May 2026. Older ACR JIA documents are not flagged automatically — check which topics the 2026 update replaces.',
+   topic:/\bjia\b|juvenile idiopathic|juvenile arthritis/, years:[2026], old:[]},
+  {id:'repro-2020', short:'Reproductive health in rheumatic disease', org:'ACR', year:2020, area:'Basic & Clinical Sciences',
+   url:'https://rheumatology.org/reproductive-health-rheumatic-diseases-guideline',
+   topic:/reproductive|pregnan|contracep|lactat|breastfeed|fertil/, years:[2020], old:[]},
+  {id:'vax-2022', short:'Vaccinations in rheumatic disease', org:'ACR', year:2022, area:'Basic & Clinical Sciences',
+   url:'https://rheumatology.org/vaccinations-guideline',
+   topic:/vaccin|immuniz/, years:[2022,2023], old:[]},
+  {id:'periop-2022', short:'Perioperative management for elective hip/knee arthroplasty', org:'ACR/AAHKS', year:2022, area:'Basic & Clinical Sciences',
+   url:'https://rheumatology.org/perioperative-management-guideline', supersedes:'2017 ACR/AAHKS perioperative guideline',
+   orgRe:/\bacr\b|american college of rheumatology|aahks/, topic:/perioperative|peri-operative/, years:[2022], old:[2017]},
+  {id:'lyme-2020', short:'Lyme disease', org:'IDSA/AAN/ACR', year:2020, area:'Infections & Related Arthritides',
+   url:'https://rheumatology.org/lyme-disease-guideline', supersedes:'2006 IDSA Lyme guideline',
+   orgRe:/idsa|\baan\b|\bacr\b|american college of rheumatology/, topic:/lyme/, years:[2020], old:[2006]},
+];
+
+// ── Classification criteria ────────────────────────────────
+// Group rules: 'one' = exactly one option applies (may be a 0-point option);
+// 'any' = each item adds independently; 'max' = several may be present but
+// only the highest-weighted one counts. Items sharing an `alt` key never
+// appear together in a generated case. `neg` is an optional sentence used
+// when the item is absent; `distract` lines are true findings that score
+// nothing. Vignette sentences are original.
+const RH_CRITERIA=[
+ {id:'gout', name:'Gout', full:'2015 ACR/EULAR gout classification criteria', area:'Crystal-induced Arthropathies',
+  cite:'Neogi T, et al. Arthritis Rheumatol 2015;67:2557–68', threshold:8, max:23,
+  entry:{label:'≥1 episode of swelling, pain or tenderness in a peripheral joint or bursa', say:['Presents with a painful, swollen joint.','Presents with a hot, swollen, tender joint.']},
+  sufficient:{label:'MSU crystals in a symptomatic joint or bursa, or in a tophus', say:'Polarized microscopy of a joint aspirate shows negatively birefringent needle-shaped crystals.'},
+  ages:[35,80],
+  groups:[
+   {name:'Joints involved in episodes', pick:'one', opts:[
+     {id:'mtp',label:'1st MTP (as part of mono/oligo episode)',pts:2,say:'Attacks have involved the first metatarsophalangeal joint.'},
+     {id:'ankle',label:'Ankle or midfoot, without 1st MTP',pts:1,say:'Attacks have involved the ankle and midfoot but never the big toe.'},
+     {id:'otherj',label:'Other joints only',pts:0,say:'Attacks have involved only the knee and wrist.'}]},
+   {name:'Episode characteristics (1 point each)', pick:'any', items:[
+     {id:'ery',label:'Erythema over the joint',pts:1,say:'The skin over the joint turns red during attacks.'},
+     {id:'touch',label:'Cannot bear touch or pressure',pts:1,say:'During attacks the joint cannot bear even a bedsheet touching it.'},
+     {id:'walk',label:'Great difficulty walking or using the joint',pts:1,say:'During attacks walking is nearly impossible.'}]},
+   {name:'Time course (typical episode = ≥2 of: peak pain <24 h, resolution ≤14 days, full resolution between episodes)', pick:'one', opts:[
+     {id:'recur',label:'Recurrent typical episodes',pts:2,say:'There have been several attacks, each peaking within a day and fully resolving within 2 weeks, with no symptoms in between.'},
+     {id:'one',label:'One typical episode',pts:1,say:'This is the first attack: pain peaked within 12 hours and resolved completely in 9 days.'},
+     {id:'none',label:'No typical episode',pts:0,say:'Symptoms built up over a week and have persisted for 6 weeks.'}]},
+   {name:'Tophus', pick:'any', items:[
+     {id:'toph',label:'Tophus',pts:4,say:'A chalky white subcutaneous nodule overlies the olecranon.',neg:'No subcutaneous nodules are found.'}]},
+   {name:'Serum urate (off urate-lowering therapy, >4 weeks after an episode; highest value)', pick:'one', opts:[
+     {id:'u1',label:'Urate <4 mg/dL',pts:-4,say:['Serum urate is 3.4 mg/dL.','Serum urate is 3.8 mg/dL.']},
+     {id:'u2',label:'Urate 4 to <6 mg/dL',pts:0,say:['Serum urate is 5.1 mg/dL.','Serum urate is 4.6 mg/dL.']},
+     {id:'u3',label:'Urate 6 to <8 mg/dL',pts:2,say:['Serum urate is 7.2 mg/dL.','Serum urate is 6.4 mg/dL.']},
+     {id:'u4',label:'Urate 8 to <10 mg/dL',pts:3,say:['Serum urate is 9.1 mg/dL.','Serum urate is 8.3 mg/dL.']},
+     {id:'u5',label:'Urate ≥10 mg/dL',pts:4,say:['Serum urate is 10.9 mg/dL.','Serum urate is 11.6 mg/dL.']}]},
+   {name:'Synovial fluid of a symptomatic joint', pick:'any', items:[
+     {id:'sfneg',label:'MSU negative (examined by a trained observer)',pts:-2,say:'Fluid from an affected joint, read by an experienced microscopist, shows no crystals.'}]},
+   {name:'Imaging', pick:'any', items:[
+     {id:'dc',label:'Urate deposition on ultrasound (double contour) or DECT',pts:4,say:['Ultrasound shows a double-contour sign over the cartilage of an affected joint.','Dual-energy CT shows urate deposition at an affected joint.']},
+     {id:'eros',label:'Gout-type erosion on hand or foot radiograph',pts:4,say:'A foot radiograph shows a corticated erosion with an overhanging edge.'}]},
+  ],
+  notes:['Entry criterion first; MSU crystals in a symptomatic joint, bursa or tophus classify as gout without scoring.','Threshold ≥8 of a possible 23.']},
+
+ {id:'sle', name:'SLE', full:'2019 EULAR/ACR SLE classification criteria', area:'Lupus Erythematosus',
+  cite:'Aringer M, et al. Arthritis Rheumatol 2019;71:1400–12', threshold:10, max:null, needClinical:true,
+  entry:{label:'ANA ≥1:80 on HEp-2 cells (or equivalent), ever', say:['ANA is positive at 1:320.','ANA by HEp-2 immunofluorescence is 1:640.'], fail:['ANA by HEp-2 immunofluorescence has been negative on repeated testing.']},
+  ages:[18,45],
+  groups:[
+   {name:'Constitutional', pick:'max', clinical:true, items:[
+     {id:'fever',label:'Fever >38.3 °C',pts:2,say:'Temperature 38.7 °C with no infection found.'}]},
+   {name:'Hematologic', pick:'max', clinical:true, items:[
+     {id:'leuk',label:'Leukopenia <4,000/mm³',pts:3,say:'WBC 3,100/µL.'},
+     {id:'plt',label:'Thrombocytopenia <100,000/mm³',pts:4,say:'Platelets 71,000/µL.'},
+     {id:'aiha',label:'Autoimmune hemolysis',pts:4,say:'Hemolytic anemia with a positive direct antiglobulin test.'}]},
+   {name:'Neuropsychiatric', pick:'max', clinical:true, items:[
+     {id:'delir',label:'Delirium',pts:2,say:'Fluctuating confusion and inattention with no other cause found.'},
+     {id:'psych',label:'Psychosis',pts:3,say:'New delusions and hallucinations without delirium or another cause.'},
+     {id:'seiz',label:'Seizure',pts:5,say:'A generalized tonic-clonic seizure with no other cause found.'}]},
+   {name:'Mucocutaneous', pick:'max', clinical:true, items:[
+     {id:'alop',label:'Non-scarring alopecia',pts:2,say:'Diffuse non-scarring hair loss.'},
+     {id:'oral',label:'Oral ulcers',pts:2,say:'Painless ulcers on the hard palate.'},
+     {id:'scle',label:'Subacute cutaneous or discoid lupus',pts:4,say:['Discoid plaques with scarring on the scalp.','Annular scaly plaques on sun-exposed arms.']},
+     {id:'acle',label:'Acute cutaneous lupus',pts:6,say:'A photosensitive malar rash sparing the nasolabial folds.'}]},
+   {name:'Serosal', pick:'max', clinical:true, items:[
+     {id:'eff',label:'Pleural or pericardial effusion',pts:5,say:'A pleural effusion on chest imaging.'},
+     {id:'peri',label:'Acute pericarditis',pts:6,say:'Pleuritic chest pain with a pericardial rub and diffuse ST elevation.'}]},
+   {name:'Musculoskeletal', pick:'max', clinical:true, items:[
+     {id:'joint',label:'Joint involvement',pts:6,say:'Synovitis of both wrists and several MCP joints.'}]},
+   {name:'Renal', pick:'max', clinical:true, items:[
+     {id:'prot',label:'Proteinuria >0.5 g/24 h',pts:4,say:'Urine protein 1.1 g per 24 hours.'},
+     {id:'ln25',label:'Biopsy: class II or V lupus nephritis',pts:8,alt:'bx',say:['Kidney biopsy shows class V lupus nephritis.','Kidney biopsy shows class II lupus nephritis.']},
+     {id:'ln34',label:'Biopsy: class III or IV lupus nephritis',pts:10,alt:'bx',say:['Kidney biopsy shows class IV lupus nephritis.','Kidney biopsy shows class III lupus nephritis.']}]},
+   {name:'Antiphospholipid antibodies', pick:'max', items:[
+     {id:'apl',label:'aCL, anti-β2GPI or lupus anticoagulant',pts:2,say:['Lupus anticoagulant is positive.','Anti-β2-glycoprotein I IgG is positive.']}]},
+   {name:'Complement proteins', pick:'one', opts:[
+     {id:'cnorm',label:'C3 and C4 normal',pts:0,say:'C3 and C4 are normal.'},
+     {id:'clow1',label:'Low C3 or low C4',pts:3,say:['C3 is low; C4 is normal.','C4 is low; C3 is normal.']},
+     {id:'clow2',label:'Low C3 and low C4',pts:4,say:'Both C3 and C4 are low.'}]},
+   {name:'SLE-specific antibodies', pick:'max', items:[
+     {id:'dsdna',label:'Anti-dsDNA or anti-Smith',pts:6,say:['Anti-dsDNA is positive by a highly specific assay.','Anti-Smith antibodies are present.']}]},
+  ],
+  distract:['Anti-Ro/SSA is positive.','Rheumatoid factor is weakly positive.','Anti-histone antibodies are positive.'],
+  notes:['Entry: ANA ≥1:80 at any time. Count a criterion only if nothing explains it better.','Within each domain only the highest-weighted criterion counts.','Classify as SLE with ≥10 points AND at least one clinical criterion.']},
+
+ {id:'ssc', name:'Systemic sclerosis', full:'2013 ACR/EULAR systemic sclerosis classification criteria', area:'Other Rheumatic & Connective Tissue Disorders',
+  cite:'van den Hoogen F, et al. Arthritis Rheum 2013;65:2737–47', threshold:9, max:null,
+  sufficient:{label:'Skin thickening of the fingers of both hands extending proximal to the MCP joints (9 points)', say:'Skin thickening on both hands runs from the fingers past the knuckles onto the backs of the hands.'},
+  exclusions:{label:'Not applicable to skin thickening that spares the fingers, or to a scleroderma-like disorder that better explains the findings', say:['The skin thickening involves the trunk and thighs but spares the fingers.']},
+  ages:[30,70],
+  groups:[
+   {name:'Skin thickening of the fingers (count the higher)', pick:'max', items:[
+     {id:'puffy',label:'Puffy fingers',pts:2,say:'Diffusely puffy, swollen fingers.'},
+     {id:'sclero',label:'Sclerodactyly (distal to MCPs, proximal to PIPs)',pts:4,say:'Thick, tight skin on the fingers that stops short of the MCP joints.'}]},
+   {name:'Fingertip lesions (count the higher)', pick:'max', items:[
+     {id:'dul',label:'Digital tip ulcers',pts:2,say:'A healing ulcer on the tip of one finger.'},
+     {id:'pit',label:'Fingertip pitting scars',pts:3,say:'Small pitted scars on several fingertips.'}]},
+   {name:'Telangiectasia', pick:'any', items:[{id:'tel',label:'Telangiectasia',pts:2,say:'Mat-like telangiectasias on the face and palms.'}]},
+   {name:'Abnormal nailfold capillaries', pick:'any', items:[{id:'nfc',label:'Abnormal nailfold capillaries',pts:2,say:'Nailfold capillaroscopy shows giant loops and capillary dropout.'}]},
+   {name:'PAH and/or ILD (maximum 2)', pick:'max', items:[
+     {id:'pah',label:'Pulmonary arterial hypertension',pts:2,say:'Right heart catheterization confirms pulmonary arterial hypertension.'},
+     {id:'ild',label:'Interstitial lung disease',pts:2,say:'Chest CT shows basilar fibrotic interstitial lung disease.'}]},
+   {name:'Raynaud phenomenon', pick:'any', items:[{id:'rp',label:'Raynaud phenomenon',pts:3,say:'Fingers turn white, then blue, in the cold.'}]},
+   {name:'SSc-related antibodies (maximum 3)', pick:'max', items:[
+     {id:'aca',label:'Anticentromere',pts:3,alt:'ab',say:'Anticentromere antibodies are positive.'},
+     {id:'scl',label:'Anti-topoisomerase I (Scl-70)',pts:3,alt:'ab',say:'Anti-Scl-70 (topoisomerase I) is positive.'},
+     {id:'rnap',label:'Anti-RNA polymerase III',pts:3,alt:'ab',say:'Anti-RNA polymerase III is positive.'}]},
+  ],
+  distract:['ANA is positive with a nucleolar pattern.','Esophageal dysmotility on manometry.'],
+  notes:['Skin thickening of both hands proximal to the MCPs is sufficient on its own (9 points).','Threshold ≥9.','Do not apply when the fingers are spared or another disorder explains the picture.']},
+
+ {id:'sjogren', name:'Sjögren disease', full:'2016 ACR/EULAR primary Sjögren syndrome classification criteria', area:'Other Rheumatic & Connective Tissue Disorders',
+  cite:'Shiboski CH, et al. Arthritis Rheumatol 2017;69:35–45', threshold:4, max:9,
+  entry:{label:'Dry eye or dry mouth symptoms, or suspected Sjögren from an ESSDAI domain', say:['Dry eyes and a dry mouth for more than 3 months.','Uses artificial tears more than three times a day.']},
+  exclusions:{label:'Head/neck radiation, active HCV (by PCR), AIDS, sarcoidosis, amyloidosis, GVHD, IgG4-related disease', say:['Received radiation for a head and neck cancer 4 years ago.','Hepatitis C RNA is detectable by PCR.','Biopsy elsewhere shows IgG4-related disease.']},
+  ages:[35,70],
+  groups:[
+   {name:'Labial salivary gland biopsy', pick:'any', items:[{id:'lsg',label:'Focal lymphocytic sialadenitis, focus score ≥1',pts:3,say:'Labial gland biopsy shows focal lymphocytic sialadenitis with a focus score of 2.',neg:'Labial gland biopsy shows nonspecific chronic sialadenitis.'}]},
+   {name:'Anti-SSA/Ro', pick:'any', items:[{id:'ro',label:'Anti-SSA/Ro positive',pts:3,say:'Anti-SSA/Ro is positive.',neg:'Anti-SSA/Ro is negative.'}]},
+   {name:'Ocular staining', pick:'any', items:[{id:'oss',label:'Ocular staining score ≥5 (or van Bijsterveld ≥4) in ≥1 eye',pts:1,say:'Ocular staining score is 6 in the right eye.'}]},
+   {name:'Schirmer test', pick:'any', items:[{id:'schirm',label:'Schirmer ≤5 mm in 5 min in ≥1 eye',pts:1,say:'Schirmer test wets 3 mm in 5 minutes on the left.'}]},
+   {name:'Salivary flow', pick:'any', items:[{id:'uws',label:'Unstimulated whole saliva ≤0.1 mL/min',pts:1,say:'Unstimulated whole saliva flow is 0.05 mL/min.'}]},
+  ],
+  distract:['Anti-SSB/La is positive.','Rheumatoid factor is positive.','ANA is 1:640, speckled.'],
+  notes:['Threshold ≥4. Anti-SSB/La alone does not score.','Stop anticholinergic drugs long enough before measuring dryness.']},
+
+ {id:'gpa', name:'GPA', full:'2022 ACR/EULAR granulomatosis with polyangiitis classification criteria', area:'Vasculitides',
+  cite:'Robson JC, et al. Arthritis Rheumatol 2022;74:393–9', threshold:5, max:null,
+  entry:{label:'Diagnosis of small- or medium-vessel vasculitis, mimics excluded', say:['Small-vessel vasculitis has been diagnosed and mimics excluded.']},
+  ages:[30,75],
+  groups:[{name:'Items', pick:'any', items:[
+     {id:'nasal',label:'Nasal involvement (bloody discharge, crusting, congestion, ulcers, septal perforation)',pts:3,say:'Months of bloody nasal crusting and congestion.'},
+     {id:'cart',label:'Cartilaginous involvement',pts:2,say:['A saddle-nose deformity.','Subglottic stenosis causing stridor.']},
+     {id:'hear',label:'Conductive or sensorineural hearing loss',pts:1,say:'New conductive hearing loss.'},
+     {id:'pr3',label:'cANCA or anti-PR3 positive',pts:5,alt:'anca',say:'PR3-ANCA is positive.'},
+     {id:'nod',label:'Lung nodules, mass or cavitation on imaging',pts:2,say:'Chest CT shows several cavitating nodules.'},
+     {id:'gran',label:'Granuloma, granulomatous inflammation or giant cells on biopsy',pts:2,say:'Biopsy shows extravascular granulomatous inflammation.'},
+     {id:'sinus',label:'Sinus/nasal inflammation, effusion or mastoiditis on imaging',pts:1,say:'Sinus CT shows opacification and mucosal thickening.'},
+     {id:'gn',label:'Pauci-immune glomerulonephritis on biopsy',pts:1,say:'Kidney biopsy shows pauci-immune crescentic glomerulonephritis.'},
+     {id:'mpo',label:'pANCA or anti-MPO positive',pts:-1,alt:'anca',say:'MPO-ANCA is positive.'},
+     {id:'eos',label:'Eosinophils ≥1×10⁹/L',pts:-4,say:'Peak eosinophil count 1,800/µL.'}]}],
+  notes:['Apply only after small- or medium-vessel vasculitis is diagnosed and mimics are excluded.','Threshold ≥5.']},
+
+ {id:'mpa', name:'MPA', full:'2022 ACR/EULAR microscopic polyangiitis classification criteria', area:'Vasculitides',
+  cite:'Suppiah R, et al. Arthritis Rheumatol 2022;74:400–6', threshold:5, max:null,
+  entry:{label:'Diagnosis of small- or medium-vessel vasculitis, mimics excluded', say:['Small-vessel vasculitis has been diagnosed and mimics excluded.']},
+  ages:[45,85],
+  groups:[{name:'Items', pick:'any', items:[
+     {id:'mpo',label:'pANCA or anti-MPO positive',pts:6,alt:'anca',say:'MPO-ANCA is positive.'},
+     {id:'gn',label:'Pauci-immune glomerulonephritis on biopsy',pts:3,say:'Kidney biopsy shows pauci-immune necrotizing glomerulonephritis.'},
+     {id:'ild',label:'Lung fibrosis or ILD on imaging',pts:3,say:'Chest CT shows basilar fibrotic interstitial lung disease.'},
+     {id:'nasal',label:'Sinonasal symptoms or signs',pts:-3,say:'Months of bloody nasal discharge and crusting.'},
+     {id:'pr3',label:'cANCA or anti-PR3 positive',pts:-1,alt:'anca',say:'PR3-ANCA is positive.'},
+     {id:'eos',label:'Eosinophils ≥1×10⁹/L',pts:-4,say:'Peak eosinophil count 2,200/µL.'}]}],
+  notes:['Threshold ≥5.']},
+
+ {id:'egpa', name:'EGPA', full:'2022 ACR/EULAR eosinophilic granulomatosis with polyangiitis classification criteria', area:'Vasculitides',
+  cite:'Grayson PC, et al. Arthritis Rheumatol 2022;74:386–92', threshold:6, max:null,
+  entry:{label:'Diagnosis of small- or medium-vessel vasculitis, mimics excluded', say:['Small-vessel vasculitis has been diagnosed and mimics excluded.']},
+  ages:[25,70],
+  groups:[{name:'Items', pick:'any', items:[
+     {id:'eos',label:'Eosinophils ≥1×10⁹/L',pts:5,say:'Peak eosinophil count 3,400/µL.'},
+     {id:'asth',label:'Obstructive airway disease',pts:3,say:'Adult-onset asthma.'},
+     {id:'poly',label:'Nasal polyps',pts:3,say:'Nasal polyps on endoscopy.'},
+     {id:'pr3',label:'cANCA or anti-PR3 positive',pts:-3,say:'PR3-ANCA is positive.'},
+     {id:'eosinf',label:'Extravascular eosinophilic-predominant inflammation',pts:2,say:'Biopsy shows eosinophil-rich inflammation outside vessel walls.'},
+     {id:'mono',label:'Mononeuritis multiplex or motor neuropathy (not radiculopathy)',pts:1,say:'Sudden left foot drop, then right wrist drop.'},
+     {id:'hem',label:'Hematuria',pts:-1,say:'Urinalysis shows microscopic hematuria.'}]}],
+  distract:['MPO-ANCA is positive.'],
+  notes:['Threshold ≥6. MPO-ANCA does not score.']},
+
+ {id:'gca', name:'Giant cell arteritis', full:'2022 ACR/EULAR giant cell arteritis classification criteria', area:'Vasculitides',
+  cite:'Ponte C, et al. Arthritis Rheumatol 2022;74:1881–9', threshold:6, max:null,
+  entry:{label:'Age ≥50 at diagnosis (after a diagnosis of medium/large-vessel vasculitis)', age:{ok:[52,85],fail:[36,48]}, say:['Large-vessel vasculitis has been diagnosed and mimics excluded.']},
+  groups:[{name:'Items', pick:'any', items:[
+     {id:'stiff',label:'Morning stiffness of shoulders/neck',pts:2,say:'Morning stiffness of the shoulders and neck.'},
+     {id:'vis',label:'Sudden visual loss',pts:3,say:'Sudden painless loss of vision in one eye.'},
+     {id:'jaw',label:'Jaw or tongue claudication',pts:2,say:'Jaw aching while chewing that eases with rest.'},
+     {id:'ha',label:'New temporal headache',pts:2,say:'A new right temporal headache.'},
+     {id:'scalp',label:'Scalp tenderness',pts:2,say:'The scalp is tender when brushing hair.'},
+     {id:'ta',label:'Abnormal temporal artery exam',pts:2,say:'The temporal artery is beaded with a reduced pulse.'},
+     {id:'esr',label:'Max ESR ≥50 mm/h or max CRP ≥10 mg/L',pts:3,say:['ESR 82 mm/h.','CRP 46 mg/L.']},
+     {id:'bx',label:'Positive temporal artery biopsy or halo sign on ultrasound',pts:5,say:['Temporal artery ultrasound shows a halo sign.','Temporal artery biopsy shows vasculitis.']},
+     {id:'axil',label:'Bilateral axillary involvement on imaging',pts:2,say:'Imaging shows inflammation of both axillary arteries.'},
+     {id:'pet',label:'FDG-PET activity throughout the aorta',pts:2,say:'FDG-PET shows uptake along the whole aorta.'}]}],
+  notes:['Absolute requirement: age ≥50 at diagnosis.','Threshold ≥6.']},
+
+ {id:'tak', name:'Takayasu arteritis', full:'2022 ACR/EULAR Takayasu arteritis classification criteria', area:'Vasculitides',
+  cite:'Grayson PC, et al. Arthritis Rheumatol 2022;74:1872–80', threshold:5, max:null, sexItem:'fem',
+  entry:{label:'Age ≤60 at diagnosis and imaging evidence of vasculitis', age:{ok:[19,45],fail:[64,78]}, say:['CT angiography shows thickened walls in large arteries.']},
+  groups:[
+   {name:'Clinical', pick:'any', items:[
+     {id:'fem',label:'Female sex',pts:1,say:''},
+     {id:'ang',label:'Angina or ischemic cardiac pain',pts:2,say:'Exertional chest pain typical of angina.'},
+     {id:'claud',label:'Arm or leg claudication',pts:2,say:'The left arm aches with use and recovers with rest.'},
+     {id:'bruit',label:'Vascular bruit',pts:2,say:'A bruit over the left subclavian artery.'},
+     {id:'pulse',label:'Reduced pulse in an upper extremity',pts:2,say:'A weak left radial pulse.'},
+     {id:'carot',label:'Carotid abnormality (reduced pulse or tenderness)',pts:2,say:'Tenderness over the right carotid artery.'},
+     {id:'sbp',label:'Arm SBP difference ≥20 mmHg',pts:1,say:'Systolic pressures differ by 28 mmHg between the arms.'}]},
+   {name:'Number of affected arterial territories', pick:'one', opts:[
+     {id:'t1',label:'One territory',pts:1,say:'Angiography shows disease in one arterial territory.'},
+     {id:'t2',label:'Two territories',pts:2,say:'Angiography shows disease in two arterial territories.'},
+     {id:'t3',label:'Three or more territories',pts:3,say:'Angiography shows disease in four arterial territories.'}]},
+   {name:'Imaging pattern', pick:'any', items:[
+     {id:'pair',label:'Symmetric involvement of paired arteries',pts:1,say:'Both subclavian arteries are narrowed.'},
+     {id:'abd',label:'Abdominal aorta plus renal or mesenteric involvement',pts:3,say:'The abdominal aorta and a renal artery are involved.'}]},
+  ],
+  // Findings that imply arteries are involved set a floor on the territory count.
+  fix:cs=>{
+    const t=new Set(), has=id=>cs.present.has(id);
+    if(has('bruit')||has('pulse')||has('claud')||has('sbp')) t.add('lsub');
+    if(has('carot')) t.add('rcar');
+    if(has('pair')){ t.add('lsub'); t.add('rsub'); }
+    if(has('abd')){ t.add('abd'); t.add('ren'); }
+    const need=t.size>=3?'t3':t.size===2?'t2':null, rank={t1:1,t2:2,t3:3};
+    if(need && rank[cs.choice[1]]<rank[need]) cs.choice[1]=need;
+  },
+  notes:['Absolute requirements: age ≤60 at diagnosis and imaging evidence of large-vessel vasculitis.','Threshold ≥5.']},
+
+ {id:'pmr', name:'Polymyalgia rheumatica', full:'2012 EULAR/ACR provisional PMR classification criteria', area:'Other Rheumatic & Connective Tissue Disorders',
+  cite:'Dasgupta B, et al. Arthritis Rheum 2012;64:943–54', threshold:4, thresholdUS:5, max:null,
+  entry:{label:'Age ≥50, bilateral shoulder aching, abnormal CRP and/or ESR', age:{ok:[55,85],fail:[38,47]}, say:['Both shoulders ache, and the CRP is elevated.'], fail:['Both shoulders ache, but CRP and ESR are normal.']},
+  groups:[
+   {name:'Clinical', pick:'any', items:[
+     {id:'ms',label:'Morning stiffness >45 minutes',pts:2,say:'Morning stiffness lasts about 2 hours.',neg:'Morning stiffness lasts about 15 minutes.'},
+     {id:'hip',label:'Hip pain or limited range of motion',pts:1,say:'Hip girdle pain with reduced range of motion.'},
+     {id:'rfneg',label:'Absence of RF or ACPA',pts:2,say:'RF and anti-CCP are negative.',neg:'Anti-CCP is positive.'},
+     {id:'nojoint',label:'Absence of other joint involvement',pts:1,say:'No other joints are painful or swollen.',neg:'Several MCP joints are swollen.'}]},
+   {name:'Ultrasound (when performed)', pick:'any', us:true, items:[
+     {id:'us1',label:'≥1 shoulder (bursitis/tenosynovitis/synovitis) and ≥1 hip (synovitis/trochanteric bursitis)',pts:1,say:'Ultrasound: subdeltoid bursitis in one shoulder and trochanteric bursitis in one hip.'},
+     {id:'us2',label:'Both shoulders (bursitis, tenosynovitis or synovitis)',pts:1,say:'Ultrasound: subdeltoid bursitis or biceps tenosynovitis in both shoulders.'}]},
+  ],
+  notes:['Required: age ≥50, bilateral shoulder aching and abnormal CRP/ESR.','Threshold ≥4 without ultrasound (0–6); ≥5 with ultrasound (0–8).']},
+
+ {id:'caspar', name:'Psoriatic arthritis (CASPAR)', full:'2006 CASPAR criteria for psoriatic arthritis', area:'Spondyloarthritis',
+  cite:'Taylor W, et al. Arthritis Rheum 2006;54:2665–73', threshold:3, max:null,
+  entry:{label:'Inflammatory articular disease (joint, spine or entheseal)', say:['Inflammatory arthritis of the knees and several DIP joints.','Inflammatory back pain and a swollen ankle.']},
+  ages:[25,65],
+  groups:[
+   {name:'Psoriasis (current 2; otherwise personal history 1; otherwise family history 1)', pick:'one', opts:[
+     {id:'pscur',label:'Current psoriasis',pts:2,say:'Scaly plaques on both elbows, confirmed as psoriasis.'},
+     {id:'pshx',label:'Personal history of psoriasis',pts:1,say:'Psoriasis was diagnosed in the past; none is visible now.'},
+     {id:'psfh',label:'Family history of psoriasis',pts:1,say:'No psoriasis now or before; a parent has psoriasis.'},
+     {id:'psno',label:'No psoriasis or family history',pts:0,say:'No personal or family history of psoriasis.'}]},
+   {name:'Other features', pick:'any', items:[
+     {id:'nail',label:'Psoriatic nail dystrophy',pts:1,say:'Nail pitting and onycholysis.'},
+     {id:'rfneg',label:'Negative rheumatoid factor',pts:1,say:'RF is negative by ELISA.',neg:'RF is positive.'},
+     {id:'dact',label:'Dactylitis (current or recorded history)',pts:1,say:'A swollen sausage-shaped second toe.'},
+     {id:'nbf',label:'Juxta-articular new bone formation on hand/foot radiograph',pts:1,say:'Hand radiograph shows ill-defined new bone next to a joint margin.'}]},
+  ],
+  notes:['Entry: inflammatory joint, spine or entheseal disease.','Threshold ≥3.']},
+
+ {id:'asas', name:'Axial SpA (ASAS)', full:'2009 ASAS classification criteria for axial spondyloarthritis', area:'Spondyloarthritis',
+  cite:'Rudwaleit M, et al. Ann Rheum Dis 2009;68:777–83', kind:'arms', threshold:null, max:null,
+  entry:{label:'Back pain ≥3 months with onset before age 45', age:{ok:[24,40],fail:[55,66]}, say:['Low back pain for the past 9 months.','Chronic low back pain for 2 years.']},
+  groups:[
+   {name:'Imaging', pick:'any', items:[{id:'sii',label:'Sacroiliitis on MRI or definite radiographic sacroiliitis',pts:0,say:'MRI shows bone marrow edema in both sacroiliac joints.',neg:'Sacroiliac joint MRI is normal.'}]},
+   {name:'HLA-B27', pick:'any', items:[{id:'b27',label:'HLA-B27',pts:0,say:'HLA-B27 is positive.',neg:'HLA-B27 is negative.'}]},
+   {name:'SpA features', pick:'any', items:[
+     {id:'ibp',label:'Inflammatory back pain',pts:0,say:'The pain began insidiously, eases with exercise but not rest, and wakes the patient in the second half of the night.'},
+     {id:'arth',label:'Arthritis',pts:0,say:'A swollen left knee.'},
+     {id:'enth',label:'Enthesitis (heel)',pts:0,say:'Tenderness at the Achilles insertion.'},
+     {id:'uv',label:'Uveitis',pts:0,say:'A past episode of anterior uveitis.'},
+     {id:'dact',label:'Dactylitis',pts:0,say:'A sausage-shaped toe.'},
+     {id:'pso',label:'Psoriasis',pts:0,say:'Psoriasis on the scalp.'},
+     {id:'ibd',label:'Crohn disease or ulcerative colitis',pts:0,say:'Known Crohn disease.'},
+     {id:'nsaid',label:'Good response to NSAIDs',pts:0,say:'Pain largely resolved within 2 days of full-dose naproxen.'},
+     {id:'fh',label:'Family history of SpA',pts:0,say:'A parent has ankylosing spondylitis.'},
+     {id:'crp',label:'Elevated CRP',pts:0,say:'CRP is elevated.'}]},
+  ],
+  notes:['Imaging arm: sacroiliitis + ≥1 SpA feature (HLA-B27 counts as a feature).','Clinical arm: HLA-B27 + ≥2 other SpA features.']},
+
+ {id:'ra', name:'Rheumatoid arthritis', full:'2010 ACR/EULAR rheumatoid arthritis classification criteria', area:'Rheumatoid Arthritis',
+  cite:'Aletaha D, et al. Arthritis Rheum 2010;62:2569–81', threshold:6, max:10,
+  entry:{label:'≥1 joint with definite clinical synovitis not better explained by another disease', say:['At least one joint has definite synovitis with no better explanation.']},
+  ages:[30,70],
+  groups:[
+   {name:'Joint involvement', pick:'one', opts:[
+     {id:'j1',label:'1 large joint',pts:0,say:'Only the right knee is swollen.'},
+     {id:'j2',label:'2–10 large joints',pts:1,say:'Both knees and the left ankle are swollen.'},
+     {id:'j3',label:'1–3 small joints',pts:2,say:'The right 2nd and 3rd MCP joints are swollen.'},
+     {id:'j4',label:'4–10 small joints',pts:3,say:'Six MCP and two PIP joints are swollen.'},
+     {id:'j5',label:'>10 joints (≥1 small)',pts:5,say:'Both wrists, all ten MCPs and several PIPs are swollen.'}]},
+   {name:'Serology', pick:'one', opts:[
+     {id:'s0',label:'RF and ACPA negative',pts:0,say:'RF and anti-CCP are negative.'},
+     {id:'s2',label:'Low-positive RF or ACPA (≤3× ULN)',pts:2,say:'Anti-CCP is twice the upper limit of normal; RF is negative.'},
+     {id:'s3',label:'High-positive RF or ACPA (>3× ULN)',pts:3,say:'Anti-CCP is 8 times the upper limit of normal.'}]},
+   {name:'Acute-phase reactants', pick:'one', opts:[
+     {id:'a0',label:'Normal CRP and ESR',pts:0,say:'CRP and ESR are normal.'},
+     {id:'a1',label:'Abnormal CRP or ESR',pts:1,say:'CRP is elevated.'}]},
+   {name:'Duration of symptoms', pick:'one', opts:[
+     {id:'d0',label:'<6 weeks',pts:0,say:'Symptoms began 3 weeks ago.'},
+     {id:'d1',label:'≥6 weeks',pts:1,say:'Symptoms began 4 months ago.'}]},
+  ],
+  notes:['Entry: definite synovitis in ≥1 joint not better explained by another disease.','Threshold ≥6 of 10.','Small joints: MCPs, PIPs, 2nd–5th MTPs, thumb IPs and wrists.']},
+];
+
+// ── Drug safety ────────────────────────────────────────────
+// Short, board-style summaries. Reproductive items follow the 2020 ACR
+// reproductive health guideline, vaccine items the 2022 ACR vaccine guideline
+// and surgical items the 2022 ACR/AAHKS perioperative guideline. Other fields
+// follow FDA labeling and the named guideline.
+const DRUG_SRC={
+  preg:'ACR 2020 reproductive health guideline', lact:'ACR 2020 reproductive health guideline',
+  periop:'ACR/AAHKS 2022 perioperative guideline', vax:'ACR 2022 vaccine guideline'
+};
+const DRUG_FIELDS=[
+  {k:'mech',   q:'mechanism of action'},
+  {k:'screen', q:'what to check before starting'},
+  {k:'monitor',q:'monitoring on treatment'},
+  {k:'tox',    q:'key toxicities and boxed warnings'},
+  {k:'preg',   q:'use around conception and in pregnancy'},
+  {k:'lact',   q:'use while breastfeeding'},
+  {k:'periop', q:'management around elective hip/knee arthroplasty'},
+  {k:'vax',    q:'vaccine timing'},
+];
+const RH_DRUGS=[
+ {id:'mtx', name:'Methotrexate', cls:'Conventional DMARDs',
+  mech:'Folate antagonist; at low doses adenosine release (via AICAR transformylase inhibition) drives most of the anti-inflammatory effect.',
+  screen:'CBC, liver tests, creatinine; hepatitis B and C serologies (ACR 2008 advised testing those at risk; many test everyone). Avoid with heavy alcohol use and when CrCl <30.',
+  monitor:'CBC, liver tests and creatinine every 2–4 weeks for the first 3 months (and after dose increases), every 8–12 weeks for months 3–6, then every 12 weeks.',
+  tox:'Cytopenias, hepatotoxicity, pneumonitis, mucositis (folic acid lowers GI and liver toxicity), teratogen. Trimethoprim-sulfamethoxazole raises the risk of marrow suppression.',
+  preg:'Stop 1–3 months before conception; contraindicated in pregnancy. Men may continue.',
+  lact:'Avoid (conditional).', periop:'Continue.',
+  vax:'Hold for 2 weeks after influenza vaccination if disease activity allows.', src:{screen:'ACR 2008 DMARD monitoring recommendations',monitor:'ACR 2008 DMARD monitoring recommendations'}},
+ {id:'lef', name:'Leflunomide', cls:'Conventional DMARDs',
+  mech:'Inhibits dihydroorotate dehydrogenase, blocking de novo pyrimidine synthesis in activated lymphocytes.',
+  screen:'CBC, liver tests, creatinine, blood pressure; hepatitis B and C serologies (ACR 2008 advised testing those at risk; many test everyone).',
+  monitor:'CBC and liver tests on the same schedule as methotrexate; blood pressure.',
+  tox:'Boxed warnings: hepatotoxicity and embryo-fetal toxicity. Also hypertension, diarrhea, weight loss, peripheral neuropathy. Enterohepatic recirculation keeps it in the body for up to 2 years.',
+  preg:'Stop before conception; if the level is still detectable, give a cholestyramine washout (8 g three times daily for 11 days) until it is <0.02 mg/L. Men may continue.',
+  lact:'Avoid.', periop:'Continue.', src:{screen:'ACR 2008 DMARD monitoring recommendations',monitor:'ACR 2008 DMARD monitoring recommendations'}},
+ {id:'hcq', name:'Hydroxychloroquine', cls:'Conventional DMARDs',
+  mech:'Raises lysosomal pH and interferes with endosomal Toll-like receptor (TLR7/9) signaling and antigen presentation.',
+  screen:'Baseline eye exam within the first year to look for existing maculopathy. Dose ≤5 mg/kg of real body weight per day.',
+  monitor:'Annual retinal screening (SD-OCT plus automated visual fields) after 5 years, or sooner with major risk factors (high dose, CKD, tamoxifen, existing macular disease).',
+  tox:'Retinopathy (bull\'s-eye maculopathy), cardiomyopathy and QT prolongation, hypoglycemia, skin hyperpigmentation, rare myopathy.',
+  preg:'Continue (strong recommendation) — stopping raises the risk of lupus flares.',
+  lact:'Compatible.', periop:'Continue.', src:{screen:'AAO 2016 hydroxychloroquine screening',monitor:'AAO 2016 hydroxychloroquine screening'}},
+ {id:'ssz', name:'Sulfasalazine', cls:'Conventional DMARDs',
+  mech:'Split by gut bacteria into 5-aminosalicylic acid and sulfapyridine; anti-inflammatory and immunomodulatory.',
+  screen:'CBC, liver tests, creatinine; consider G6PD testing in patients at risk of deficiency.',
+  monitor:'CBC and liver tests every 2–4 weeks for the first 3 months, then less often.',
+  tox:'GI upset, rash and sulfa hypersensitivity (including DRESS), agranulocytosis (mostly in the first months), hepatotoxicity, hemolysis with G6PD deficiency, reversible oligospermia, orange urine.',
+  preg:'Continue (strong recommendation).',
+  lact:'Compatible in healthy full-term infants.', periop:'Continue.', src:{screen:'ACR 2008 DMARD monitoring recommendations',monitor:'ACR 2008 DMARD monitoring recommendations'}},
+ {id:'aza', name:'Azathioprine', cls:'Immunosuppressants',
+  mech:'Prodrug of 6-mercaptopurine; a purine analog that blocks lymphocyte proliferation.',
+  screen:'TPMT (and ideally NUDT15) genotype or enzyme activity; CBC and liver tests.',
+  monitor:'CBC and liver tests — frequently at first, then every 1–3 months.',
+  tox:'Myelosuppression (severe with TPMT or NUDT15 deficiency), hepatotoxicity, pancreatitis, malignancy (lymphoma, skin cancer). Allopurinol and febuxostat block its breakdown — avoid or cut the azathioprine dose sharply.',
+  preg:'Continue (strong recommendation).',
+  lact:'Compatible.', periop:'Severe SLE: continue. Non-severe SLE: hold about 1 week before surgery.'},
+ {id:'mmf', name:'Mycophenolate', cls:'Immunosuppressants',
+  mech:'Inhibits inosine monophosphate dehydrogenase, depleting guanosine nucleotides in lymphocytes.',
+  screen:'CBC, liver tests, pregnancy test and reliable contraception (REMS program).',
+  monitor:'CBC regularly, more often in the first months.',
+  tox:'Boxed warnings: embryo-fetal toxicity, malignancy, serious infections. Also GI upset and cytopenias.',
+  preg:'Stop at least 6 weeks before conception, leaving time to confirm the disease stays quiet on a pregnancy-compatible drug. Men may continue.',
+  lact:'Avoid.', periop:'Severe SLE: continue. Non-severe SLE: hold about 1 week before surgery.'},
+ {id:'cyc', name:'Cyclophosphamide', cls:'Immunosuppressants',
+  mech:'Alkylating agent that cross-links DNA in dividing lymphocytes.',
+  screen:'CBC, urinalysis, creatinine, pregnancy test; discuss fertility preservation (GnRH agonist for premenopausal women, sperm banking for men).',
+  monitor:'CBC (white-cell nadir about 10–14 days after a dose) and urinalysis for hematuria.',
+  tox:'Hemorrhagic cystitis (acrolein; mesna and hydration lower risk), bladder cancer, ovarian and testicular failure, myelosuppression, infections including PJP, later malignancy, teratogen.',
+  preg:'Stop 3 months before conception. In pregnancy use only for life- or organ-threatening disease, and only in the 2nd or 3rd trimester. Men should also stop 12 weeks before conception.',
+  lact:'Avoid.'},
+ {id:'csa', name:'Cyclosporine', cls:'Immunosuppressants',
+  mech:'Calcineurin inhibitor; blocks NFAT-driven IL-2 transcription in T cells.',
+  screen:'Blood pressure, creatinine, potassium, magnesium, lipids, liver tests.',
+  monitor:'Blood pressure and creatinine frequently; drug levels; potassium and magnesium.',
+  tox:'Nephrotoxicity, hypertension, hyperkalemia, hypomagnesemia, hyperuricemia and gout, gingival hyperplasia, hirsutism, tremor. Many CYP3A4 drug interactions.',
+  preg:'Continue (conditional); monitor blood pressure.',
+  lact:'Compatible.', periop:'Severe SLE: continue. Non-severe SLE: hold about 1 week before surgery.'},
+ {id:'tac', name:'Tacrolimus', cls:'Immunosuppressants',
+  mech:'Calcineurin inhibitor that binds FKBP12; blocks IL-2 transcription in T cells.',
+  screen:'Blood pressure, creatinine, glucose, potassium, magnesium.',
+  monitor:'Trough levels, creatinine, glucose and blood pressure.',
+  tox:'Nephrotoxicity, new-onset diabetes, neurotoxicity (tremor, headache, PRES), hypertension, hyperkalemia. CYP3A4 interactions.',
+  preg:'Continue (conditional); monitor blood pressure.',
+  lact:'Compatible.', periop:'Severe SLE: continue. Non-severe SLE: hold about 1 week before surgery.'},
+ {id:'tnfi', name:'TNF inhibitors', cls:'Biologics',
+  mech:'Neutralize TNF-α: infliximab, adalimumab, golimumab and certolizumab are antibodies; etanercept is a soluble receptor fusion protein.',
+  screen:'Latent TB (IGRA or TST), hepatitis B (HBsAg, anti-HBc) and C. Avoid in NYHA class III–IV heart failure and demyelinating disease.',
+  monitor:'Watch for infection, including TB, despite a negative screen.',
+  tox:'Boxed warnings: serious infections (TB reactivation, invasive fungal) and malignancy (lymphoma). Also demyelination, drug-induced lupus, worsening heart failure, paradoxical psoriasis.',
+  preg:'Continue before and during pregnancy (conditional). Certolizumab, with minimal placental transfer, is compatible throughout (strong); the others may be stopped in the 3rd trimester if the disease is quiet.',
+  lact:'Compatible.', periop:'Hold and schedule surgery after the next dose would have been due — e.g. adalimumab every 2 weeks → surgery in week 3.',
+  vax:'Non-live vaccines can be given without holding. Infants exposed in the 2nd or 3rd trimester can still get rotavirus vaccine in the first 6 months (conditional).'},
+ {id:'aba', name:'Abatacept', cls:'Biologics',
+  mech:'CTLA4-Ig fusion protein; binds CD80/86 and blocks the CD28 co-stimulation T cells need.',
+  screen:'Latent TB and hepatitis B screening.',
+  monitor:'Watch for infection.',
+  tox:'Serious infections; more respiratory adverse events in COPD.',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Hold: monthly IV → surgery in week 5; weekly SC → surgery in week 2.'},
+ {id:'rtx', name:'Rituximab', cls:'Biologics',
+  mech:'Anti-CD20 monoclonal antibody that depletes B cells.',
+  screen:'Hepatitis B (HBsAg and anti-HBc) — reactivation can be fatal; baseline immunoglobulin levels.',
+  monitor:'IgG levels before repeat courses (hypogammaglobulinemia); CBC for late-onset neutropenia.',
+  tox:'Boxed warnings: fatal infusion reactions, severe mucocutaneous reactions, HBV reactivation, PML. Also hypogammaglobulinemia and infections.',
+  preg:'May continue until conception. In pregnancy use only for life- or organ-threatening disease.',
+  lact:'Compatible.', periop:'Inflammatory arthritis or non-severe SLE: with dosing every 6 months, schedule surgery in month 7. Severe SLE: continue, with surgery in month 4–6 of the cycle.',
+  vax:'Give influenza vaccine on schedule. Time other non-live vaccines for when the next dose is due, then delay that dose ≥2 weeks after vaccination. Infants exposed in the womb: delay rotavirus vaccine until after 6 months of age (conditional).'},
+ {id:'il6', name:'IL-6 receptor inhibitors (tocilizumab, sarilumab)', cls:'Biologics',
+  mech:'Antibodies against the IL-6 receptor.',
+  screen:'Latent TB, hepatitis B; CBC, liver tests and lipids.',
+  monitor:'Neutrophils and platelets 4–8 weeks after starting, then every 3 months; liver tests every 4–8 weeks for 6 months, then every 3 months; lipids 4–8 weeks after starting.',
+  tox:'Boxed warning: serious infections. Also GI perforation (avoid with diverticulitis), neutropenia, transaminase rise, hyperlipidemia. CRP and fever are suppressed, so infections can look quiet.',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Hold: tocilizumab IV every 4 weeks → surgery in week 5; SC weekly → week 2. (Sarilumab is not in the table.)'},
+ {id:'anakinra', name:'Anakinra', cls:'Biologics',
+  mech:'Recombinant IL-1 receptor antagonist given daily.',
+  screen:'Latent TB; CBC.',
+  monitor:'Neutrophil counts.',
+  tox:'Injection-site reactions, neutropenia, serious infections.',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Daily dosing → surgery on day 2.'},
+ {id:'il17', name:'IL-17 inhibitors (secukinumab, ixekizumab)', cls:'Biologics',
+  mech:'Antibodies against IL-17A (bimekizumab also blocks IL-17F).',
+  screen:'Latent TB; ask about inflammatory bowel disease.',
+  monitor:'Watch for infections and new bowel symptoms.',
+  tox:'New or worsening inflammatory bowel disease, mucocutaneous candidiasis.',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Hold: every-4-week dosing → surgery in week 5.'},
+ {id:'il23', name:'IL-12/23 and IL-23 inhibitors (ustekinumab, guselkumab, risankizumab)', cls:'Biologics',
+  mech:'Ustekinumab blocks the shared p40 subunit of IL-12 and IL-23; guselkumab and risankizumab block IL-23 p19.',
+  screen:'Latent TB.',
+  monitor:'Watch for infection.',
+  tox:'Infections (generally low rates).',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Hold: ustekinumab every 12 weeks → surgery in week 13; guselkumab every 8 weeks → week 9.'},
+ {id:'belim', name:'Belimumab', cls:'Biologics',
+  mech:'Antibody against BLyS (BAFF), a B-cell survival factor.',
+  screen:'Hepatitis B; review depression history.',
+  monitor:'Watch for infection and for mood changes.',
+  tox:'Infections, infusion reactions, depression and suicidality (label warning), PML.',
+  preg:'May continue until conception; stop once pregnancy is confirmed.',
+  lact:'Compatible (conditional).', periop:'Severe SLE: continue (SC: any time; IV monthly: surgery in week 4). Non-severe SLE: hold — IV monthly → surgery in week 5; SC weekly → week 2.'},
+ {id:'anifro', name:'Anifrolumab', cls:'Biologics',
+  mech:'Antibody against type I interferon receptor subunit 1 (IFNAR1).',
+  screen:'Latent TB, hepatitis B; consider recombinant zoster vaccine.',
+  monitor:'Watch for herpes zoster and respiratory infections.',
+  tox:'Herpes zoster, upper respiratory infections, bronchitis, infusion reactions. Not studied in severe active lupus nephritis or CNS lupus.',
+  periop:'Severe SLE: continue, with surgery in week 4 of the monthly cycle. Not addressed for non-severe SLE.'},
+ {id:'jaki', name:'JAK inhibitors (tofacitinib, baricitinib, upadacitinib)', cls:'Targeted synthetic DMARDs',
+  mech:'Small molecules that block Janus kinase signaling downstream of many cytokine receptors.',
+  screen:'Latent TB, hepatitis B and C; CBC, liver tests, lipids. Give recombinant zoster vaccine.',
+  monitor:'Lymphocytes, neutrophils, hemoglobin and liver tests; lipids 4–12 weeks after starting.',
+  tox:'Boxed warnings: serious infections, mortality, malignancy, major adverse cardiovascular events and thrombosis (from ORAL Surveillance). Herpes zoster is common.',
+  preg:'No recommendation (too little data) — switch to an agent with more experience.',
+  lact:'No recommendation (no data); small molecules likely pass into milk, so generally avoided.', periop:'Hold at least 3 days before surgery.'},
+ {id:'apre', name:'Apremilast', cls:'Targeted synthetic DMARDs',
+  mech:'Phosphodiesterase-4 inhibitor; raises cAMP and lowers inflammatory cytokines.',
+  screen:'Ask about depression; check renal function for dosing.',
+  monitor:'No routine labs; watch weight and mood.',
+  tox:'Diarrhea, nausea, headache, weight loss, depression.',
+  preg:'No recommendation (too little data).', lact:'No recommendation (no data); small molecules likely pass into milk, so generally avoided.', periop:'Continue.'},
+ {id:'avacopan', name:'Avacopan', cls:'Targeted synthetic DMARDs',
+  mech:'Oral C5a receptor antagonist; adjunct for severe ANCA-associated vasculitis.',
+  screen:'Liver tests and hepatitis B screening.',
+  monitor:'Liver tests every 4 weeks for the first 6 months.',
+  tox:'Hepatotoxicity, HBV reactivation, serious infections, angioedema. CYP3A4 interactions.'},
+ {id:'gc', name:'Glucocorticoids', cls:'Glucocorticoids',
+  mech:'Bind the cytoplasmic glucocorticoid receptor, switching off inflammatory genes (NF-κB, AP-1).',
+  screen:'Fracture risk assessment (GIOP guideline), glucose, blood pressure, eye exam if long-term.',
+  monitor:'Glucose, blood pressure, bone density; consider PJP prophylaxis with high doses plus another immunosuppressant.',
+  tox:'Osteoporosis, osteonecrosis, hyperglycemia, hypertension, cataract, glaucoma, infection, adrenal suppression, myopathy, mood change, weight gain.',
+  preg:'Prednisone ≤10 mg/day can continue; taper higher doses to <20 mg/day with other pregnancy-compatible drugs. Give stress-dose steroids for cesarean delivery, not for vaginal delivery.',
+  lact:'Compatible; above 20 mg/day, waiting 4 hours after a dose to nurse reduces infant exposure.',
+  periop:'Continue the usual daily dose rather than giving supraphysiologic stress doses.'},
+ {id:'allo', name:'Allopurinol', cls:'Gout drugs',
+  mech:'Xanthine oxidase inhibitor that lowers urate production.',
+  screen:'HLA-B*58:01 before starting in patients of Southeast Asian descent (e.g. Han Chinese, Korean, Thai) and African American patients.',
+  monitor:'Serum urate during titration to a target <6 mg/dL; creatinine and liver tests.',
+  tox:'Allopurinol hypersensitivity syndrome, SJS/TEN and DRESS (HLA-B*58:01). Interaction with azathioprine and 6-MP.',
+  note:'Start at ≤100 mg/day (lower in CKD stage ≥3) and titrate; give anti-inflammatory prophylaxis for 3–6 months.', src:{screen:'ACR 2020 gout guideline',monitor:'ACR 2020 gout guideline'}},
+ {id:'febux', name:'Febuxostat', cls:'Gout drugs',
+  mech:'Non-purine xanthine oxidase inhibitor.',
+  screen:'Cardiovascular history.',
+  monitor:'Serum urate to target <6 mg/dL; liver tests.',
+  tox:'Boxed warning: higher cardiovascular death than allopurinol (CARES). The ACR suggests switching to another urate-lowering drug if there is a history of CVD or a new CV event. Interaction with azathioprine and 6-MP.', src:{tox:'ACR 2020 gout guideline'}},
+ {id:'pegl', name:'Pegloticase', cls:'Gout drugs',
+  mech:'Recombinant pegylated uricase that converts urate to allantoin.',
+  screen:'G6PD deficiency (contraindicated: hemolysis and methemoglobinemia).',
+  monitor:'Serum urate before every infusion; stop if it rises above 6 mg/dL on two checks in a row — a sign of anti-drug antibodies.',
+  tox:'Anaphylaxis and infusion reactions (boxed warning). Co-treatment with methotrexate (FDA-approved 2022) lowers antibody formation. Stop oral urate-lowering drugs during treatment so loss of response is not hidden.'},
+ {id:'colch', name:'Colchicine', cls:'Gout drugs',
+  mech:'Binds tubulin and blocks microtubule assembly, impairing neutrophil migration and inflammasome activation.',
+  screen:'Renal and hepatic function; review CYP3A4 and P-gp interacting drugs.',
+  monitor:'Watch for GI toxicity, myopathy and cytopenias, especially in CKD.',
+  tox:'Diarrhea, myopathy and neuromyopathy (with statins or CKD), myelosuppression. Strong CYP3A4/P-gp inhibitors (clarithromycin, cyclosporine) can cause fatal toxicity.',
+  preg:'Continue (strong recommendation).', lact:'Compatible.',
+  note:'For a flare, low-dose regimen: 1.2 mg then 0.6 mg an hour later.'},
+ {id:'bisph', name:'Bisphosphonates', cls:'Bone drugs',
+  mech:'Bind bone mineral and inhibit osteoclasts via farnesyl pyrophosphate synthase.',
+  screen:'Calcium, vitamin D, creatinine (avoid at low CrCl, about <30–35 mL/min), dental status.',
+  monitor:'Bone density; reassess the need after 3 (IV) to 5 (oral) years.',
+  tox:'Esophagitis (oral; stay upright 30 minutes), acute-phase reaction (IV), hypocalcemia, osteonecrosis of the jaw, atypical femoral fracture (new thigh pain).'},
+ {id:'dmab', name:'Denosumab', cls:'Bone drugs',
+  mech:'Antibody against RANKL that blocks osteoclast formation and activity.',
+  screen:'Calcium, vitamin D, creatinine, dental status.',
+  monitor:'Calcium, especially with advanced CKD.',
+  tox:'Severe hypocalcemia in advanced CKD (boxed warning), osteonecrosis of the jaw, atypical femoral fracture. Stopping or delaying doses causes rebound bone loss and multiple vertebral fractures — follow with a bisphosphonate.'},
+ {id:'romo', name:'Romosozumab', cls:'Bone drugs',
+  mech:'Antibody against sclerostin; builds bone and lowers resorption.',
+  screen:'Cardiovascular history; calcium and vitamin D.',
+  monitor:'Calcium; limited to 12 monthly doses, then an antiresorptive.',
+  tox:'Boxed warning: myocardial infarction, stroke and cardiovascular death — avoid within a year of MI or stroke.'},
+ {id:'pth', name:'Teriparatide and abaloparatide', cls:'Bone drugs',
+  mech:'PTH and PTHrP analogs; intermittent dosing builds bone.',
+  screen:'Calcium; avoid with Paget disease, prior skeletal radiation, unexplained high alkaline phosphatase or open epiphyses.',
+  monitor:'Calcium; follow the course with an antiresorptive to keep the gain.',
+  tox:'Hypercalcemia, orthostatic hypotension, nausea. The osteosarcoma boxed warnings have been removed.'},
+];
+
+// ── Antibody escape: clues for the lab-coat wizard ──────────
+// Each clue asks one thing; `short` is the right label and both decoys are
+// the same kind of answer and not defensible as correct.
+const AB_CATS=[
+ {id:'lupus', name:'Lupus antibodies', clues:[
+   {clue:'Most specific antibody for SLE, though found in only a minority of patients.', short:'Anti-Smith', decoys:['Anti-histone','Anti-U1 RNP'], answer:'Anti-Smith: very specific for SLE but present in roughly a quarter of patients.'},
+   {clue:'Lupus antibody whose level tends to rise and fall with nephritis activity.', short:'Anti-dsDNA', decoys:['Anti-Smith','Anti-La/SSB'], answer:'Anti-dsDNA titers track disease activity, especially nephritis; anti-Smith does not.'},
+   {clue:'Drug-induced lupus from hydralazine, with arthralgias and no kidney disease. Characteristic antibody?', short:'Anti-histone', decoys:['Anti-dsDNA','Anti-Smith'], answer:'Anti-histone antibodies are typical of drug-induced lupus; anti-dsDNA and anti-Smith are usually absent.'},
+   {clue:'Maternal antibody linked to congenital heart block in the newborn.', short:'Anti-Ro/SSA', decoys:['Anti-dsDNA','Anti-Smith'], answer:'Anti-Ro/SSA crosses the placenta and can damage the fetal conduction system; anti-La often accompanies it.'},
+   {clue:'Raynaud, puffy hands, myositis and a high-titer speckled ANA in mixed connective tissue disease.', short:'Anti-U1 RNP', decoys:['Anti-Scl-70','Anti-centromere'], answer:'High-titer anti-U1 RNP defines mixed connective tissue disease.'},
+   {clue:'Antibody associated with lupus psychosis.', short:'Anti-ribosomal P', decoys:['Anti-centromere','Anti-histone'], answer:'Anti-ribosomal P has been linked to neuropsychiatric lupus, particularly psychosis.'},
+ ]},
+ {id:'myositis', name:'Myositis antibodies', clues:[
+   {clue:'Myositis with mechanic\'s hands, interstitial lung disease, arthritis and fever.', short:'Anti-Jo-1', decoys:['Anti-Mi-2','Anti-TIF1-γ'], answer:'Anti-Jo-1 (histidyl-tRNA synthetase) marks the antisynthetase syndrome.'},
+   {clue:'Amyopathic dermatomyositis with palmar papules, skin ulcers and rapidly progressive ILD.', short:'Anti-MDA5', decoys:['Anti-Mi-2','Anti-SRP'], answer:'Anti-MDA5 dermatomyositis: little muscle disease, ulcerating skin lesions and dangerous rapidly progressive ILD.'},
+   {clue:'Adult dermatomyositis antibody most strongly linked to an underlying cancer.', short:'Anti-TIF1-γ', decoys:['Anti-Jo-1','Anti-Mi-2'], answer:'Anti-TIF1-γ carries the highest cancer association in adults; screen thoroughly.'},
+   {clue:'Necrotizing myopathy with very high CK on atorvastatin that persists after the statin is stopped.', short:'Anti-HMGCR', decoys:['Anti-Jo-1','Anti-Mi-2'], answer:'Anti-HMGCR immune-mediated necrotizing myopathy needs immunosuppression; stopping the statin is not enough.'},
+   {clue:'Classic dermatomyositis rash, good response to steroids and low cancer risk.', short:'Anti-Mi-2', decoys:['Anti-MDA5','Anti-TIF1-γ'], answer:'Anti-Mi-2 dermatomyositis: prominent skin disease, good treatment response, favorable prognosis.'},
+   {clue:'Dermatomyositis with prominent calcinosis, especially in children.', short:'Anti-NXP2', decoys:['Anti-Jo-1','Anti-HMGCR'], answer:'Anti-NXP2 is associated with calcinosis in juvenile dermatomyositis and with cancer in adults.'},
+   {clue:'Severe necrotizing myopathy with no statin exposure; heart involvement possible.', short:'Anti-SRP', decoys:['Anti-Mi-2','Anti-MDA5'], answer:'Anti-SRP immune-mediated necrotizing myopathy is often severe and treatment-resistant.'},
+ ]},
+ {id:'ssc', name:'Scleroderma antibodies', clues:[
+   {clue:'Limited cutaneous systemic sclerosis with calcinosis and late pulmonary arterial hypertension.', short:'Anti-centromere', decoys:['Anti-Scl-70','Anti-RNA pol III'], answer:'Anticentromere antibodies go with limited cutaneous SSc and late PAH.'},
+   {clue:'Diffuse systemic sclerosis with progressive interstitial lung disease.', short:'Anti-Scl-70', decoys:['Anti-centromere','Anti-histone'], answer:'Anti-topoisomerase I (Scl-70) predicts diffuse skin disease and ILD.'},
+   {clue:'Rapidly spreading diffuse skin disease and scleroderma renal crisis.', short:'Anti-RNA pol III', decoys:['Anti-centromere','Anti-Ro/SSA'], answer:'Anti-RNA polymerase III: rapid diffuse skin disease, renal crisis, and SSc onset near a cancer diagnosis.'},
+   {clue:'Scleroderma overlapping with inflammatory myositis.', short:'Anti-PM/Scl', decoys:['Anti-centromere','Anti-Smith'], answer:'Anti-PM/Scl marks the scleroderma–myositis overlap.'},
+   {clue:'Diffuse systemic sclerosis with pulmonary hypertension, more common in Black men.', short:'Anti-U3 RNP', decoys:['Anti-Smith','Anti-Jo-1'], answer:'Anti-U3 RNP (fibrillarin): diffuse disease, PAH, myositis; more frequent in Black patients and men.'},
+   {clue:'HEp-2 immunofluorescence pattern most typical of limited cutaneous systemic sclerosis.', short:'Centromere', decoys:['Homogeneous','Cytoplasmic'], answer:'A discrete speckled centromere pattern points to anticentromere antibodies and limited SSc.'},
+ ]},
+ {id:'vasc', name:'Vasculitis antibodies', clues:[
+   {clue:'Saddle nose, cavitating lung nodules and pauci-immune glomerulonephritis. Usual ANCA?', short:'PR3-ANCA', decoys:['Anti-GBM','Anti-dsDNA'], answer:'GPA is usually PR3-ANCA (cANCA) positive.'},
+   {clue:'Pulmonary hemorrhage and crescentic glomerulonephritis with linear IgG along the basement membrane.', short:'Anti-GBM', decoys:['PR3-ANCA','Anti-dsDNA'], answer:'Linear IgG deposition is the signature of anti-GBM disease.'},
+   {clue:'Asthma, eosinophilia and mononeuritis multiplex. When ANCA is positive, which type?', short:'MPO-ANCA', decoys:['PR3-ANCA','Anti-GBM'], answer:'About a third of EGPA patients are ANCA positive, nearly always MPO.'},
+   {clue:'Antibody of hypocomplementemic urticarial vasculitis.', short:'Anti-C1q', decoys:['Anti-GBM','PR3-ANCA'], answer:'Anti-C1q antibodies accompany hypocomplementemic urticarial vasculitis.'},
+   {clue:'Palpable purpura, arthralgia, low C4 and a positive RF in a patient with hepatitis C.', short:'Cryoglobulins', decoys:['Anti-GBM','PR3-ANCA'], answer:'Mixed cryoglobulinemia — most often from hepatitis C.'},
+   {clue:'A cytoplasmic (cANCA) immunofluorescence pattern usually reflects antibodies to this antigen.', short:'Proteinase 3', decoys:['Myeloperoxidase','Topoisomerase I'], answer:'cANCA corresponds to anti-PR3; pANCA usually to anti-MPO.'},
+ ]},
+ {id:'ra-aps', name:'RA & antiphospholipid', clues:[
+   {clue:'Most specific antibody for rheumatoid arthritis, predicting erosive disease.', short:'Anti-CCP', decoys:['Rheumatoid factor','Anti-histone'], answer:'Anti-CCP (ACPA) is about 95% specific for RA and predicts erosions.'},
+   {clue:'IgM antibody against the Fc portion of IgG, also positive in hepatitis C and endocarditis.', short:'Rheumatoid factor', decoys:['Anti-CCP','Anti-dsDNA'], answer:'Rheumatoid factor is sensitive but not specific for RA.'},
+   {clue:'Antiphospholipid test most strongly tied to thrombosis risk.', short:'Lupus anticoagulant', decoys:['IgM anticardiolipin','Anti-histone'], answer:'Lupus anticoagulant is the strongest single predictor of thrombosis.'},
+   {clue:'Minimum interval between two positive tests to call an antiphospholipid antibody persistent.', short:'12 weeks', decoys:['2 weeks','6 weeks'], answer:'Positive results must be confirmed at least 12 weeks apart.'},
+   {clue:'A false-positive RPR or VDRL can signal this antibody family.', short:'Antiphospholipid', decoys:['Anti-CCP','Anti-Smith'], answer:'Antiphospholipid antibodies cross-react in nontreponemal syphilis tests.'},
+   {clue:'Triple positivity means lupus anticoagulant, anticardiolipin and which third antibody?', short:'Anti-β2GPI', decoys:['Anti-dsDNA','Anti-CCP'], answer:'Triple positivity (LA + aCL + anti-β2-glycoprotein I) carries the highest thrombotic risk.'},
+ ]},
+];
+
+// ═══════════════════════════════════════════════════════════
+// RHEUMATOLOGY FEATURES (v6.0): guidelines, criteria drills, drug safety,
+// antibody escape, image occlusion and image of the day.
+// ═══════════════════════════════════════════════════════════
+function rhPick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function rhSay(x){ return Array.isArray(x)?rhPick(x):(x||''); }
+function rhShuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+function rhDaysSince(d){ if(!d) return 1e9; return Math.round((parseLocalDate(today())-parseLocalDate(d))/86400000); }
+function rhEscRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+// ── GUIDELINES ─────────────────────────────────────────────
+// Reviewing a guideline releases its linked cards into the new-card rotation.
+// While "hold" is on, unreleased linked cards are skipped by the new-card
+// selector; cards from a guideline reviewed in the last GL_BOOST_DAYS days get
+// first claim on up to half of each day's new-card slots.
+const GL_BOOST_DAYS=30;
+var _glIndex=null;   // var: saveDB() may clear it before this line runs
+function invalidateGlIndex(){ _glIndex=null; }
+function glCustomToGuideline(c){
+  const kw=String(c.keyword||'').trim().toLowerCase();
+  return Object.assign({}, c, {custom:true, year:+c.year||null, years:c.year?[+c.year]:[], old:[],
+    topic: kw ? new RegExp(rhEscRe(kw)) : null});
+}
+function allGuidelines(){
+  return RH_GUIDELINES.concat((DB.customGuidelines||[]).map(glCustomToGuideline));
+}
+function guidelineById(id){ return allGuidelines().find(g=>g.id===id)||null; }
+// Every "Citation:" line on a card's back, lowercased.
+function glCitations(c){
+  const raw=String(c.back||'')
+    .replace(/<br\s*\/?>/gi,'\n').replace(/<\/(div|p|li|tr|h\d)>/gi,'\n')
+    .replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&');
+  const out=[]; const re=/citations?\s*[:\-]\s*([^\n]{1,240})/ig; let m;
+  while((m=re.exec(raw))) out.push(m[1].toLowerCase());
+  return out;
+}
+// 'cur' = cites this guideline, 'old' = cites a version it replaced, null = no.
+function glMatch(g, cite){
+  if(!g.topic) return null;
+  if(/classification|criteria/.test(cite)) return null;
+  if(!g.topic.test(cite)) return null;
+  if(g.not && g.not.test(cite)) return null;
+  if(!g.custom){ const orgRe=g.orgRe||GL_ACR; if(!orgRe.test(cite)) return null; }
+  const yrs=(cite.match(/\b(?:19|20)\d{2}\b/g)||[]).map(Number);
+  if(!yrs.length) return g.custom?null:'cur';
+  if(yrs.some(y=>g.years.includes(y))) return 'cur';
+  if(yrs.some(y=>(g.old||[]).includes(y))) return 'old';
+  return null;
+}
+function glLinksFor(c, gls){
+  const res=[], seen=new Set();
+  (c.tags||[]).forEach(t=>{ const m=/^gl:(.+)$/i.exec(String(t).trim()); if(m && !seen.has(m[1])){ seen.add(m[1]); res.push({id:m[1],st:'cur'}); } });
+  const cites=glCitations(c);
+  if(cites.length) gls.forEach(g=>{
+    if(seen.has(g.id)) return;
+    for(const ct of cites){ const st=glMatch(g,ct); if(st){ seen.add(g.id); res.push({id:g.id,st}); break; } }
+  });
+  return res;
+}
+function glIndex(){
+  if(_glIndex) return _glIndex;
+  const gls=allGuidelines();
+  const byCard=new Map(), byGl=new Map();
+  gls.forEach(g=>byGl.set(g.id,{cur:[],old:[]}));
+  (DB.cards||[]).forEach(c=>{
+    const L=glLinksFor(c,gls); if(!L.length) return;
+    byCard.set(c.id,L);
+    L.forEach(l=>{ const b=byGl.get(l.id); if(b) b[l.st==='old'?'old':'cur'].push(c); });
+  });
+  _glIndex={byCard,byGl};
+  return _glIndex;
+}
+function glReviewed(id){ return !!(DB.glReview&&DB.glReview[id]); }
+function glHoldOn(){ return isRheumMode() && DB.settings.glHold!==false; }
+// 'held' | 'boost' | null for a card.
+function glCardState(c){
+  const L=glIndex().byCard.get(c.id); if(!L||!L.length) return null;
+  const rev=L.filter(l=>glReviewed(l.id));
+  if(!rev.length) return glHoldOn()?'held':null;
+  return rev.some(l=>rhDaysSince(DB.glReview[l.id].date)<=GL_BOOST_DAYS)?'boost':null;
+}
+function glHeldNewCount(){
+  if(!glHoldOn()) return 0;
+  return (DB.cards||[]).filter(c=>!c.suspended && (c.totalReviews||0)===0 && glCardState(c)==='held').length;
+}
+// Wraps selectNewCards in Rheumatology mode (see the call at its top).
+function glSelectNew(pool, limit, opts){
+  const boost=[], rest=[];
+  pool.forEach(c=>{ const s=glCardState(c); if(s==='held') return; (s==='boost'?boost:rest).push(c); });
+  const o=Object.assign({},opts,{_gl:true});
+  if(!boost.length) return selectNewCards(rest, limit, o);
+  const idx=glIndex().byCard;
+  const recency=c=>(idx.get(c.id)||[]).reduce((m,l)=>{ const r=DB.glReview&&DB.glReview[l.id]; return r&&r.date>m?r.date:m; },'');
+  boost.sort((a,b)=>recency(b).localeCompare(recency(a)) || String(a.createdDate||'').localeCompare(String(b.createdDate||'')));
+  const busy=new Set(opts.busyNotes||todayBusyNotes());
+  const share=Math.ceil(limit/2);
+  const first=[];
+  for(const c of boost){ if(first.length>=share) break; const k=noteKey(c); if(k){ if(busy.has(k)) continue; busy.add(k); } first.push(c); }
+  const restPool=rest.concat(boost.filter(c=>!first.includes(c)));
+  const second=selectNewCards(restPool, limit-first.length, Object.assign({},o,{busyNotes:busy}));
+  const out=first.concat(second);
+  if(out.length<limit){
+    // The regular selector ran out (per-area caps); top up from boosted cards.
+    const inOut=new Set(out);
+    second.forEach(c=>{ const k=noteKey(c); if(k) busy.add(k); });
+    for(const c of boost){
+      if(out.length>=limit) break;
+      if(inOut.has(c)) continue;
+      const k=noteKey(c); if(k){ if(busy.has(k)) continue; busy.add(k); }
+      out.push(c); inOut.add(c);
+    }
+  }
+  return out.slice(0,limit);
+}
+
+function renderGuidelines(){
+  const el=document.getElementById('gl-body'); if(!el) return;
+  invalidateGlIndex();
+  const idx=glIndex();
+  const gls=allGuidelines();
+  const hold=DB.settings.glHold!==false;
+  document.getElementById('gl-hold').checked=hold;
+  const reviewedN=gls.filter(g=>glReviewed(g.id)).length;
+  const held=glHeldNewCount();
+  let oldN=0; gls.forEach(g=>{ oldN+=(idx.byGl.get(g.id)||{old:[]}).old.length; });
+  document.getElementById('gl-summary').innerHTML=
+    `<strong>${reviewedN}</strong> of ${gls.length} guidelines reviewed`+
+    (hold?` · <strong>${held}</strong> new card${held===1?'':'s'} waiting on a review`:'')+
+    (oldN?` · <span style="color:#b45309"><strong>${oldN}</strong> card${oldN===1?' cites':'s cite'} a superseded version</span> <button class="btn-secondary" style="padding:3px 9px;font-size:11.5px;margin-left:4px" onclick="glFlagOld()">🚩 Flag them</button>`:'');
+  const byArea={};
+  gls.forEach(g=>{ (byArea[g.area||'Miscellaneous (Rheum)']=byArea[g.area||'Miscellaneous (Rheum)']||[]).push(g); });
+  const order=RHEUM_CATEGORIES.map(c=>c.name).filter(a=>byArea[a]).concat(Object.keys(byArea).filter(a=>!RHEUM_CATEGORIES.some(c=>c.name===a)));
+  el.innerHTML=order.map(area=>`
+    <div class="gl-area"><div class="gl-area-h">${escHtml(area)}</div>
+    ${byArea[area].map(g=>{
+      const b=idx.byGl.get(g.id)||{cur:[],old:[]};
+      const linked=b.cur.concat(b.old);
+      const fresh=linked.filter(c=>!c.suspended&&(c.totalReviews||0)===0).length;
+      const studied=linked.length-fresh;
+      const r=DB.glReview&&DB.glReview[g.id];
+      const safeUrl=/^https:\/\//.test(g.url||'')?g.url:'';
+      return `<div class="gl-row${r?' done':''}">
+        <div class="gl-main">
+          <div class="gl-title">${escHtml(g.short)}${g.custom?' <span class="gl-tag">custom</span>':''}</div>
+          <div class="gl-meta">${escHtml(g.org||'')} ${g.year||''}${safeUrl?` · <a href="${escHtml(safeUrl)}" target="_blank" rel="noopener">Open ↗</a>`:''}${g.supersedes?` · replaces the ${escHtml(g.supersedes)}`:''} · <code class="gl-id">gl:${escHtml(g.id)}</code></div>
+          ${g.note?`<div class="gl-note">${escHtml(g.note)}</div>`:''}
+          <div class="gl-counts">${linked.length?`${linked.length} linked card${linked.length===1?'':'s'} · ${studied} started · ${fresh} new`:'No linked cards yet'}${b.old.length?` · <span style="color:#b45309">${b.old.length} cite${b.old.length===1?'s':''} the older version</span>`:''}</div>
+        </div>
+        <div class="gl-actions">
+          ${r?`<span class="gl-done">✓ Reviewed ${escHtml(r.date)}</span><button class="btn-secondary gl-btn" onclick="glUnmark('${g.id}')">Undo</button>`
+             :`<button class="btn-primary gl-btn" onclick="glMark('${g.id}')">Mark reviewed</button>`}
+          <button class="btn-secondary gl-btn" onclick="glMakeCards('${g.id}')">Make cards</button>
+          ${g.custom?`<button class="btn-secondary gl-btn" onclick="glDeleteCustom('${g.id}')">Delete</button>`:''}
+        </div>
+      </div>`;}).join('')}
+    </div>`).join('');
+  const areaSel=document.getElementById('gl-new-area');
+  if(areaSel && !areaSel.options.length) areaSel.innerHTML=RHEUM_CATEGORIES.map(c=>`<option>${escHtml(c.name)}</option>`).join('');
+}
+function glMark(id){
+  DB.glReview=DB.glReview||{};
+  DB.glReview[id]={date:today()};
+  invalidateGlIndex();
+  const b=glIndex().byGl.get(id)||{cur:[],old:[]};
+  const n=b.cur.concat(b.old).filter(c=>!c.suspended&&(c.totalReviews||0)===0).length;
+  saveDB(); renderGuidelines();
+  toast(n?`Reviewed — ${n} card${n===1?'':'s'} move to the front of your new cards`:'Marked reviewed');
+}
+function glUnmark(id){
+  if(DB.glReview) delete DB.glReview[id];
+  saveDB(); renderGuidelines(); toast('Review mark removed');
+}
+function glSetHold(on){ DB.settings.glHold=!!on; saveDB(); renderGuidelines(); }
+function glFlagOld(){
+  const idx=glIndex(); let n=0;
+  idx.byGl.forEach(b=>b.old.forEach(c=>{ if(!c.flagged){ c.flagged=true; n++; } }));
+  saveDB(); renderGuidelines();
+  toast(n?`Flagged ${n} card${n===1?'':'s'} 🚩 — find them under Cards → Browse`:'Already flagged');
+}
+function glAddCustom(){
+  const v=id=>(document.getElementById(id).value||'').trim();
+  const short=v('gl-new-name'), org=v('gl-new-org'), year=v('gl-new-year'), url=v('gl-new-url'), keyword=v('gl-new-key'), area=v('gl-new-area');
+  if(!short){ toast('Give the guideline a name'); return; }
+  if(year && !/^(19|20)\d{2}$/.test(year)){ toast('Year should look like 2024'); return; }
+  if(url && !/^https:\/\//i.test(url)){ toast('Links must start with https://'); return; }
+  DB.customGuidelines=DB.customGuidelines||[];
+  DB.customGuidelines.push({id:'c-'+uuid(), short, org, year:year?+year:null, url, keyword, area});
+  ['gl-new-name','gl-new-org','gl-new-year','gl-new-url','gl-new-key'].forEach(id=>document.getElementById(id).value='');
+  saveDB(); renderGuidelines(); toast('Guideline added');
+}
+function glDeleteCustom(id){
+  if(!confirm('Delete this custom guideline? Cards stay; they just stop being linked to it.')) return;
+  DB.customGuidelines=(DB.customGuidelines||[]).filter(g=>g.id!==id);
+  if(DB.glReview) delete DB.glReview[id];
+  saveDB(); renderGuidelines();
+}
+var glPromptTarget=null;
+function glMakeCards(id){
+  const g=guidelineById(id); if(!g) return;
+  glPromptTarget=g;
+  coverageMode='guideline';
+  coverageItems=[{area:g.area||RHEUM_CATEGORIES[0].name, text:g.short}];
+  coverageAllAreas=modeCategoryNames();
+  document.getElementById('coverage-modal-title').textContent=`Build an Anki deck — ${g.short}`;
+  document.getElementById('coverage-modal-sub').textContent=`The prompt asks Claude to read the ${g.org||''} ${g.year||''} guideline, write cards on its testable recommendations and check them before packaging. Every card is tagged gl:${g.id}, so it links back here.`;
+  document.getElementById('coverage-paste').value='';
+  document.getElementById('coverage-import-result').innerHTML='';
+  renderCoveragePrompt(0);
+  document.getElementById('coverage-modal').style.display='flex';
+}
+function glCitationLine(g){ return `Citation: ${g.org||''} ${g.year||''} ${g.short} guideline`.replace(/\s+/g,' '); }
+function buildGuidelinePrompt(){
+  const g=glPromptTarget; if(!g) return '';
+  const safeFile=('gl_'+g.id).replace(/[^A-Za-z0-9]+/g,'_');
+  const areas=RHEUM_CATEGORIES.map(c=>c.name).join('; ');
+  return `You are helping a rheumatology fellow prepare for the ABIM rheumatology certification exam.
+
+Make board-prep flashcards from this guideline:
+  ${g.org||''} ${g.year||''} — ${g.short}
+  ${g.url||'(find the published guideline)'}
+${g.supersedes?`It replaced the ${g.supersedes}. Where a recommendation changed, make a card on what changed and why.\n`:''}
+TASK
+- Work from the guideline document itself (the link above or the published paper), not from memory alone. If you cannot open it, say so and stop.
+- Write 15–30 cards on what is most likely to be tested: first-line choices, strong versus conditional recommendations, thresholds, doses and timing, and situations where the guideline recommends AGAINST something.
+- Package them as a ready-to-import Anki deck: use Python with the \`genanki\` library to generate a real .apkg file named \`${safeFile}.apkg\` and give it to me as a download. Deck name: "MedBoard — ${g.short}". Basic note type (Front / Back). Tag every note \`gl:${g.id}\`.
+- End every answer with this exact line so the app can link the card back to the guideline:
+  ${glCitationLine(g)}
+- If you are not able to produce an .apkg file, instead give me a downloadable CSV file with EXACTLY this header and one row per card:
+  front,back,subject,content_area,tags
+  …where subject is \`Rheum\`, tags is \`gl:${g.id}\`, and content_area is "${g.area}" unless one of these fits the card better: ${areas}. Quote any field containing a comma.
+
+${cardRulesText('gl:'+g.id)}`;
+}
+
+// ── CLASSIFICATION CRITERIA DRILLS ─────────────────────────
+var critState={set:'all', mode:'case', cur:null, answered:false, pq:null};
+function critSets(){ return critState.set==='all'?RH_CRITERIA:RH_CRITERIA.filter(s=>s.id===critState.set); }
+function critRandomCase(set){
+  const cs={present:new Set(), choice:{}, us:false, entryFail:false, sufficient:false, excluded:false};
+  if(set.entry && (set.entry.fail||set.entry.age) && Math.random()<0.12) cs.entryFail=true;
+  if(!cs.entryFail && set.sufficient && Math.random()<0.12) cs.sufficient=true;
+  if(!cs.entryFail && !cs.sufficient && set.exclusions && Math.random()<0.1) cs.excluded=true;
+  if(set.thresholdUS) cs.us=Math.random()<0.5;
+  set.groups.forEach((g,gi)=>{
+    if(g.us && !cs.us) return;
+    if(g.pick==='one'){ cs.choice[gi]=rhPick(g.opts).id; return; }
+    const p=g.p!=null?g.p:(set.kind==='arms'?(g.items.length>3?0.22:0.5):(g.pick==='max'?0.3:0.42));
+    const used=new Set();
+    rhShuffle(g.items).forEach(it=>{
+      if(it.alt && used.has(it.alt)) return;
+      if(cs.sufficient && it.id==='sfneg') return;      // a crystal-positive tap is not also crystal-negative
+      if(Math.random()<p){ cs.present.add(it.id); if(it.alt) used.add(it.alt); }
+    });
+  });
+  if(set.fix) set.fix(cs);
+  if(set.sexItem) cs.female=cs.present.has(set.sexItem);
+  return cs;
+}
+function critEvaluate(set, cs){
+  const rows=[]; let total=0, clinical=false;
+  set.groups.forEach((g,gi)=>{
+    if(g.us && !cs.us) return;
+    if(g.pick==='one'){
+      const o=g.opts.find(o=>o.id===cs.choice[gi]);
+      rows.push({g,it:o,counted:true,pts:o.pts}); total+=o.pts;
+      if(g.clinical && o.pts>0) clinical=true;
+      return;
+    }
+    const pres=g.items.filter(it=>cs.present.has(it.id));
+    if(g.pick==='max'){
+      let best=null; pres.forEach(it=>{ if(!best||it.pts>best.pts) best=it; });
+      pres.forEach(it=>rows.push({g,it,counted:it===best,pts:it===best?it.pts:0}));
+      if(best){ total+=best.pts; if(g.clinical) clinical=true; }
+    } else pres.forEach(it=>{ rows.push({g,it,counted:true,pts:it.pts}); total+=it.pts; if(g.clinical) clinical=true; });
+  });
+  const thr=(cs.us&&set.thresholdUS)?set.thresholdUS:set.threshold;
+  let meets, why, scored=true;
+  if(set.kind==='arms'){
+    scored=false;
+    const has=id=>cs.present.has(id);
+    const feats=set.groups[2].items.map(i=>i.id).filter(has);
+    const imaging=has('sii') && (feats.length+(has('b27')?1:0))>=1;
+    const clin=has('b27') && feats.length>=2;
+    if(cs.entryFail){ meets=false; why='Entry criterion not met (back pain must start before age 45 and last ≥3 months), so the criteria do not apply.'; }
+    else {
+      meets=imaging||clin;
+      const bits=[];
+      bits.push(imaging?'Imaging arm met: sacroiliitis plus ≥1 SpA feature.':(has('sii')?'Imaging arm not met: sacroiliitis but no SpA feature.':'Imaging arm not met: no sacroiliitis.'));
+      bits.push(clin?`Clinical arm met: HLA-B27 plus ${feats.length} other SpA features.`:(has('b27')?`Clinical arm not met: HLA-B27 but only ${feats.length} other SpA feature${feats.length===1?'':'s'} (need 2).`:'Clinical arm not met: HLA-B27 negative or not tested.'));
+      why=bits.join(' ');
+    }
+  } else if(cs.entryFail){ meets=false; scored=false; why='The entry criterion is not met, so the criteria do not apply.'; }
+  else if(cs.excluded){ meets=false; scored=false; why='An exclusion applies, so the criteria cannot be used.'; }
+  else if(cs.sufficient){ meets=true; scored=false; why='The sufficient criterion is met — classified without scoring.'; }
+  else {
+    meets= total>=thr && (!set.needClinical||clinical);
+    why=`${total} point${Math.abs(total)===1?'':'s'}; threshold ≥${thr}${cs.us?' (ultrasound version)':''}.`+
+        (set.needClinical&&total>=thr&&!clinical?' No clinical criterion is present, so it does not classify.':'');
+  }
+  return {rows,total,threshold:thr,meets,why,scored,clinical};
+}
+function critVignette(set, cs){
+  let age;
+  const ageR=(set.entry&&set.entry.age)?(cs.entryFail&&cs.failKind!=='say'?set.entry.age.fail:set.entry.age.ok):(set.ages||[30,70]);
+  age=ageR[0]+Math.floor(Math.random()*(ageR[1]-ageR[0]+1));
+  const sex=set.sexItem?(cs.female?'woman':'man'):rhPick(['woman','man']);
+  const lead=[`A ${age}-year-old ${sex}.`];
+  if(set.entry){
+    if(cs.entryFail && cs.failKind==='say') lead.push(rhSay(set.entry.fail));
+    else if(set.entry.say) lead.push(rhSay(set.entry.say));
+  }
+  const f=[];
+  set.groups.forEach((g,gi)=>{
+    if(g.us && !cs.us) return;
+    if(g.pick==='one'){ f.push(rhSay(g.opts.find(o=>o.id===cs.choice[gi]).say)); return; }
+    g.items.forEach(it=>{
+      if(cs.present.has(it.id)){ const s=rhSay(it.say); if(s) f.push(s); }
+      else if(it.neg && Math.random()<0.5) f.push(it.neg);
+    });
+  });
+  if(cs.us && !set.groups.some(g=>g.us && g.items.some(it=>cs.present.has(it.id)))) f.push('Shoulder and hip ultrasound show no bursitis, tenosynovitis or synovitis.');
+  else if(set.thresholdUS && !cs.us && Math.random()<0.5) f.push('No ultrasound was performed.');
+  if(cs.sufficient) f.push(set.sufficient.say);
+  if(cs.excluded) f.push(rhSay(set.exclusions.say));
+  if(set.distract && Math.random()<0.6) f.push(rhPick(set.distract));
+  return lead.concat(rhShuffle(f)).join(' ');
+}
+function critNewCase(){
+  const set=rhPick(critSets());
+  const want=Math.random()<0.5;
+  let best=null;
+  for(let i=0;i<400;i++){
+    const cs=critRandomCase(set);
+    if(cs.entryFail) cs.failKind=(set.entry.age&&set.entry.fail)?rhPick(['age','say']):(set.entry.age?'age':'say');
+    const ev=critEvaluate(set,cs);
+    if(!best) best={cs,ev};
+    if(ev.meets!==want) continue;
+    if(ev.scored && Math.abs(ev.total-ev.threshold)>4 && Math.random()<0.7) continue;
+    best={cs,ev}; break;
+  }
+  critState.cur={set, cs:best.cs, ev:best.ev, text:critVignette(set,best.cs)};
+  critState.answered=false;
+}
+function critStat(id){ DB.critStats=DB.critStats||{}; return (DB.critStats[id]=DB.critStats[id]||{n:0,cls:0,sn:0,score:0}); }
+function renderCriteria(){
+  const sel=document.getElementById('crit-set');
+  if(sel && !sel.options.length){
+    sel.innerHTML='<option value="all">All criteria sets</option>'+RH_CRITERIA.map(s=>`<option value="${s.id}">${escHtml(s.name)}</option>`).join('');
+  }
+  if(sel) sel.value=critState.set;
+  document.querySelectorAll('#crit-modes .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===critState.mode));
+  const body=document.getElementById('crit-body'); if(!body) return;
+  if(critState.mode==='learn') return renderCritLearn(body);
+  if(critState.mode==='points') return renderCritPoints(body);
+  if(!critState.cur || (critState.set!=='all' && critState.cur.set.id!==critState.set)) critNewCase();
+  const {set,ev,text}=critState.cur;
+  const st=critStat(set.id);
+  const arms=set.kind==='arms';
+  body.innerHTML=`
+    <div class="crit-case">
+      <div class="crit-set-name">${escHtml(set.full)}</div>
+      <div class="crit-text">${escHtml(text)}</div>
+    </div>
+    <div class="crit-answer">
+      ${arms?'':`<label class="crit-score-l">Total points <input type="number" id="crit-score" step="1" inputmode="numeric" ${critState.answered?'disabled':''} onkeydown="if(event.key==='Enter')critCheck()"></label>`}
+      <div class="crit-cls">
+        <button class="btn-secondary${critState.pick===true?' sel':''}" id="crit-yes" onclick="critPick(true)" ${critState.answered?'disabled':''}>Meets criteria</button>
+        <button class="btn-secondary${critState.pick===false?' sel':''}" id="crit-no" onclick="critPick(false)" ${critState.answered?'disabled':''}>Does not meet</button>
+      </div>
+      ${critState.answered?`<button class="btn-primary" onclick="critNext()">Next case →</button>`:`<button class="btn-primary" onclick="critCheck()">Check</button>`}
+    </div>
+    ${arms?'':'<div class="crit-hint">If an entry criterion fails, an exclusion applies or a sufficient criterion is met, the classification is what counts — the points box is ignored.</div>'}
+    <div id="crit-feedback">${critState.answered?critFeedbackHtml():''}</div>
+    <div class="crit-stats">${escHtml(set.name)}: ${st.cls}/${st.n} classified correctly${st.sn?` · ${st.score}/${st.sn} exact scores`:''}</div>`;
+  if(critState.answered && critState.lastScore!=null){ const i=document.getElementById('crit-score'); if(i) i.value=critState.lastScore; }
+}
+function critPick(v){ if(critState.answered) return; critState.pick=v; document.getElementById('crit-yes').classList.toggle('sel',v===true); document.getElementById('crit-no').classList.toggle('sel',v===false); }
+function critCheck(){
+  if(critState.answered||!critState.cur) return;
+  if(critState.pick!==true && critState.pick!==false){ toast('Choose Meets or Does not meet'); return; }
+  const {set,ev}=critState.cur;
+  const inp=document.getElementById('crit-score');
+  const raw=inp?inp.value.trim():'';
+  if(set.kind!=='arms' && ev.scored && raw===''){ toast('Enter your point total'); return; }
+  critState.lastScore=raw===''?null:+raw;
+  const st=critStat(set.id);
+  st.n++; critState.okCls=(critState.pick===ev.meets); if(critState.okCls) st.cls++;
+  critState.okScore=null;
+  if(set.kind!=='arms' && ev.scored){ st.sn++; critState.okScore=(+raw===ev.total); if(critState.okScore) st.score++; }
+  critState.answered=true;
+  saveDB();
+  renderCriteria();
+}
+function critNext(){ critState.pick=null; critState.lastScore=null; critNewCase(); renderCriteria(); }
+function critFeedbackHtml(){
+  const {set,ev,cs}=critState.cur;
+  const ok=critState.okCls && critState.okScore!==false;
+  const head=`<div class="crit-verdict ${ok?'good':'bad'}">${critState.okCls?'✓':'✗'} ${ev.meets?'Meets':'Does not meet'} the ${escHtml(set.name)} criteria${critState.okScore===false?` — your total was ${critState.lastScore}, the correct total is ${ev.total}`:''}${critState.okScore===true?' — and your total is right':''}.</div>`;
+  const rows=ev.rows.filter(r=>r.it && (r.g.pick==='one' || r.pts!==0 || r.counted===false || set.kind==='arms'));
+  const tbl=rows.length?`<table class="crit-table"><thead><tr><th>Finding</th><th>Domain</th><th style="text-align:right">${set.kind==='arms'?'':'Points'}</th></tr></thead><tbody>${
+    rows.map(r=>`<tr class="${r.counted?'':'muted'}"><td>${escHtml(r.it.label)}${r.counted?'':' <em>(only the highest item in a domain counts)</em>'}</td><td>${escHtml(r.g.name.replace(/\s*\(.*\)$/,''))}</td><td style="text-align:right">${set.kind==='arms'?'':(r.counted?(r.pts>0?'+':'')+r.pts:'—')}</td></tr>`).join('')
+  }</tbody>${ev.scored?`<tfoot><tr><td colspan="2"><strong>Total</strong> (threshold ≥${ev.threshold})</td><td style="text-align:right"><strong>${ev.total}</strong></td></tr></tfoot>`:''}</table>`:'<div class="crit-why">No scoring items present.</div>';
+  const extra=[];
+  if(cs.entryFail) extra.push('Entry criterion: '+set.entry.label+'.');
+  if(cs.excluded) extra.push('Exclusion: '+set.exclusions.label+'.');
+  if(cs.sufficient) extra.push('Sufficient criterion: '+set.sufficient.label+'.');
+  return head+`<div class="crit-why">${escHtml(ev.why)}${extra.length?' '+escHtml(extra.join(' ')):''}</div>`+tbl+
+    `<div class="crit-cite">${escHtml(set.cite)}</div>`;
+}
+function critSetMode(m){ critState.mode=m; critState.pq=null; renderCriteria(); }
+function critSetSet(v){ critState.set=v; critState.cur=null; critState.pq=null; critState.pick=null; renderCriteria(); }
+function renderCritLearn(body){
+  body.innerHTML=critSets().map(set=>`
+    <div class="crit-learn">
+      <div class="crit-learn-h">${escHtml(set.full)}</div>
+      ${set.entry?`<div class="crit-rule"><strong>Entry:</strong> ${escHtml(set.entry.label)}</div>`:''}
+      ${set.sufficient?`<div class="crit-rule"><strong>Sufficient:</strong> ${escHtml(set.sufficient.label)}</div>`:''}
+      ${set.exclusions?`<div class="crit-rule"><strong>Exclusions:</strong> ${escHtml(set.exclusions.label)}</div>`:''}
+      <table class="crit-table"><tbody>${set.groups.map(g=>{
+        const list=g.pick==='one'?g.opts:g.items;
+        const rule=g.pick==='one'?'choose one':g.pick==='max'?'highest counts':'each counts';
+        return `<tr class="crit-g"><td colspan="2">${escHtml(g.name)} <span class="crit-rule-tag">${set.kind==='arms'?'':rule}</span></td></tr>`+
+          list.filter(it=>it.label).map(it=>`<tr><td>${escHtml(it.label)}</td><td style="text-align:right;white-space:nowrap">${set.kind==='arms'?'':(it.pts>0?'+':'')+it.pts}</td></tr>`).join('');
+      }).join('')}</tbody></table>
+      <ul class="crit-notes">${(set.notes||[]).map(n=>`<li>${escHtml(n)}</li>`).join('')}</ul>
+      <div class="crit-cite">${escHtml(set.cite)}</div>
+    </div>`).join('');
+}
+// Points quiz: one item (or a threshold) at a time, three choices.
+function critNewPointsQ(){
+  const sets=critSets().filter(s=>s.kind!=='arms');
+  const set=rhPick(sets);
+  if(Math.random()<0.18){
+    const ans=set.threshold;
+    const pool=[...new Set([ans-2,ans-1,ans+1,ans+2,ans+3].filter(x=>x>0&&x!==ans))];
+    const opts=rhShuffle([ans].concat(rhShuffle(pool).slice(0,2)));
+    critState.pq={set, q:`${set.full}: what total classifies?`, opts:opts.map(x=>'≥'+x+(set.thresholdUS?' (without ultrasound)':'')), ans:'≥'+ans+(set.thresholdUS?' (without ultrasound)':''), done:null};
+    return;
+  }
+  const items=[]; set.groups.forEach(g=>(g.pick==='one'?g.opts:g.items).forEach(it=>{ if(it.label && it.pts!==0) items.push({g,it}); }));
+  const {g,it}=rhPick(items);
+  const vals=[...new Set(set.groups.flatMap(gg=>(gg.pick==='one'?gg.opts:gg.items).map(x=>x.pts)))].filter(x=>x!==it.pts);
+  [it.pts-1,it.pts+1,it.pts+2,it.pts-2].forEach(x=>{ if(!vals.includes(x)&&x!==it.pts&&x!==0) vals.push(x); });
+  const fmt=x=>(x>0?'+':'')+x;
+  const opts=rhShuffle([it.pts].concat(rhShuffle(vals).slice(0,2)));
+  critState.pq={set, q:`${set.name} — ${it.label}${g.pick==='max'?' (highest in its domain)':''}: how many points?`, opts:opts.map(fmt), ans:fmt(it.pts), done:null};
+}
+function renderCritPoints(body){
+  if(!critState.pq) critNewPointsQ();
+  const pq=critState.pq;
+  body.innerHTML=`<div class="crit-case"><div class="crit-set-name">${escHtml(pq.set.full)}</div><div class="crit-text">${escHtml(pq.q)}</div></div>
+    <div class="crit-opts">${pq.opts.map((o,i)=>`<button class="crit-opt${pq.done!=null?(o===pq.ans?' good':(i===pq.done?' bad':'')):''}" onclick="critPointsAnswer(${i})" ${pq.done!=null?'disabled':''}>${escHtml(o)}</button>`).join('')}</div>
+    ${pq.done!=null?`<div style="margin-top:12px"><button class="btn-primary" onclick="critState.pq=null;renderCriteria()">Next →</button></div>`:''}
+    <div class="crit-cite" style="margin-top:12px">${escHtml(pq.set.cite)}</div>`;
+}
+function critPointsAnswer(i){ const pq=critState.pq; if(!pq||pq.done!=null) return; pq.done=i; renderCriteria(); }
+
+// ── DRUG SAFETY ────────────────────────────────────────────
+var drugState={tab:'ref', sel:null, q:'', checks:new Set()};
+function drugArea(d){ return d.cls==='Gout drugs'?'Crystal-induced Arthropathies':d.cls==='Bone drugs'?'Metabolic Bone Disease':'Basic & Clinical Sciences'; }
+function drugSrc(d,k){ return (d.src&&d.src[k])||DRUG_SRC[k]||'FDA prescribing information'; }
+function renderDrugs(){
+  document.querySelectorAll('#drug-tabs .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===drugState.tab));
+  const body=document.getElementById('drug-body'); if(!body) return;
+  if(drugState.tab==='preg') return renderDrugPreg(body);
+  if(drugState.tab==='start') return renderDrugStart(body);
+  const q=drugState.q.toLowerCase();
+  const list=RH_DRUGS.filter(d=>!q||(d.name+' '+d.cls+' '+(d.mech||'')).toLowerCase().includes(q));
+  const classes=[...new Set(RH_DRUGS.map(d=>d.cls))];
+  if(!drugState.sel || !RH_DRUGS.some(d=>d.id===drugState.sel)) drugState.sel=RH_DRUGS[0].id;
+  const d=RH_DRUGS.find(x=>x.id===drugState.sel);
+  body.innerHTML=`<div class="drug-layout">
+    <div class="drug-list">
+      <input type="search" id="drug-q" placeholder="Search drugs…" value="${escHtml(drugState.q)}" oninput="drugState.q=this.value;renderDrugs();const e=document.getElementById('drug-q');e.focus();e.setSelectionRange(e.value.length,e.value.length)">
+      ${classes.map(cls=>{ const ds=list.filter(x=>x.cls===cls); if(!ds.length) return '';
+        return `<div class="drug-cls">${escHtml(cls)}</div>`+ds.map(x=>`<button class="drug-item${x.id===d.id?' on':''}" onclick="drugState.sel='${x.id}';renderDrugs()">${escHtml(x.name)}</button>`).join(''); }).join('')||'<div class="crit-why">No match.</div>'}
+    </div>
+    <div class="drug-detail">
+      <div class="drug-name">${escHtml(d.name)}</div><div class="drug-cls-l">${escHtml(d.cls)}</div>
+      ${DRUG_FIELDS.filter(f=>d[f.k]).map(f=>`<div class="drug-f"><div class="drug-fk">${escHtml(f.q.charAt(0).toUpperCase()+f.q.slice(1))}</div><div class="drug-fv">${escHtml(d[f.k])}</div><div class="drug-src">${escHtml(drugSrc(d,f.k))}</div></div>`).join('')}
+      ${d.note?`<div class="drug-f"><div class="drug-fk">Also</div><div class="drug-fv">${escHtml(d.note)}</div></div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn-primary" style="padding:7px 14px;font-size:12.5px" onclick="drugMakeCards(['${d.id}'])">Add cards for ${escHtml(d.name)}</button>
+        <button class="btn-secondary" style="padding:7px 14px;font-size:12.5px" onclick="drugMakeCards(null)">Add cards for every drug</button>
+      </div>
+      <div class="drug-src" style="margin-top:8px">Summaries for review. Check the current label before prescribing.</div>
+    </div>
+  </div>`;
+}
+function renderDrugPreg(body){
+  const rows=RH_DRUGS.filter(d=>d.preg||d.lact);
+  body.innerHTML=`<div class="crit-why" style="margin-bottom:10px">From the 2020 ACR reproductive health guideline. Drugs approved after 2020 are not covered.</div>
+   <div style="overflow-x:auto"><table class="crit-table drug-table"><thead><tr><th>Drug</th><th>Conception &amp; pregnancy</th><th>Breastfeeding</th></tr></thead><tbody>${
+    rows.map(d=>`<tr><td><strong>${escHtml(d.name)}</strong></td><td>${escHtml(d.preg||'—')}</td><td>${escHtml(d.lact||'—')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderDrugStart(body){
+  const picked=RH_DRUGS.filter(d=>drugState.checks.has(d.id));
+  body.innerHTML=`<div class="crit-why" style="margin-bottom:10px">Tick the drugs you're about to start to see what to check first and how to monitor.</div>
+    <div class="drug-checks">${RH_DRUGS.map(d=>`<label class="drug-check"><input type="checkbox" ${drugState.checks.has(d.id)?'checked':''} onchange="drugToggleCheck('${d.id}',this.checked)"> ${escHtml(d.name)}</label>`).join('')}</div>
+    ${picked.length?`<div class="drug-start-list">${picked.map(d=>`<div class="drug-f"><div class="drug-fk">${escHtml(d.name)}</div>
+      <div class="drug-fv"><strong>Before:</strong> ${escHtml(d.screen||'—')}</div>
+      <div class="drug-fv"><strong>Monitoring:</strong> ${escHtml(d.monitor||'—')}</div>${d.vax?`<div class="drug-fv"><strong>Vaccines:</strong> ${escHtml(d.vax)}</div>`:''}</div>`).join('')}</div>`:''}`;
+}
+function drugToggleCheck(id,on){ if(on) drugState.checks.add(id); else drugState.checks.delete(id); renderDrugs(); }
+function drugSetTab(t){ drugState.tab=t; renderDrugs(); }
+function drugMakeCards(ids){
+  const drugs=ids?RH_DRUGS.filter(d=>ids.includes(d.id)):RH_DRUGS;
+  const have=new Set((DB.cards||[]).map(c=>c.gen).filter(Boolean));
+  if(!ids){
+    const n=drugs.reduce((t,d)=>t+DRUG_FIELDS.filter(f=>d[f.k]&&!have.has('drug:'+d.id+':'+f.k)).length,0);
+    if(!n){ toast('Those cards are already in your collection'); return; }
+    if(!confirm(`Add ${n} drug cards (${drugs.length} drugs × up to ${DRUG_FIELDS.length} questions each)?`)) return;
+  }
+  let added=0, skipped=0, linked=0;
+  drugs.forEach(d=>DRUG_FIELDS.forEach(f=>{
+    if(!d[f.k]) return;
+    const key='drug:'+d.id+':'+f.k;
+    if(have.has(key)){ skipped++; return; }
+    const front=`${d.name}: ${f.q}?`;
+    const back=`${d[f.k]}\n\nCitation: ${drugSrc(d,f.k)}`;
+    const c=newCard(front,back,'Rheum',drugArea(d),'rheum-drugs');
+    c.gen=key; DB.cards.push(c); have.add(key); added++;
+    if(['preg','lact','periop','vax'].includes(f.k)) linked++;
+  }));
+  saveDB();
+  if(!added){ toast(skipped?'Those cards are already in your collection':'Nothing to add'); return; }
+  toast(`Added ${added} card${added===1?'':'s'}${skipped?` · ${skipped} already there`:''}`+
+    (linked&&glHoldOn()?` · ${linked} wait for their ACR guideline to be marked reviewed`:''));
+}
+
+// ── ANTIBODY ESCAPE (Wizard's Escape engine, lab-coat edition) ──
+const AB_AREAS={lupus:'Lupus Erythematosus', myositis:'Other Rheumatic & Connective Tissue Disorders', ssc:'Other Rheumatic & Connective Tissue Disorders', vasc:'Vasculitides', 'ra-aps':'Basic & Clinical Sciences'};
+const AB_ROOM_TIME=18000, AB_SURV_START=14000, AB_SURV_MIN=6000, AB_SURV_STEP=400, AB_LIVES=3;
+const AB_BASE=100, AB_SPEED=150, AB_STREAK=25, AB_PAUSE=1500, AB_ESCAPE_ROOMS=7;
+const AB_FURNITURE=['bookcase','wardrobe','couch','cauldron','clock','armor','coffin','mirror'];
+var abState={variant:'escape', sel:null, run:null, raf:0};
+function abReduce(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+
+const AB_WIZ={robe:'#f4f6fb', lit:'#ffffff', shade:'#d5dbe7', hat:'#3b2f7d', hatLit:'#4a3a99', skin:'#e8c9a0', hair:'#efeaff', orb:'#7cf0d8', scrub:'#2b6cb0'};
+function abWizardSVG(){
+  const w=AB_WIZ;
+  return `<svg viewBox="0 0 80 120" aria-hidden="true">
+    <ellipse cx="40" cy="116" rx="26" ry="5" fill="rgba(0,0,0,.5)"/>
+    <path d="M40 44 L17 114 H63 Z" fill="${w.robe}"/>
+    <path d="M40 44 L27 114 H40 Z" fill="${w.lit}"/>
+    <path d="M40 44 L52 114 H63 Z" fill="${w.shade}"/>
+    <path d="M34 45 L40 58 L46 45 Z" fill="${w.scrub}"/>
+    <path d="M34 45 L37 64 L40 58 Z M46 45 L43 64 L40 58 Z" fill="#e3e8f2"/>
+    <path d="M40 60 V114" stroke="#c3cad8" stroke-width="1.2"/>
+    <circle cx="42.5" cy="74" r="1.3" fill="#9aa5b8"/><circle cx="42.5" cy="86" r="1.3" fill="#9aa5b8"/><circle cx="42.5" cy="98" r="1.3" fill="#9aa5b8"/>
+    <rect x="27" y="70" width="9" height="7" rx="1" fill="#e3e8f2" stroke="#c3cad8" stroke-width=".8"/>
+    <path d="M29 70 V66 M31.5 70 V65 M34 70 V67" stroke-width="1.6" stroke-linecap="round" stroke="#c23b3b"/>
+    <path d="M31.5 70 V65" stroke="#2b6cb0" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="40" cy="38" r="11" fill="${w.skin}"/>
+    <circle cx="36.2" cy="39" r="1.5" fill="#31241c"/><circle cx="43.8" cy="39" r="1.5" fill="#31241c"/>
+    <path d="M30 44 Q32 73 40 81 Q48 73 50 44 Q40 53 30 44 Z" fill="#d6d1e8" stroke="#9d96bb" stroke-width=".9"/>
+    <path d="M33 47 Q28 58 33 66 Q37 70 41 66" fill="none" stroke="#2a2f3a" stroke-width="1.6"/>
+    <circle cx="41.5" cy="66" r="2.4" fill="#8a93a6" stroke="#2a2f3a" stroke-width="1"/>
+    <path d="M40 1 L19 29 H61 Z" fill="${w.hat}"/>
+    <path d="M19 29 H61 L59 34.5 H21 Z" fill="${w.hatLit}"/>
+    <path d="M47 9.5 l1.2 2.6 2.8.3 -2.1 1.9 .6 2.8 -2.5-1.4 -2.5 1.4 .6-2.8 -2.1-1.9 2.8-.3 Z" fill="${w.orb}"/>
+    <path d="M50 54 Q58 60 58 72" stroke="${w.robe}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M50 54 Q58 60 58 72" stroke="${w.shade}" stroke-width="1" fill="none"/>
+    <g class="staff-arm">
+      <g transform="rotate(14 62 74)">
+        <rect x="61.4" y="27" width="1.3" height="17" fill="#cfd8e3"/>
+        <rect x="59.6" y="43" width="4.8" height="5" rx="1" fill="#9fb3c8"/>
+        <rect x="57" y="48" width="10" height="34" rx="2.2" fill="rgba(235,244,255,.92)" stroke="#9fb3c8" stroke-width="1"/>
+        <rect x="58.6" y="54" width="6.8" height="26" rx="1.2" fill="${w.orb}" opacity=".85"/>
+        <path d="M57 56 h3 M57 62 h3 M57 68 h3 M57 74 h3" stroke="#6f8aa8" stroke-width=".8"/>
+        <rect x="52.5" y="81.5" width="19" height="3.2" rx="1.4" fill="#9fb3c8"/>
+        <rect x="60.6" y="84.5" width="2.8" height="12" fill="#b8c6d6"/>
+        <rect x="56.5" y="96" width="11" height="3.2" rx="1.4" fill="#9fb3c8"/>
+        <circle class="orb" cx="62" cy="26" r="4.5" fill="${w.orb}" opacity=".95"/>
+        <circle class="orb" cx="62" cy="26" r="9" fill="${w.orb}" opacity=".25"/>
+      </g>
+      <circle cx="58" cy="73" r="4.2" fill="${w.skin}"/>
+    </g>
+  </svg>`;
+}
+const abDoorSVG=()=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M8 150 V52 A42 42 0 0 1 92 52 V150 Z" fill="#0d0920"/><path d="M8 150 V52 A42 42 0 0 1 92 52 V150 Z" fill="none" stroke="#4a3a7d" stroke-width="5"/><g class="door-glow"><path d="M8 150 V52 A42 42 0 0 1 92 52 V150 Z" fill="rgba(124,240,216,.30)"/><path d="M8 150 V52 A42 42 0 0 1 92 52 V150 Z" fill="none" stroke="#7cf0d8" stroke-width="4"/></g><rect x="14" y="74" width="72" height="7" fill="#3b2f63"/><rect x="14" y="110" width="72" height="7" fill="#3b2f63"/><circle cx="74" cy="96" r="4" fill="#8a7ab8"/></svg>`;
+const abTorchSVG=()=>`<svg viewBox="0 0 40 70" aria-hidden="true"><rect x="16" y="28" width="8" height="40" rx="3" fill="#3d2614"/><rect x="12" y="26" width="16" height="8" rx="3" fill="#5a4a2a"/><g class="flame"><ellipse cx="20" cy="16" rx="10" ry="16" fill="#ff9d3c" opacity=".85"/><ellipse cx="20" cy="19" rx="6" ry="11" fill="#ffd98a"/><ellipse cx="20" cy="22" rx="3" ry="6" fill="#fff6dd"/></g></svg>`;
+const abWebSVG=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#cfc7ee" stroke-width="1.4"><path d="M0 0 L100 60 M0 0 L60 100 M0 0 L92 92 M0 0 L28 100 M0 0 L100 24"/><path d="M18 6 Q14 16 6 20 M34 12 Q26 30 12 38 M52 20 Q38 46 20 58 M70 28 Q50 62 28 78"/></g></svg>`;
+function abFurnitureSVG(type){
+  switch(type){
+    case 'bookcase': return `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="8" y="6" width="104" height="12" rx="3" fill="var(--wood-light)"/><rect x="14" y="16" width="92" height="150" rx="3" fill="var(--wood-dark)"/><rect x="21" y="23" width="78" height="136" fill="#221509"/>${[38,76,114].map(y=>`<rect x="21" y="${y}" width="78" height="6" fill="var(--wood)"/>`).join('')}${[[25,26,9,12,'#7a3b3b'],[36,24,8,14,'#3b5a7a'],[46,27,10,11,'#6b6b3b'],[58,25,7,13,'#5a3b6b'],[25,60,8,16,'#3b6b52'],[35,62,10,14,'#7a5a3b'],[47,59,8,17,'#6b3b52'],[57,63,9,13,'#3b4a7a'],[25,98,9,16,'#7a6b3b'],[36,100,8,14,'#4a3b7a'],[46,97,10,17,'#3b7a6b'],[58,101,7,13,'#7a3b3b']].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="${b[4]}"/>`).join('')}<rect x="14" y="160" width="92" height="8" rx="2" fill="var(--wood-light)"/></svg>`;
+    case 'wardrobe': return `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="4" width="100" height="13" rx="4" fill="var(--wood-light)"/><rect x="16" y="15" width="88" height="146" rx="3" fill="var(--wood)"/><rect x="22" y="22" width="37" height="126" rx="2" fill="var(--wood-dark)"/><rect x="61" y="22" width="37" height="126" rx="2" fill="var(--wood-dark)"/><rect x="28" y="30" width="25" height="110" rx="2" fill="none" stroke="var(--wood-light)" stroke-width="2"/><rect x="67" y="30" width="25" height="110" rx="2" fill="none" stroke="var(--wood-light)" stroke-width="2"/><circle cx="55" cy="86" r="3.5" fill="#d9c48a"/><circle cx="65" cy="86" r="3.5" fill="#d9c48a"/><rect x="20" y="158" width="14" height="10" fill="var(--wood-dark)"/><rect x="86" y="158" width="14" height="10" fill="var(--wood-dark)"/></svg>`;
+    case 'couch': return `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="62" width="100" height="52" rx="12" fill="#5b2b46"/><rect x="4" y="86" width="20" height="56" rx="9" fill="#6d3454"/><rect x="96" y="86" width="20" height="56" rx="9" fill="#6d3454"/><rect x="14" y="104" width="92" height="38" rx="9" fill="#7a3c5f"/><path d="M42 66 V112 M78 66 V112" stroke="#432034" stroke-width="3"/><path d="M20 122 H100" stroke="#432034" stroke-width="3"/><rect x="18" y="140" width="9" height="14" rx="2" fill="var(--wood-dark)"/><rect x="93" y="140" width="9" height="14" rx="2" fill="var(--wood-dark)"/></svg>`;
+    case 'cauldron': return `<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M22 92 Q22 152 60 152 Q98 152 98 92 Z" fill="#2b2b36"/><path d="M32 100 Q34 142 60 143" fill="none" stroke="#43434f" stroke-width="5"/><ellipse cx="60" cy="90" rx="44" ry="13" fill="#3c3c49"/><ellipse cx="60" cy="90" rx="35" ry="9" fill="#2fae95"/><ellipse cx="52" cy="88" rx="6" ry="3" fill="#7cf0d8" opacity=".85"/><ellipse cx="70" cy="91" rx="4" ry="2" fill="#7cf0d8" opacity=".7"/><path d="M30 150 L24 166 M90 150 L96 166 M60 152 V166" stroke="#2b2b36" stroke-width="7" stroke-linecap="round"/><path d="M16 92 Q10 78 20 70" fill="none" stroke="#43434f" stroke-width="5"/><path d="M104 92 Q110 78 100 70" fill="none" stroke="#43434f" stroke-width="5"/></svg>`;
+    case 'clock': return `<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M30 34 Q60 4 90 34 V162 H30 Z" fill="var(--wood)"/><path d="M36 38 Q60 14 84 38 V156 H36 Z" fill="var(--wood-dark)"/><circle cx="60" cy="52" r="19" fill="#e8dfc4"/><circle cx="60" cy="52" r="19" fill="none" stroke="#d9c48a" stroke-width="3"/><path d="M60 52 V40 M60 52 L69 58" stroke="#2b2016" stroke-width="2.6" stroke-linecap="round"/><rect x="46" y="82" width="28" height="62" rx="3" fill="#120c22" stroke="#d9c48a" stroke-width="2"/><line x1="60" y1="86" x2="60" y2="122" stroke="#d9c48a" stroke-width="2"/><circle cx="60" cy="128" r="9" fill="#d9c48a"/><rect x="26" y="160" width="68" height="8" rx="2" fill="var(--wood-light)"/></svg>`;
+    case 'armor': return `<svg viewBox="0 0 120 170" aria-hidden="true"><ellipse cx="60" cy="163" rx="30" ry="6" fill="#2a2140"/><rect x="30" y="152" width="60" height="12" rx="3" fill="#3b3b46"/><path d="M42 66 H78 L86 128 H34 Z" fill="#6f7481"/><path d="M60 66 V128" stroke="#4c505c" stroke-width="3"/><circle cx="36" cy="72" r="12" fill="#868c9b"/><circle cx="84" cy="72" r="12" fill="#868c9b"/><rect x="30" y="84" width="10" height="42" rx="4" fill="#6f7481"/><rect x="80" y="84" width="10" height="42" rx="4" fill="#6f7481"/><rect x="42" y="128" width="14" height="26" rx="3" fill="#6f7481"/><rect x="64" y="128" width="14" height="26" rx="3" fill="#6f7481"/><path d="M46 36 Q60 22 74 36 V56 Q60 64 46 56 Z" fill="#868c9b"/><rect x="48" y="42" width="24" height="5" rx="2" fill="#20242c"/><path d="M60 22 V10" stroke="#c23b3b" stroke-width="4"/><rect x="96" y="30" width="4" height="124" rx="2" fill="var(--wood)"/><path d="M98 30 L92 16 L104 16 Z" fill="#b9bfcc"/></svg>`;
+    case 'coffin': return `<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M44 10 H76 L96 54 L88 162 H32 L24 54 Z" fill="var(--wood)"/><path d="M48 16 H72 L89 55 L82 156 H38 L31 55 Z" fill="var(--wood-dark)"/><path d="M60 46 V104 M42 68 H78" stroke="#d9c48a" stroke-width="6" stroke-linecap="round"/><path d="M24 54 L96 54" stroke="#2b1a0c" stroke-width="3"/><circle cx="36" cy="120" r="3" fill="#d9c48a"/><circle cx="84" cy="120" r="3" fill="#d9c48a"/></svg>`;
+    case 'mirror': return `<svg viewBox="0 0 120 170" aria-hidden="true"><ellipse cx="60" cy="150" rx="34" ry="7" fill="#2a2140"/><rect x="52" y="128" width="16" height="22" fill="var(--wood)"/><rect x="34" y="146" width="52" height="9" rx="4" fill="var(--wood-light)"/><ellipse cx="60" cy="72" rx="46" ry="64" fill="#d9c48a"/><ellipse cx="60" cy="72" rx="39" ry="57" fill="#171033"/><path d="M36 34 Q26 62 34 96" stroke="#5b4a94" stroke-width="9" fill="none" opacity=".65"/><path d="M74 30 Q88 60 78 100" stroke="#3b2f63" stroke-width="14" fill="none" opacity=".5"/><circle cx="60" cy="8" r="7" fill="#d9c48a"/></svg>`;
+  }
+  return '';
+}
+// Long single words break cleanly on narrow phones (display only).
+const AB_SOFT={Myeloperoxidase:'Myelo\u00ADperoxidase', Topoisomerase:'Topo\u00ADisomerase', Antiphospholipid:'Anti\u00ADphospholipid', Cryoglobulins:'Cryo\u00ADglobulins', Homogeneous:'Homo\u00ADgeneous', Cytoplasmic:'Cyto\u00ADplasmic'};
+function abSoftHyphens(t){ return String(t).replace(/[A-Za-z]{11,}/g,w=>AB_SOFT[w]||w); }
+function abBest(){ DB.abBest=DB.abBest||{}; return DB.abBest; }
+function renderAbGame(){
+  const root=document.getElementById('ab-game'); if(!root) return;
+  if(abState.run) return;   // a run in progress owns the screen
+  if(!abState.sel) abState.sel=new Set(AB_CATS.map(c=>c.id));
+  const best=abBest();
+  const fmtBest=b=>b?`${b.score} pts${b.rooms!=null?` · ${b.rooms} room${b.rooms===1?'':'s'}`:''} · ${escHtml(b.date||'')}`:'—';
+  root.innerHTML=`<div class="ab-setup">
+      <div class="ab-hero">${abWizardSVG()}</div>
+      <div class="ab-setup-main">
+        <h3>Antibody Escape</h3>
+        <p>The lab-coat wizard is locked in the castle. Each room names an antibody's disease, pattern or job — inject the right piece of furniture with your syringe to open the door. Faster casts score more; clean rooms build a streak.</p>
+        <div class="ab-label">Antibody families</div>
+        <div class="ab-chips">${AB_CATS.map(c=>`<label class="ab-chip${abState.sel.has(c.id)?' on':''}"><input type="checkbox" ${abState.sel.has(c.id)?'checked':''} onchange="abToggleCat('${c.id}',this.checked)"> ${escHtml(c.name)} <span>${c.clues.length}</span></label>`).join('')}</div>
+        <div class="ab-label">Mode</div>
+        <div class="ab-seg">
+          <button class="${abState.variant==='escape'?'on':''}" onclick="abState.variant='escape';renderAbGame()">Escape · ${AB_ESCAPE_ROOMS} rooms</button>
+          <button class="${abState.variant==='survival'?'on':''}" onclick="abState.variant='survival';renderAbGame()">Survival · ${AB_LIVES} lives</button>
+        </div>
+        <button class="ab-start" onclick="abStart()" ${abState.sel.size?'':'disabled'}>Enter the castle</button>
+        <div class="ab-best">Best escape: ${fmtBest(best.escape)}<br>Best survival: ${fmtBest(best.survival)}</div>
+        <div class="ab-keys">Keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick furniture · <kbd>Esc</kbd> flees</div>
+      </div>
+    </div>`;
+}
+function abToggleCat(id,on){ if(on) abState.sel.add(id); else abState.sel.delete(id); renderAbGame(); }
+function abStart(){
+  const qs=[];
+  AB_CATS.filter(c=>abState.sel.has(c.id)).forEach(c=>c.clues.forEach((q,i)=>qs.push({cat:c.name, catId:c.id, i, prompt:q.clue, correct:q.short, options:rhShuffle([q.short].concat(q.decoys)), answer:q.answer})));
+  if(!qs.length){ toast('Pick at least one antibody family'); return; }
+  const deck=rhShuffle(qs);
+  const variant=abState.variant;
+  const run={variant, questions:variant==='escape'?deck.slice(0,Math.min(AB_ESCAPE_ROOMS,deck.length)):deck, idx:0, score:0, rooms:0, streak:0, lives:AB_LIVES, missed:[], resolved:false, wrongs:new Set()};
+  run.total=run.questions.length;
+  abState.run=run;
+  const root=document.getElementById('ab-game');
+  root.innerHTML=`<div class="ab-hud">
+      <div class="ab-hud-l"><span class="ab-score" id="ab-score">0</span><span class="ab-depth" id="ab-depth"></span></div>
+      <div class="ab-power"><div class="ab-power-label"><span>Spell power</span><span id="ab-power-num">100%</span></div><div class="ab-power-track" id="ab-power-track"><div class="ab-power-fill" id="ab-power-fill"></div></div></div>
+      <div class="ab-hud-r" id="ab-status"></div>
+      <button class="ab-flee" onclick="abFlee()">Flee</button>
+    </div>
+    <div class="ab-scene" id="ab-scene">
+      <div class="room-prompt"><span class="cat" id="ab-cat"></span><span class="text" id="ab-text"></span></div>
+      <div class="torch-light l"></div><div class="torch-light r"></div>
+      <div class="web l">${abWebSVG()}</div><div class="web r">${abWebSVG()}</div>
+      <div class="torch l">${abTorchSVG()}</div><div class="torch r">${abTorchSVG()}</div>
+      <div class="door">${abDoorSVG()}</div>
+      <div class="wizard">${abWizardSVG()}</div>
+      <div class="furni-row" id="ab-row"></div>
+      <div class="fx" id="ab-fx"></div>
+      <div class="vignette"></div>
+    </div>`;
+  abStatus();
+  abRoom();
+}
+function abStatus(){
+  const run=abState.run; if(!run) return;
+  document.getElementById('ab-score').textContent=run.score;
+  const st=document.getElementById('ab-status');
+  if(run.variant==='survival'){
+    document.getElementById('ab-depth').textContent='Room '+Math.min(run.idx+1,run.total)+' / '+run.total;
+    st.innerHTML=Array.from({length:AB_LIVES},(_,i)=>`<span class="life${i<run.lives?'':' out'}"></span>`).join('');
+  } else {
+    document.getElementById('ab-depth').textContent='';
+    st.innerHTML=Array.from({length:run.total},(_,i)=>`<span class="pip${i<run.rooms?' on':''}"></span>`).join('');
+  }
+}
+function abRoomTime(){ const run=abState.run; return run.variant==='survival'?Math.max(AB_SURV_MIN,AB_SURV_START-AB_SURV_STEP*run.idx):AB_ROOM_TIME; }
+function abPower(){ const run=abState.run; if(!run) return 0; return Math.max(0,1-(performance.now()-run.roomStart)/abRoomTime()); }
+function abRoom(){
+  const run=abState.run; if(!run) return;
+  if(run.idx>=run.questions.length) return abFinish(true);
+  const q=run.questions[run.idx];
+  const type=AB_FURNITURE[run.idx%AB_FURNITURE.length];
+  run.resolved=false; run.wrongs=new Set(); run.roomStart=performance.now();
+  document.getElementById('ab-cat').textContent=q.cat;
+  document.getElementById('ab-text').textContent=q.prompt;
+  const scene=document.getElementById('ab-scene');
+  scene.classList.remove('open','casting','flash-good','flash-bad');
+  document.getElementById('ab-fx').innerHTML='';
+  const row=document.getElementById('ab-row'); row.innerHTML='';
+  q.options.forEach((opt,slot)=>{
+    const btn=document.createElement('button');
+    btn.className='furni'; btn.type='button';
+    btn.innerHTML=`<span class="key">${slot+1}</span><span class="art">${abFurnitureSVG(type)}</span>`;
+    const label=document.createElement('span'); label.className='label'; label.textContent=abSoftHyphens(opt);
+    btn.appendChild(label);
+    btn.onclick=()=>abPick(slot,btn);
+    row.appendChild(btn);
+  });
+  abStatus();
+  abLoop();
+}
+function abLoop(){
+  cancelAnimationFrame(abState.raf);
+  const tick=()=>{
+    const run=abState.run; if(!run||run.resolved) return;
+    const p=abPower();
+    const fill=document.getElementById('ab-power-fill'); if(!fill) return;
+    fill.style.transform=`scaleX(${p})`;
+    document.getElementById('ab-power-num').textContent=Math.round(p*100)+'%';
+    document.getElementById('ab-power-track').classList.toggle('hot', run.variant==='survival' && p<0.34);
+    if(run.variant==='survival' && p<=0){ abTimeout(); return; }
+    abState.raf=requestAnimationFrame(tick);
+  };
+  abState.raf=requestAnimationFrame(tick);
+}
+function abPick(slot, btn){
+  const run=abState.run; if(!run||run.resolved||run.wrongs.has(slot)) return;
+  const q=run.questions[run.idx];
+  if(q.options[slot]!==q.correct){
+    run.wrongs.add(slot); btn.classList.add('wrong'); btn.disabled=true;
+    if(!run.missed.some(m=>m.q===q)) run.missed.push({q, picked:q.options[slot]});
+    run.streak=0;
+    abFizzle(btn);
+    if(run.variant==='survival'){ run.lives--; abStatus(); if(run.lives<=0){ abResolveFail(); return; } }
+    return;
+  }
+  run.resolved=true; cancelAnimationFrame(abState.raf);
+  const clean=run.wrongs.size===0;
+  run.streak=clean?run.streak+1:0;
+  const gained=AB_BASE+Math.round(AB_SPEED*abPower())+(clean?AB_STREAK*Math.max(0,run.streak-1):0);
+  run.score+=gained; run.rooms++;
+  abStatus();
+  abCast(btn, gained, clean&&run.streak>1?run.streak:0);
+  setTimeout(()=>{ if(abState.run!==run) return; if(run.variant==='escape'&&run.rooms>=run.total) return abFinish(true); run.idx++; abRoom(); }, AB_PAUSE);
+}
+function abTimeout(){
+  const run=abState.run; if(!run||run.resolved) return;
+  const q=run.questions[run.idx];
+  if(!run.missed.some(m=>m.q===q)) run.missed.push({q, picked:'(time ran out)'});
+  run.lives--; run.streak=0; abStatus();
+  abReveal();
+  abToast('Out of time!', true);
+  if(run.lives<=0) return abResolveFail();
+  run.resolved=true;
+  setTimeout(()=>{ if(abState.run!==run) return; run.idx++; abRoom(); }, AB_PAUSE);
+}
+function abReveal(){
+  const run=abState.run; const q=run.questions[run.idx];
+  document.querySelectorAll('#ab-row .furni').forEach((b,i)=>{ b.disabled=true; if(q.options[i]===q.correct) b.classList.add('reveal'); });
+}
+function abResolveFail(){
+  const run=abState.run; run.resolved=true; cancelAnimationFrame(abState.raf);
+  abReveal();
+  setTimeout(()=>{ if(abState.run===run) abFinish(false); }, AB_PAUSE);
+}
+function abBolt(btn){
+  const scene=document.getElementById('ab-scene').getBoundingClientRect();
+  const orb=document.querySelector('#ab-scene .wizard .orb');
+  const t=btn.getBoundingClientRect();
+  const x2=t.left+t.width/2-scene.left, y2=t.top+t.height/2-scene.top;
+  if(!orb) return {x:x2,y:y2};
+  const o=orb.getBoundingClientRect();
+  const x1=o.left+o.width/2-scene.left, y1=o.top+o.height/2-scene.top;
+  const bolt=document.createElement('div'); bolt.className='bolt';
+  bolt.style.left=x1+'px'; bolt.style.top=y1+'px';
+  bolt.style.width=Math.hypot(x2-x1,y2-y1)+'px';
+  bolt.style.transform=`rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI}deg)`;
+  document.getElementById('ab-fx').appendChild(bolt);
+  setTimeout(()=>bolt.remove(),420);
+  return {x:x2,y:y2};
+}
+function abToast(text,bad){ const fx=document.getElementById('ab-fx'); if(!fx) return; const t=document.createElement('div'); t.className='ab-toast'+(bad?' bad':''); t.textContent=text; fx.appendChild(t); setTimeout(()=>t.remove(),1200); }
+function abCast(btn, gained, streak){
+  const scene=document.getElementById('ab-scene'); const rm=abReduce();
+  scene.classList.add('casting','flash-good');
+  const at=abBolt(btn);
+  setTimeout(()=>{
+    btn.classList.add('spent');
+    if(!rm) for(let i=0;i<14;i++){
+      const s=document.createElement('div'); s.className='shard';
+      const ang=Math.PI*2*i/14+Math.random()*.5, dist=50+Math.random()*90;
+      s.style.left=at.x+'px'; s.style.top=at.y+'px';
+      s.style.setProperty('--dx',Math.cos(ang)*dist+'px'); s.style.setProperty('--dy',(Math.sin(ang)*dist+40)+'px');
+      s.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      document.getElementById('ab-fx').appendChild(s); setTimeout(()=>s.remove(),900);
+    }
+    scene.classList.add('open');
+    document.querySelectorAll('#ab-row .furni').forEach(b=>b.disabled=true);
+    abToast('+'+gained+(streak?`  ·  streak ×${streak}`:''));
+  }, rm?0:280);
+  setTimeout(()=>scene.classList.remove('casting','flash-good'),700);
+}
+function abFizzle(btn){
+  const scene=document.getElementById('ab-scene'); const rm=abReduce();
+  scene.classList.add('casting','flash-bad');
+  const at=abBolt(btn);
+  setTimeout(()=>{
+    if(!rm) for(let i=0;i<5;i++){ const p=document.createElement('div'); p.className='puff'; p.style.left=(at.x-10+(Math.random()*40-20))+'px'; p.style.top=(at.y-10+(Math.random()*30-15))+'px'; document.getElementById('ab-fx').appendChild(p); setTimeout(()=>p.remove(),800); }
+    abToast('Fizzle!',true);
+  }, rm?0:280);
+  setTimeout(()=>scene.classList.remove('casting','flash-bad'),700);
+}
+function abFlee(){ const run=abState.run; if(!run) return; cancelAnimationFrame(abState.raf); abState.run=null; renderAbGame(); }
+function abFinish(escaped){
+  const run=abState.run; if(!run) return;
+  cancelAnimationFrame(abState.raf);
+  abState.run=null;
+  const best=abBest(); const key=run.variant;
+  const prev=best[key];
+  const isBest=!prev || run.score>prev.score;
+  if(isBest){ best[key]={score:run.score, rooms:run.rooms, date:today()}; saveDB(); }
+  abState.lastMissed=run.missed;
+  const root=document.getElementById('ab-game');
+  const title=run.variant==='escape'?(escaped?'You escaped the castle!':'The castle keeps you…'):(run.lives>0?'You cleared every room!':'Out of lives');
+  root.innerHTML=`<div class="ab-result">
+    <div class="ab-hero small">${abWizardSVG()}</div>
+    <h3>${title}</h3>
+    <div class="ab-result-score">${run.score} points · ${run.rooms} room${run.rooms===1?'':'s'} cleared${isBest?' · <span class="ab-new-best">new best!</span>':''}</div>
+    ${run.missed.length?`<div class="ab-label" style="margin-top:14px">Rooms you missed</div><div class="ab-missed">${run.missed.map(m=>`<div class="ab-miss"><div class="ab-miss-q">${escHtml(m.q.prompt)}</div><div class="ab-miss-a"><strong>${escHtml(m.q.correct)}</strong> — ${escHtml(m.q.answer)}</div><div class="ab-miss-p">You chose: ${escHtml(m.picked)}</div></div>`).join('')}</div>
+      <button class="ab-start ghost" onclick="abMissedToCards()">Add these ${run.missed.length} as flashcards</button>`:'<div class="ab-result-score">No mistakes.</div>'}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+      <button class="ab-start" onclick="abStart()">Play again</button>
+      <button class="ab-start ghost" onclick="renderAbGame()">Change families</button>
+    </div>
+  </div>`;
+}
+function abMissedToCards(){
+  const missed=abState.lastMissed||[]; if(!missed.length) return;
+  const have=new Set((DB.cards||[]).map(c=>c.gen).filter(Boolean));
+  let n=0;
+  missed.forEach(m=>{
+    const key='ab:'+m.q.catId+':'+m.q.i;
+    if(have.has(key)) return;
+    const c=newCard(m.q.prompt, `${m.q.correct}\n\n${m.q.answer}`, 'Rheum', AB_AREAS[m.q.catId]||'Basic & Clinical Sciences', 'antibody-escape');
+    c.gen=key; DB.cards.push(c); have.add(key); n++;
+  });
+  saveDB();
+  toast(n?`Added ${n} card${n===1?'':'s'}`:'Already in your collection');
+}
+document.addEventListener('keydown',e=>{
+  if(!abState.run) return;
+  const pg=document.getElementById('page-abgame'); if(!pg||!pg.classList.contains('active')) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select') return;
+  if(e.key==='Escape'){ e.preventDefault(); abFlee(); return; }
+  const n=['1','2','3'].indexOf(e.key);
+  if(n<0) return;
+  const btn=document.querySelectorAll('#ab-row .furni')[n];
+  if(btn && !btn.disabled){ e.preventDefault(); btn.click(); }
+});
+
+// ── IMAGE OCCLUSION ────────────────────────────────────────
+// card.io = {img, shapes:[{n,kind,x,y,w,h,pts?,oi?}], ord, mode:'one'|'all', px?}
+// Coordinates are fractions of the image (Anki 23.10+ stores them that way);
+// older notes with pixel values are converted once the image has loaded.
+function parseIOShapes(text){
+  const shapes=[];
+  const re=/\{\{c(\d+)::image-occlusion:(rect|ellipse|polygon)((?::[a-z]+=[^:}]*)*)\}\}/gi; let m;
+  while((m=re.exec(text))){
+    const n=+m[1], kind=m[2].toLowerCase(), props={};
+    m[3].split(':').forEach(kv=>{ const i=kv.indexOf('='); if(i>0) props[kv.slice(0,i).toLowerCase()]=kv.slice(i+1); });
+    const num=k=>parseFloat(props[k]);
+    let s=null;
+    if(kind==='rect') s={x:num('left'),y:num('top'),w:num('width'),h:num('height')};
+    else if(kind==='ellipse') s={x:num('left'),y:num('top'),w:2*num('rx'),h:2*num('ry')};
+    else if(kind==='polygon'&&props.points){
+      const pts=props.points.trim().split(/\s+/).map(p=>p.split(',').map(parseFloat)).filter(p=>p.length===2&&p.every(isFinite));
+      if(pts.length>=3){ const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); s={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys),pts}; }
+    }
+    if(!s||![s.x,s.y,s.w,s.h].every(isFinite)||s.w<=0||s.h<=0) continue;
+    s.n=n; s.kind=kind; s.oi=props.oi==='1';
+    shapes.push(s);
+  }
+  return shapes;
+}
+// Turn one Anki image-occlusion note into cards. Fields: Occlusion, Image,
+// Header, Back Extra, Comments.
+function expandIONote(parts){
+  const occ=parts[0]||'';
+  if(occ.indexOf('image-occlusion:')<0) return null;
+  const shapes=parseIOShapes(occ);
+  const imgM=/<img[^>]*src\s*=\s*["']?([^"'\s>]+)/i.exec(parts[1]||'');
+  if(!shapes.length||!imgM) return null;
+  let img=imgM[1]; try{ img=decodeURIComponent(img); }catch(_){}
+  const px=shapes.some(s=>s.x>1.5||s.y>1.5||s.w>1.5||s.h>1.5);
+  const header=cleanHtml(parts[2]||'').trim();
+  const extra=cleanHtml([parts[3],parts[4]].filter(Boolean).join('<br>')).trim();
+  const ords=[...new Set(shapes.map(s=>s.n))].sort((a,b)=>a-b);
+  const allHidden=shapes.every(s=>s.oi);
+  return ords.map((n,i)=>{
+    const imgTag=`<img src="${String(img).replace(/"/g,'%22')}">`;
+    const label=`<div class="io-label">Image occlusion · ${i+1} of ${ords.length}</div>`;
+    return {
+      front:(header?header+'<br>':'')+imgTag+label,
+      back:(header?header+'<br>':'')+imgTag+(extra?'<br>'+extra:''),
+      io:{img, shapes:shapes.map(s=>Object.assign({},s)), ord:n, mode:allHidden?'all':'one', px:px||undefined}
+    };
+  });
+}
+function paintIO(el, card, revealed){
+  if(!el||!card||!card.io) return;
+  const img=el.querySelector('img'); if(!img) return;
+  let wrap=img.parentNode&&img.parentNode.classList&&img.parentNode.classList.contains('io-wrap')?img.parentNode:null;
+  if(!wrap){ wrap=document.createElement('span'); wrap.className='io-wrap'; img.parentNode.insertBefore(wrap,img); wrap.appendChild(img); }
+  const io=card.io;
+  const draw=()=>{
+    wrap.querySelectorAll('.io-mask').forEach(n=>n.remove());
+    let sx=1, sy=1;
+    if(io.px){ if(!img.naturalWidth) return; sx=img.naturalWidth; sy=img.naturalHeight; }
+    io.shapes.forEach(s=>{
+      const active=s.n===io.ord;
+      const hidden=active?!revealed:(io.mode==='all'||s.oi);
+      if(!hidden && !(active&&revealed)) return;
+      const m=document.createElement('span');
+      m.className='io-mask'+(active?' io-active':'')+(active&&revealed?' io-revealed':'');
+      m.style.left=(s.x/sx*100)+'%'; m.style.top=(s.y/sy*100)+'%';
+      m.style.width=(s.w/sx*100)+'%'; m.style.height=(s.h/sy*100)+'%';
+      if(s.kind==='ellipse') m.style.borderRadius='50%';
+      if(s.kind==='polygon'&&s.pts) m.style.clipPath='polygon('+s.pts.map(p=>(((p[0]-s.x)/s.w)*100).toFixed(2)+'% '+(((p[1]-s.y)/s.h)*100).toFixed(2)+'%').join(',')+')';
+      wrap.appendChild(m);
+    });
+  };
+  if(io.px && !img.complete) img.addEventListener('load',draw,{once:true});
+  draw();
+}
+function imgCreditHtml(card){
+  if(!card||!card.imgCredit) return '';
+  return `<div class="img-credit">Image: ${escHtml(card.imgCredit)}</div>`;
+}
+// In-app editor: draw rectangles on an image, one card per rectangle.
+var ioEd={name:null, rects:[], drag:null, sel:-1};
+function openIOEditor(){
+  ioEd={name:null, rects:[], drag:null, sel:-1};
+  populateContentAreas('io-area', currentSpecialty()==='both'?'Both':defaultSubject(), '');
+  ['io-header','io-extra','io-credit'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('io-stage').innerHTML='<div class="io-empty">Choose or paste an image to start.</div>';
+  ioRenderCount();
+  document.getElementById('io-modal').style.display='flex';
+}
+function closeIOEditor(){ document.getElementById('io-modal').style.display='none'; }
+async function ioLoadFile(file){
+  if(!file||!/^image\//.test(file.type)){ toast('That is not an image'); return; }
+  const ext=(/png$/i.test(file.type)?'png':/gif$/i.test(file.type)?'gif':/webp$/i.test(file.type)?'webp':'jpg');
+  const name='io-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)+'.'+ext;
+  const small=await downscaleImage(file,name);
+  const finalName=(small!==file&&small.type==='image/jpeg')?name.replace(/\.\w+$/,'.jpg'):name;
+  if(!(await idbMediaPut(finalName,small))){ toast('Could not store the image'); return; }
+  mediaNames.add(finalName);
+  ioEd.name=finalName; ioEd.rects=[]; ioEd.sel=-1;
+  const url=URL.createObjectURL(small);
+  const stage=document.getElementById('io-stage');
+  stage.innerHTML=`<span class="io-wrap io-edit" id="io-wrap"><img src="${url}" draggable="false" alt=""></span>`;
+  ioBindStage();
+  ioRenderCount();
+}
+function ioHandleFile(e){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) ioLoadFile(f); }
+function ioHandlePaste(e){
+  if(document.getElementById('io-modal').style.display!=='flex') return;
+  const items=(e.clipboardData&&e.clipboardData.items)||[];
+  for(const it of items){ if(it.type&&it.type.indexOf('image/')===0){ e.preventDefault(); ioLoadFile(it.getAsFile()); return; } }
+}
+document.addEventListener('paste',ioHandlePaste);
+function ioBindStage(){
+  const wrap=document.getElementById('io-wrap');
+  const pos=e=>{ const r=wrap.getBoundingClientRect(); return {x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}; };
+  wrap.addEventListener('pointerdown',e=>{
+    if(e.target.classList.contains('io-mask')){ ioEd.sel=+e.target.dataset.i; ioDraw(); return; }
+    e.preventDefault(); wrap.setPointerCapture(e.pointerId);
+    const p=pos(e); ioEd.drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y}; ioDraw();
+  });
+  wrap.addEventListener('pointermove',e=>{ if(!ioEd.drag) return; const p=pos(e); ioEd.drag.x1=p.x; ioEd.drag.y1=p.y; ioDraw(); });
+  const end=()=>{
+    const d=ioEd.drag; ioEd.drag=null; if(!d) return;
+    const r={x:Math.min(d.x0,d.x1), y:Math.min(d.y0,d.y1), w:Math.abs(d.x1-d.x0), h:Math.abs(d.y1-d.y0)};
+    if(r.w>0.01&&r.h>0.01){ ioEd.rects.push(r); ioEd.sel=ioEd.rects.length-1; }
+    ioDraw(); ioRenderCount();
+  };
+  wrap.addEventListener('pointerup',end); wrap.addEventListener('pointercancel',end);
+}
+function ioDraw(){
+  const wrap=document.getElementById('io-wrap'); if(!wrap) return;
+  wrap.querySelectorAll('.io-mask').forEach(n=>n.remove());
+  const add=(r,i,cls)=>{ const m=document.createElement('span'); m.className='io-mask '+cls; m.dataset.i=i;
+    m.style.left=r.x*100+'%'; m.style.top=r.y*100+'%'; m.style.width=r.w*100+'%'; m.style.height=r.h*100+'%';
+    if(i>=0) m.textContent=i+1; wrap.appendChild(m); };
+  ioEd.rects.forEach((r,i)=>add(r,i,i===ioEd.sel?'io-active':''));
+  if(ioEd.drag){ const d=ioEd.drag; add({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)},-1,'io-active'); }
+}
+function ioDeleteSel(){ if(ioEd.sel<0) return; ioEd.rects.splice(ioEd.sel,1); ioEd.sel=-1; ioDraw(); ioRenderCount(); }
+function ioUndo(){ ioEd.rects.pop(); ioEd.sel=-1; ioDraw(); ioRenderCount(); }
+function ioRenderCount(){
+  const n=ioEd.rects.length;
+  document.getElementById('io-count').textContent=ioEd.name?(n?`${n} mask${n===1?'':'s'} → ${n} card${n===1?'':'s'}`:'Drag on the image to draw a mask'):'';
+  document.getElementById('io-create').disabled=!n;
+}
+function ioCreateCards(){
+  if(!ioEd.name||!ioEd.rects.length) return;
+  const header=document.getElementById('io-header').value.trim();
+  const extra=document.getElementById('io-extra').value.trim();
+  const credit=document.getElementById('io-credit').value.trim();
+  const area=document.getElementById('io-area').value;
+  const mode=(document.querySelector('input[name="io-mode"]:checked')||{}).value==='all'?'all':'one';
+  const shapes=ioEd.rects.map((r,i)=>({n:i+1,kind:'rect',x:+r.x.toFixed(4),y:+r.y.toFixed(4),w:+r.w.toFixed(4),h:+r.h.toFixed(4)}));
+  const imgTag=`<img src="${ioEd.name}">`;
+  const subject=subjectOfArea(area, defaultSubject());
+  shapes.forEach((s,i)=>{
+    const front=(header?escHtml(header)+'<br>':'')+imgTag+`<div class="io-label">Image occlusion · ${i+1} of ${shapes.length}</div>`;
+    const back=(header?escHtml(header)+'<br>':'')+imgTag+(extra?'<br>'+escHtml(extra):'');
+    const c=newCard(front,back,subject,area,'image-occlusion');
+    c.io={img:ioEd.name, shapes:shapes.map(x=>Object.assign({},x)), ord:s.n, mode};
+    if(credit) c.imgCredit=credit;
+    DB.cards.push(c);
+  });
+  saveDB();
+  toast(`Added ${shapes.length} image-occlusion card${shapes.length===1?'':'s'}`);
+  closeIOEditor();
+}
+
+// ── DASHBOARD EXTRAS (Rheumatology mode) ───────────────────
+function renderRheumDash(){
+  const el=document.getElementById('rh-dash'); if(!el) return;
+  if(!isRheumMode()){ el.innerHTML=''; return; }
+  const held=glHeldNewCount();
+  const parts=[];
+  if(held) parts.push(`<div class="panel rh-dash-note">🔒 <strong>${held}</strong> new card${held===1?'':'s'} ${held===1?'is':'are'} waiting for you to review ${held===1?'its':'their'} guideline. <span class="rh-link" onclick="navigate('guidelines')">Open Guidelines →</span></div>`);
+  const iod=imageOfTheDay();
+  if(iod) parts.push(`<div class="panel rh-iod"><div class="rh-iod-h"><span>🖼️ Image of the day</span><span class="rh-iod-sub">${escHtml(iod.contentArea||'')}</span></div>
+     <div class="rh-iod-front" id="rh-iod-front"></div>
+     <div class="rh-iod-back" id="rh-iod-back" style="display:none"></div>
+     <button class="btn-secondary" style="padding:6px 12px;font-size:12px;margin-top:8px" id="rh-iod-btn" onclick="iodReveal()">Show answer</button></div>`);
+  el.innerHTML=parts.join('');
+  if(iod){
+    const f=document.getElementById('rh-iod-front');
+    setCardHtml(f, renderCardHtml(iod.front));
+    paintIO(f, iod, false);
+    el.dataset.iod=iod.id;
+  }
+}
+function imageOfTheDay(){
+  const pool=(DB.cards||[]).filter(c=>!c.suspended && /<img\b/i.test(c.front||''));
+  if(!pool.length) return null;
+  pool.sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  const t=today(); let h=0; for(const ch of t) h=(h*31+ch.charCodeAt(0))>>>0;
+  return pool[h%pool.length];
+}
+function iodReveal(){
+  const el=document.getElementById('rh-dash'); const c=(DB.cards||[]).find(x=>x.id===el.dataset.iod); if(!c) return;
+  const b=document.getElementById('rh-iod-back');
+  setCardHtml(b, renderCardHtml(c.back)+imgCreditHtml(c));
+  paintIO(b, c, true);
+  b.style.display='';
+  // The answer side replaces the picture only when it carries its own copy.
+  if(/<img\b/i.test(c.back||'')) document.getElementById('rh-iod-front').style.display='none';
+  document.getElementById('rh-iod-btn').style.display='none';
 }
 
 function switchTab(page, tab, btn){
@@ -3921,6 +5956,7 @@ function switchTab(page, tab, btn){
 // ═══════════════════════════════════════════════════════════
 function renderDashboard(){
   const t=today();
+  try{ renderRheumDash(); }catch(e){ console.warn('rheum dashboard',e); }
   const hour=new Date().getHours();
   const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
   const nm=(DB.settings.name||'').trim();
@@ -4260,6 +6296,7 @@ function showCurrentCard(){
   void fc.offsetWidth;               // force reflow so the snap applies
   fc.style.transition='';
   setCardHtml(document.getElementById('fc-front-text'), renderCardHtml(card.front));
+  paintIO(document.getElementById('fc-front-text'), card, false);
   // Answer is only loaded into the back face on flip (see flipCard), so it
   // can never be glimpsed early even if a browser skips the snap.
   document.getElementById('fc-back-text').innerHTML='';
@@ -4289,7 +6326,8 @@ function flipCard(){
     // First flip: load and reveal the answer, show the rating bar.
     studyState.revealed=true;
     studyState.flipped=true;
-    setCardHtml(document.getElementById('fc-back-text'), renderCardHtml(card.back));
+    setCardHtml(document.getElementById('fc-back-text'), renderCardHtml(card.back)+imgCreditHtml(card));
+    paintIO(document.getElementById('fc-back-text'), card, true);
     fc.classList.add('flipped');
     document.getElementById('fc-hint').innerHTML='How well did you know this? &nbsp;<span style="color:var(--muted)">Press <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> · <kbd>Z</kbd> undoes · tap card to re-read</span>';
     document.getElementById('rating-row').style.display='grid';
@@ -4875,6 +6913,8 @@ function createSingleCard(){
     document.getElementById('card-content-area').value,
     document.getElementById('card-tags').value
   );
+  const credit=(document.getElementById('card-imgcredit')||{}).value||'';
+  if(credit.trim()) card.imgCredit=credit.trim();
   DB.cards.push(card);
   saveDB();
   toast('Card added!');
@@ -4956,6 +6996,7 @@ function clearCreateForm(){
   document.getElementById('card-front').value='';
   document.getElementById('card-back').value='';
   document.getElementById('card-tags').value='';
+  const cr=document.getElementById('card-imgcredit'); if(cr) cr.value='';
   renderTagSuggest('card-tags');
   document.getElementById('preview-front').textContent='—';
   document.getElementById('preview-back').textContent='—';
@@ -5240,10 +7281,11 @@ function cleanupOptionsHtml(selected){
 function currentSpecialty(){ return (DB.settings&&DB.settings.specialty)||'both'; }
 function specialtyLabel(sp){ return sp==='Rheum'?'Rheumatology (beta)':sp==='IM'?'Internal Medicine':sp==='Psych'?'Psychiatry':'Med-Psych (both)'; }
 // Pages that belong to one specialty only.
-const SPECIALTY_PAGES={ite:'IM',mksap:'IM',prite:'Psych'};
+const SPECIALTY_PAGES={ite:'IM',mksap:'IM',prite:'Psych',guidelines:'Rheum',criteria:'Rheum',drugs:'Rheum',abgame:'Rheum'};
 function pageAllowed(page){
   const need=SPECIALTY_PAGES[page]; if(!need) return true;
   const sp=currentSpecialty();
+  if(need==='Rheum') return sp==='Rheum';
   return sp==='both'||sp===need;
 }
 // The subject a new/imported card should get in single-specialty mode.
@@ -5669,6 +7711,7 @@ function openEditModal(id){
   document.getElementById('edit-tags').value=(card.tags||[]).length?(card.tags||[]).join(', ')+', ':'';
   const ets=document.getElementById('edit-tags-suggest'); if(ets) ets.dataset.expanded='';
   renderTagSuggest('edit-tags');
+  document.getElementById('edit-imgcredit').value=card.imgCredit||'';
   document.getElementById('edit-modal').style.display='flex';
 }
 function closeEditModal(){document.getElementById('edit-modal').style.display='none';editingCardId=null;}
@@ -5680,6 +7723,8 @@ function saveEditCard(){
   DB.cards[idx].subject=document.getElementById('edit-subject').value;
   DB.cards[idx].contentArea=document.getElementById('edit-content-area').value;
   DB.cards[idx].tags=document.getElementById('edit-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const credit=document.getElementById('edit-imgcredit').value.trim();
+  if(credit) DB.cards[idx].imgCredit=credit; else delete DB.cards[idx].imgCredit;
   saveDB();
   closeEditModal();
   // Refresh whichever view is active so the edit shows immediately.
@@ -6499,6 +8544,10 @@ function parseSQLiteAnki(ab){
     const schedList = (schedByNote && typeof row.rowid==='number') ? (schedByNote.get(row.rowid)||[]) : [];
     const schedFor  = i => ankiSchedToApp(schedList[i]||schedList[0], colCrt);
 
+    // v6.0: Anki image-occlusion notes → one masked card per occlusion.
+    const ioCards = expandIONote(parts);
+    if(ioCards){ ioCards.forEach((c,i)=>{ c.tags=tags; c.sched=schedFor(i); c.guid=guid?guid+'::'+i:''; }); cards.push(...ioCards); continue; }
+
     // Cloze-deletion notes ({{c1::answer}}) → expand into hide/reveal cards.
     const clozeCards = expandClozeNote(parts);
     // One cloze note becomes several cards, so the note id alone can't tell
@@ -6884,11 +8933,13 @@ function importApkg(){
       // have — that's the part you can't get back.
       dup.card.front=r.front; dup.card.back=r.back;
       if(c.guid && !dup.card.guid) dup.card.guid=c.guid;
+      if(c.io) dup.card.io=c.io;
       updated++; return;
     }
     if(r.area==='Uncategorized') uncat++;
     if(r.origin==='user') hand++;
     const card=newCard(r.front,r.back,r.subject,r.area,c.tags||'',{guid:c.guid,src});
+    if(c.io) card.io=c.io;
     if(keepSched && c.sched){ applyAnkiSched(card,c.sched); kept++; if(c.sched.suspended) susp++; }
     else fresh++;
     DB.cards.push(card); added++;
@@ -7648,6 +9699,7 @@ function recheckCoverage(){
 // finished flashcards, with an explicit verification pass — a wrong card here
 // gets memorised, so the cost of an error is higher than usual.
 // ═══════════════════════════════════════════════════════════
+function coverageTagName(){ return coverageMode==='captured'?'captured-concepts':(coverageMode==='guideline'&&glPromptTarget)?'gl:'+glPromptTarget.id:'tested-topic-coverage'; }
 let coverageMode='tested'; // 'tested' (ITE/MKSAP misses), 'blueprint' (ABPN spec) or 'captured' (ticked Captured Concepts)
 let coverageTargets=[];    // [{area, objectives:[text]}] — current batch
 let coverageAllAreas=[];   // every area in the full gap set (for AREA matching)
@@ -7707,6 +9759,7 @@ These cards get memorised by spaced repetition, so an error becomes a memorised 
 Begin.`;
 }
 function buildCoveragePrompt(groups){
+  if(coverageMode==='guideline') return buildGuidelinePrompt();
   if(coverageMode==='captured') return buildCapturedPrompt(groups);
   const area=groups[0].area;
   const subject=subjectForArea(area);
@@ -7828,13 +9881,13 @@ function importCoverageCards(){
   pairs.forEach(p=>{
     const area=p.area||coverageTargets[0].area;
     if(!p.area) unfiled++;
-    const c=newCard(p.q,p.a,subjectForArea(area),area,coverageMode==='captured'?'captured-concepts':'tested-topic-coverage');
+    const c=newCard(p.q,p.a,subjectForArea(area),area,coverageTagName());
     if(p.verify){ c.flagged=true; flagged++; }
     DB.cards.push(c); added++;
   });
   saveDB();
   document.getElementById('coverage-paste').value='';
-  res.innerHTML=`<div class="alert alert-success">Imported <strong>${added}</strong> card${added===1?'':'s'}, tagged <em>${coverageMode==='captured'?'captured-concepts':'tested-topic-coverage'}</em>.`+
+  res.innerHTML=`<div class="alert alert-success">Imported <strong>${added}</strong> card${added===1?'':'s'}, tagged <em>${coverageTagName()}</em>.`+
     (flagged?` <strong>${flagged}</strong> came back marked [VERIFY] and ${flagged===1?'has':'have'} been flagged 🚩 for you to check.`:'')+
     (unfiled?` ${unfiled} had no AREA line and went to "${coverageTargets[0].area}".`:'')+
     ` Reopen this panel to see coverage update.</div>`;
@@ -7980,6 +10033,10 @@ function restoreBackup(incoming, mode){
     DB.mksapReports=incoming.mksapReports||[];
     DB.priteReports=incoming.priteReports||[];
     DB.concepts=incoming.concepts||[];
+    DB.glReview=incoming.glReview||{};
+    DB.customGuidelines=incoming.customGuidelines||[];
+    DB.critStats=incoming.critStats||{};
+    DB.abBest=incoming.abBest||{};
     partitionForMode();                           // the backup's own mode decides what is shown
     applySpecialty();
   } else {
@@ -8016,6 +10073,12 @@ function restoreBackup(incoming, mode){
       incoming.legends.earned.forEach(r=>{ if(r&&!haveDays.has(r.days)){ DB.legends.earned.push(r); haveDays.add(r.days); } });
       DB.legends.earned.sort((a,b)=>(a.days||0)-(b.days||0));
     }
+    // v6.0: guideline review marks keep the later date; custom guidelines merge
+    // by id; drill stats and game bests keep the better record.
+    if(incoming.glReview){ DB.glReview=DB.glReview||{}; for(const k in incoming.glReview){ const a=DB.glReview[k], b=incoming.glReview[k]; if(b&&(!a||String(b.date)>String(a.date))) DB.glReview[k]=b; } }
+    if(Array.isArray(incoming.customGuidelines)){ DB.customGuidelines=DB.customGuidelines||[]; const ids=new Set(DB.customGuidelines.map(g=>g.id)); incoming.customGuidelines.forEach(g=>{ if(g&&g.id&&!ids.has(g.id)){ DB.customGuidelines.push(g); ids.add(g.id); } }); }
+    if(incoming.critStats){ DB.critStats=DB.critStats||{}; for(const k in incoming.critStats){ const a=DB.critStats[k], b=incoming.critStats[k]; if(b&&(!a||(b.n||0)>(a.n||0))) DB.critStats[k]=b; } }
+    if(incoming.abBest){ DB.abBest=DB.abBest||{}; for(const k in incoming.abBest){ const a=DB.abBest[k], b=incoming.abBest[k]; if(b&&(!a||(b.score||0)>(a.score||0))) DB.abBest[k]=b; } }
     // Review log: union both sides, de-duplicated on card+date+grade+elapsed so
     // restoring the same backup twice can't inflate retention statistics.
     if((incoming.reviewLog||[]).length){
@@ -8124,6 +10187,7 @@ function confirmReset(){
     if(confirm('This will permanently delete your Rheumatology cards and their progress. Your Internal Medicine and Psychiatry cards are not affected. Are you sure?')){
       if(confirm('Really? This cannot be undone.')){
         DB.cards=[]; DB.reviewLog=[]; DB.concepts=[];
+        DB.glReview={}; DB.customGuidelines=[]; DB.critStats={}; DB.abBest={};
         if(DB.settings.examDates) DB.settings.examDates.Rheum=null;
         saveDB(); toast('Rheumatology data reset'); navigate('dashboard');
       }
@@ -11721,6 +13785,10 @@ function setupStudyTimer(){
 // see one short pop-up listing everything newer than the last version they
 // opened — several skipped versions are combined into one pop-up.
 const CHANGELOG=[
+  {v:'6.0', items:[
+    '🩺 <strong>Rheumatology mode:</strong> 📘 Guidelines — new cards citing a guideline wait until you mark it reviewed (switch off on that page); 🧮 criteria drills; 💊 drug safety; 🧪 Antibody Escape; image of the day.',
+    '🖼️ <strong>Image occlusion:</strong> Anki image-occlusion cards now import with their masks, or draw your own from Cards → Create. Cards can carry an image credit.'
+  ]},
   {v:'5.9', items:[
     '🩺 <strong>Rheumatology mode (beta)</strong> for rheum fellows — Settings → Specialty. Uses the ABIM Rheumatology blueprint with its own cards; your IM &amp; Psych cards and progress are kept and return when you turn it off.'
   ]},
