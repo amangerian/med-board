@@ -1666,9 +1666,33 @@ front,back,subject,content_area,tags<br>
         <div id="audio-support" style="font-size:12px;color:var(--muted);padding-top:10px;line-height:1.55"></div>
       </div>
     </div>
+    <div class="panel settings-section" id="sync-section">
+      <h3>☁️ Cloud Sync <span class="beta-pill">BETA</span></h3>
+      <div class="setting-desc" style="margin-bottom:12px">Sign in on each device to keep your cards, progress, streak and score reports in step between your phone and computer. Pictures on cards stay on the device they were imported on.</div>
+      <div id="sync-unavail" class="alert alert-info" style="display:none"></div>
+      <div id="sync-form" style="display:none">
+        <form onsubmit="event.preventDefault();mbSignIn(false)" style="display:flex;flex-direction:column;gap:8px;max-width:340px">
+          <input type="email" id="sync-email" autocomplete="username" placeholder="Email" style="padding:8px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:16px">
+          <input type="password" id="sync-pass" autocomplete="current-password" placeholder="Password (6+ characters)" style="padding:8px 10px;border:2px solid #e5e7eb;border-radius:6px;font-size:16px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="submit" class="btn-primary">Sign in</button>
+            <button type="button" class="btn-secondary" onclick="mbSignIn(true)">Create account</button>
+            <button type="button" class="mc-link" onclick="mbForgotPassword()">Forgot password?</button>
+          </div>
+        </form>
+      </div>
+      <div id="sync-msg" style="font-size:12.5px;margin-top:8px"></div>
+      <div id="sync-on" style="display:none">
+        <div class="setting-row">
+          <div><div class="setting-label" id="sync-who"></div><div class="setting-desc" id="sync-status"></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" id="sync-now-btn" onclick="mbSyncNow()">Sync now</button><button class="btn-secondary" onclick="mbSignOutClick()">Sign out</button></div>
+        </div>
+        <div style="margin-top:8px"><button type="button" onclick="mbDeleteCloud()" style="background:none;border:none;color:#b91c1c;cursor:pointer;padding:0;font-size:12px;text-decoration:underline">Delete cloud copy…</button></div>
+      </div>
+    </div>
     <div class="panel settings-section">
       <h3>Backup &amp; Restore</h3>
-      <div class="alert alert-info" style="margin-bottom:14px">Your cards and progress live only in this browser. Back up regularly — a backup file lets you restore everything or move to another computer/browser.</div>
+      <div class="alert alert-info" id="backup-local-note" style="margin-bottom:14px">Your cards and progress live only in this browser. Back up regularly — a backup file lets you restore everything or move to another computer/browser.</div>
       <div class="setting-row">
         <div><div class="setting-label">Full backup</div><div class="setting-desc">Download everything — cards, scheduling, streak, aviary &amp; milestone legends, settings, and your parsed ITE / MKSAP / PRITE score reports — as a .json file</div></div>
         <button class="btn-primary" onclick="exportBackup()">Download Backup</button>
@@ -2357,8 +2381,8 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 // ═══════════════════════════════════════════════════════════
 // Bump this on every release. The sidebar renders from it, and it re-checks
 // for an optional sw.js after an update. The other copy lives in sw.js (CACHE).
-const APP_VERSION='6.0';
-const APP_UPDATED='2026-12-08';   // shown in the sidebar so users can see which build they have
+const APP_VERSION='6.1';
+const APP_UPDATED='2026-12-11';   // shown in the sidebar so users can see which build they have
 
 const ABIM_CATEGORIES = [
   {name:'Cardiovascular Disease',pct:14},
@@ -3176,6 +3200,11 @@ async function loadDB(){
   if(data) DB=data;
   // Ask the browser not to evict our storage under disk pressure.
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  normalizeDB();
+}
+// Fill in anything an older save (or a synced copy) is missing, then park the
+// side of the collection this mode doesn't use. Shared by loadDB and Cloud Sync.
+function normalizeDB(){
   DB.cards=DB.cards||[];
   DB.settings=Object.assign({name:'',newPerDay:10,dailyGoal:50,examDates:{},scheduler:'fsrs',targetRetention:90,newCardMix:'weighted',studyFilter:'all'},DB.settings);
   DB.settings.examDates=DB.settings.examDates||{};
@@ -3215,6 +3244,7 @@ function saveDB(){
   invalidatePriorityCache(); // reports, imports and edits can all shift the rankings
   invalidateGlIndex();       // v6.0: guideline links follow card citations and tags
   if(!dbFlushTimer) dbFlushTimer=setTimeout(flushDB,300);
+  mbSyncNoteSave();          // v6.1: Cloud Sync books an upload shortly after changes
 }
 function flushDB(){
   clearTimeout(dbFlushTimer); dbFlushTimer=null;
@@ -3755,6 +3785,7 @@ function renderBackupNudge(){
   const reviews=Object.values(DB.dailyLog||{}).reduce((n,v)=>n+(v.reviews||0),0);
   // Nothing to protect yet — don't nag a brand-new user.
   if(cards<25 && reviews<20){ el.style.display='none'; return; }
+  if(mbSyncHealthy()){ el.style.display='none'; return; }   // v6.1: a fresh cloud copy covers it
   if(DB.settings.backupSnoozeUntil && t<DB.settings.backupSnoozeUntil){ el.style.display='none'; return; }
   const last=DB.settings.lastBackup;
   const since=last?diffDays(t,last):null;
@@ -9901,6 +9932,7 @@ function ITE_TO_ABIM_HAS(area){ return Object.values(ITE_TO_ABIM).includes(area)
 // SETTINGS
 // ═══════════════════════════════════════════════════════════
 function renderSettings(){
+  renderSyncPanel();
   document.getElementById('set-name').value=DB.settings.name||'';
   document.getElementById('set-new-per-day').value=DB.settings.newPerDay;
   document.getElementById('set-daily-goal').value=DB.settings.dailyGoal;
@@ -10184,7 +10216,7 @@ function confirmReset(){
   // v5.9: in Rheumatology mode, reset clears only the rheumatology collection;
   // the parked Internal Medicine / Psychiatry cards and progress are untouched.
   if(isRheumMode()){
-    if(confirm('This will permanently delete your Rheumatology cards and their progress. Your Internal Medicine and Psychiatry cards are not affected. Are you sure?')){
+    if(confirm('This will permanently delete your Rheumatology cards and their progress. Your Internal Medicine and Psychiatry cards are not affected.'+(mbSyncSignedIn()?' Cloud Sync is on, so they are removed from your other devices too.':'')+' Are you sure?')){
       if(confirm('Really? This cannot be undone.')){
         DB.cards=[]; DB.reviewLog=[]; DB.concepts=[];
         DB.glReview={}; DB.customGuidelines=[]; DB.critStats={}; DB.abBest={};
@@ -10194,8 +10226,12 @@ function confirmReset(){
     }
     return;
   }
-  if(confirm('This will permanently delete ALL cards and progress. Are you sure?')){
+  const synced=mbSyncSignedIn();
+  if(confirm(synced
+      ? 'This will permanently delete ALL cards and progress on this device and sign it out of Cloud Sync.\n\nYour cloud copy and other devices are not affected. Are you sure?'
+      : 'This will permanently delete ALL cards and progress. Are you sure?')){
     if(confirm('Really? This cannot be undone.')){
+      if(synced) mbSignOut();
       PARKED={cards:[],reviewLog:[],concepts:[]};
       DB={cards:[],settings:{newPerDay:10,dailyGoal:50},dailyLog:{},streak:{current:0,longest:0,lastDate:null},aviary:{revealed:0,current:0,earned:[],lastDate:null},legends:{earned:[]},reviewLog:[]};
       // Also clear the v2 localStorage snapshot so a reset can't be silently
@@ -13779,12 +13815,893 @@ function setupStudyTimer(){
 }
 
 // ═══════════════════════════════════════════════════════════
+// CLOUD SYNC (v6.1, beta)
+// ═══════════════════════════════════════════════════════════
+// Keeps the whole collection in step between devices through each user's own
+// private space in Firestore (users/{uid}/…). The study data travels as one
+// gzipped JSON snapshot, split into chunk documents of at most 900 KB; a small
+// `meta` document names the current revision.
+//
+// Every device remembers the snapshot it last agreed on with the cloud (its
+// "base") and merges three ways — base, this device, cloud — so work done on
+// two devices between syncs is combined instead of one copy overwriting the
+// other: reviews from both devices are kept, daily counts add up, an edit on
+// one device and a review on the other both survive, and deletions travel.
+// A new revision is published only if nobody else published in between
+// (checked inside a Firestore transaction); otherwise the device downloads the
+// newer copy, merges again and retries.
+//
+// Not synced: card pictures (they stay in each device's own storage) and
+// device-only settings — specialty / Rheumatology mode, audio voice, study
+// timer, backup reminders, and the tour / what's-new flags.
+//
+// Config: the "medboard-2f96c" Firebase project (Firebase console → Project
+// settings → Your apps). These values only identify the project and are meant
+// to be public; the Firestore security rules are what keep each user's data
+// private. Set this to null to read the config from Firebase Hosting's
+// /__/firebase/init.json instead.
+const MB_FIREBASE_CONFIG={
+  apiKey:'AIzaSyArf4Logtu8KZdOH5dJAelt6PdxvUyfwXg',
+  authDomain:'medboard-2f96c.firebaseapp.com',
+  projectId:'medboard-2f96c',
+  storageBucket:'medboard-2f96c.firebasestorage.app',
+  messagingSenderId:'828273307333',
+  appId:'1:828273307333:web:3b8774a3ad1f80b0394aac'
+};
+const MB_FIREBASE_SDK='13.5.0';          // gstatic ES modules, loaded only once someone signs in
+const MB_SYNC_SCHEMA=1;                  // bump if the snapshot format ever changes incompatibly
+const MB_CHUNK_BYTES=900000;             // Firestore's document limit is 1 MiB
+const MB_DELETE_CONFIRM=25;              // ask before this many card deletions travel either way
+const MB_SYNC_IDLE_MS=20000;             // upload this long after the last change…
+const MB_SYNC_MAX_WAIT_MS=120000;        // …but never wait longer than this while busy
+const MB_LOCAL_SETTINGS=['specialty','preRheumSpecialty','lastSeenVersion','tutorialSeen','lastCaptureImport',
+  'backupSnoozeUntil','lastBackup','lastBackupCards','timer','audio'];
+
+const MB_SYNC={
+  backend:null, loading:null, avail:null, availMsg:'',
+  user:null, state:'off', error:'', note:'',
+  base:null,                  // {uid, rev, json} — the snapshot this device last agreed on with the cloud
+  lastMeta:null, lastSyncAt:0, lastCheckAt:0,
+  running:false, rerun:false, timer:null, timerAt:0, timerReason:'',
+  firstChangeAt:0, seq:0, pendingRemote:false, retryMs:0,
+  unwatch:null, watchDead:false, linkChoice:null, asking:false,
+  deviceId:(()=>{ try{ let d=localStorage.getItem('mb-device-id'); if(!d){ d=uuid(); localStorage.setItem('mb-device-id',d); } return d; }catch(e){ return uuid(); } })()
+};
+function mbErr(code,msg){ const e=new Error(msg||code); e.code=code; return e; }
+
+// ── Snapshot helpers ──────────────────────────────────────────────────────
+// Stable stringify: key order never makes two equal values look different.
+function mbStable(v){
+  if(v===null||typeof v!=='object') return JSON.stringify(v);
+  if(Array.isArray(v)) return '['+v.map(x=>x===undefined?'null':mbStable(x)).join(',')+']';
+  const ks=Object.keys(v).filter(k=>v[k]!==undefined).sort();
+  return '{'+ks.map(k=>JSON.stringify(k)+':'+mbStable(v[k])).join(',')+'}';
+}
+function mbEq(a,b){
+  if(a===b) return true;
+  if(a===undefined||b===undefined||a===null||b===null||typeof a!=='object'||typeof b!=='object') return false;
+  return JSON.stringify(a)===JSON.stringify(b)||mbStable(a)===mbStable(b);
+}
+function mbIsObj(v){ return !!v&&typeof v==='object'&&!Array.isArray(v); }
+// One canonical layout for the snapshot, whatever mode the device is in:
+// sorted top-level and settings keys, IM/Psych items before Rheum items.
+function mbCanon(p){
+  const out={};
+  Object.keys(p).sort().forEach(k=>{ out[k]=p[k]; });
+  if(mbIsObj(out.settings)){ const s={}; Object.keys(out.settings).sort().forEach(k=>{ s[k]=out.settings[k]; }); out.settings=s; }
+  const rheumIds=new Set();
+  (out.cards||[]).forEach(c=>{ if(c&&c.subject==='Rheum') rheumIds.add(c.id); });
+  const side=(arr,isR)=>{ if(!Array.isArray(arr)) return arr; const a=[],b=[]; arr.forEach(x=>(isR(x)?b:a).push(x)); return a.concat(b); };
+  out.cards=side(out.cards,c=>!!c&&c.subject==='Rheum');
+  out.reviewLog=side(out.reviewLog,x=>!!x&&(x.rh===1||rheumIds.has(x.c)));
+  out.concepts=side(out.concepts,c=>!!c&&c.subject==='Rheum');
+  return out;
+}
+function mbPayload(){
+  const full=dbForStorage(), p={};
+  Object.keys(full).forEach(k=>{ if(k!=='_sync') p[k]=full[k]; });
+  p.settings=Object.assign({},full.settings||{});
+  MB_LOCAL_SETTINGS.forEach(k=>{ delete p.settings[k]; });
+  return mbCanon(p);
+}
+function mbPayloadJSON(){ return JSON.stringify(mbPayload()); }
+// The starter cards every new install gets. A collection made only of these,
+// never reviewed, has nothing worth keeping and simply takes the cloud copy.
+function mbIsPristine(p){
+  if(!p) return true;
+  if((p.reviewLog||[]).length||(p.concepts||[]).length) return false;
+  if((p.iteReports||[]).length||(p.mksapReports||[]).length||(p.priteReports||[]).length) return false;
+  const fronts=new Set(SAMPLE_CARDS.map(s=>s[0]));
+  return (p.cards||[]).every(c=>c&&fronts.has(c.front)&&!((c.totalReviews||0)>0));
+}
+function mbCounts(p){
+  return {cards:(p.cards||[]).length, reviews:(p.reviewLog||[]).length};
+}
+
+// ── Three-way merge ───────────────────────────────────────────────────────
+// base: the last snapshot both sides agreed on (undefined in "union" mode,
+// when there is no shared history — then nothing counts as deleted and
+// counters take the larger value instead of adding).
+function mbMergeAll(base,local,remote,union){
+  const ctx={union:!!union, remoteDeleted:[], localDeleted:[]};
+  let l=local, r=remote;
+  if(union){ const al=mbAliasLocalCards(l,r); l=al; }
+  const out=mbMergeObj(union?undefined:base,l,r,'',ctx);
+  return {out:mbCanon(out), remoteDeleted:ctx.remoteDeleted, localDeleted:ctx.localDeleted};
+}
+// With no shared history, the same card can carry different ids on each side
+// (a deck imported separately on each device). Match by Anki note id, then by
+// identical front and back, and adopt the cloud's id so they merge into one.
+function mbAliasLocalCards(l,r){
+  const rc=r.cards||[], rIds=new Set(rc.map(c=>c&&c.id));
+  const byGuid=new Map(), byFB=new Map();
+  rc.forEach(c=>{ if(!c) return; if(c.guid&&!byGuid.has(c.guid)) byGuid.set(c.guid,c.id); const k=(c.front||'')+'||'+(c.back||''); if(!byFB.has(k)) byFB.set(k,c.id); });
+  const lIds=new Set((l.cards||[]).map(c=>c&&c.id)), taken=new Set(), map=new Map();
+  (l.cards||[]).forEach(c=>{
+    if(!c||rIds.has(c.id)) return;
+    const hit=(c.guid&&byGuid.get(c.guid))||byFB.get((c.front||'')+'||'+(c.back||''));
+    if(hit&&!lIds.has(hit)&&!taken.has(hit)){ taken.add(hit); map.set(c.id,hit); }
+  });
+  if(!map.size) return l;
+  const out=Object.assign({},l);
+  out.cards=(l.cards||[]).map(c=>(c&&map.has(c.id))?Object.assign({},c,{id:map.get(c.id)}):c);
+  out.reviewLog=(l.reviewLog||[]).map(x=>(x&&map.has(x.c))?Object.assign({},x,{c:map.get(x.c)}):x);
+  return out;
+}
+function mbMerge3(b,l,r,path,ctx){
+  const rule=MB_RULES[path];
+  if(rule) return rule(b,l,r,ctx,path);
+  if(mbEq(l,r)) return r;
+  if(b!==undefined&&mbEq(l,b)) return r;
+  if(b!==undefined&&mbEq(r,b)) return l;
+  if(mbIsObj(l)&&mbIsObj(r)) return mbMergeObj(mbIsObj(b)?b:undefined,l,r,path,ctx);
+  if(Array.isArray(l)&&Array.isArray(r)) return mbMergeMulti(b,l,r,ctx,false);
+  return l===undefined?r:l;   // a true clash on a single value: this device's edit wins
+}
+function mbMergeObj(b,l,r,path,ctx){
+  const out={}, keys=[];
+  const seen=new Set();
+  Object.keys(r||{}).forEach(k=>{ if(!seen.has(k)){ seen.add(k); keys.push(k); } });
+  Object.keys(l||{}).forEach(k=>{ if(!seen.has(k)){ seen.add(k); keys.push(k); } });
+  keys.forEach(k=>{
+    const bv=b?b[k]:undefined, lv=l?l[k]:undefined, rv=r?r[k]:undefined;
+    let v;
+    if(lv===undefined&&rv!==undefined){ v=(b&&bv!==undefined&&mbEq(rv,bv))?undefined:rv; }      // gone here, unchanged there → stays gone
+    else if(rv===undefined&&lv!==undefined){ v=(b&&bv!==undefined&&mbEq(lv,bv))?undefined:lv; }
+    else v=mbMerge3(bv,lv,rv,path?path+'.'+k:k,ctx);
+    if(v!==undefined) out[k]=v;
+  });
+  return out;
+}
+// Arrays without ids (review log and friends) are merged as multisets: an
+// entry survives as many times as base + (added here) + (added there).
+function mbMergeMulti(b,l,r,ctx,sortByDate){
+  l=Array.isArray(l)?l:[]; r=Array.isArray(r)?r:[];
+  // Entries keep their key order from the device that wrote them, so the
+  // plain serialisation identifies them.
+  const count=arr=>{ const m=new Map(); (arr||[]).forEach(x=>{ const k=JSON.stringify(x); m.set(k,(m.get(k)||0)+1); }); return m; };
+  const cb=(!ctx.union&&Array.isArray(b))?count(b):null, cl=count(l), cr=count(r);
+  const want=new Map();
+  new Set([...cl.keys(),...cr.keys()]).forEach(k=>{
+    const L=cl.get(k)||0, R=cr.get(k)||0;
+    want.set(k, cb ? Math.max(0,L+R-(cb.get(k)||0)) : Math.max(L,R));
+  });
+  const out=[];
+  const take=x=>{ const k=JSON.stringify(x), n=want.get(k)||0; if(n>0){ out.push(x); want.set(k,n-1); } };
+  r.forEach(take); l.forEach(take);
+  if(sortByDate){
+    const idx=new Map(out.map((x,i)=>[x,i]));
+    out.sort((x,y)=>{ const a=(x&&x.d)||'', c=(y&&y.d)||''; return a<c?-1:a>c?1:idx.get(x)-idx.get(y); });
+  }
+  return out;
+}
+// Keyed lists: cards, concepts, reports… matched by key, merged item by item.
+function mbMergeKeyed(keyOf,itemMerge,trackDeletes){
+  return (b,l,r,ctx)=>{
+    l=Array.isArray(l)?l:[]; r=Array.isArray(r)?r:[];
+    const useBase=!ctx.union&&Array.isArray(b);
+    const map=arr=>{ const m=new Map(); (arr||[]).forEach(x=>{ if(x==null) return; const k=keyOf(x); if(k!=null&&!m.has(String(k))) m.set(String(k),x); }); return m; };
+    const B=useBase?map(b):new Map(), L=map(l), R=map(r);
+    const out=[], seen=new Set();
+    const visit=x=>{
+      if(x==null) return;
+      const k0=keyOf(x); if(k0==null){ if(!out.includes(x)) out.push(x); return; }
+      const k=String(k0); if(seen.has(k)) return; seen.add(k);
+      const bv=B.get(k), lv=L.get(k), rv=R.get(k);
+      let v;
+      if(lv!==undefined&&rv!==undefined) v=itemMerge(bv,lv,rv,ctx);
+      else if(lv!==undefined){
+        if(bv!==undefined&&mbEq(lv,bv)){ v=undefined; if(trackDeletes) ctx.remoteDeleted.push(lv); }   // deleted on the other device
+        else v=lv;                                                                                   // new here, or edited here (edit beats delete)
+      } else {
+        if(bv!==undefined&&mbEq(rv,bv)){ v=undefined; if(trackDeletes) ctx.localDeleted.push(rv); }    // deleted on this device
+        else v=rv;
+      }
+      if(v!==undefined) out.push(v);
+    };
+    r.forEach(visit); l.forEach(visit);
+    return out;
+  };
+}
+function mbMergeItem(b,l,r,ctx){
+  if(mbEq(l,r)) return r;
+  if(b!==undefined&&mbEq(l,b)) return r;
+  if(b!==undefined&&mbEq(r,b)) return l;
+  return mbMergeObj(mbIsObj(b)?b:undefined,l,r,'_item',ctx);
+}
+// Cards merge field by field, so an edit on one device and a review on the
+// other both survive. When both devices changed the same field (both reviewed
+// the card), the copy with more reviews — then the later review — wins every
+// such field together, keeping the schedule consistent; review counters add.
+function mbMergeCard(b,l,r,ctx){
+  if(mbEq(l,r)) return r;
+  if(b!==undefined&&mbEq(l,b)) return r;
+  if(b!==undefined&&mbEq(r,b)) return l;
+  const tl=l.totalReviews||0, tr=r.totalReviews||0;
+  const winL=tl!==tr ? tl>tr : ((l.lastReview||'')!==(r.lastReview||'') ? (l.lastReview||'')>(r.lastReview||'') : true);
+  const out={}, keys=[], seen=new Set();
+  Object.keys(r).forEach(k=>{ if(!seen.has(k)){ seen.add(k); keys.push(k); } });
+  Object.keys(l).forEach(k=>{ if(!seen.has(k)){ seen.add(k); keys.push(k); } });
+  const hasB=mbIsObj(b);
+  const add=(bv,lv,rv)=>hasB ? Math.max(0,(lv||0)+(rv||0)-(bv||0)) : Math.max(lv||0,rv||0);
+  keys.forEach(k=>{
+    const bv=hasB?b[k]:undefined, lv=l[k], rv=r[k];
+    let v;
+    if(mbEq(lv,rv)) v=rv;
+    else if(hasB&&mbEq(lv,bv)) v=rv;
+    else if(hasB&&mbEq(rv,bv)) v=lv;
+    else if(k==='totalReviews'||k==='correctReviews') v=add(bv,lv,rv);
+    else if(k==='gradeCounts'&&mbIsObj(lv)&&mbIsObj(rv)){
+      v={}; ['again','hard','good','easy'].forEach(g=>{ v[g]=add(mbIsObj(bv)?bv[g]:0,lv[g],rv[g]); });
+    }
+    else v=winL?lv:rv;
+    if(v!==undefined) out[k]=v;
+  });
+  return out;
+}
+// Per-day counters (daily review tallies, criteria-drill scores): what each
+// device added since the base is added together.
+function mbMergeCounters(b,l,r,ctx){
+  l=mbIsObj(l)?l:{}; r=mbIsObj(r)?r:{};
+  const hasB=!ctx.union&&mbIsObj(b);
+  const out={};
+  new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{
+    const bv=hasB?b[k]:undefined, lv=l[k], rv=r[k];
+    if(lv===undefined&&rv===undefined) return;
+    // Without a base, equal means "the same history"; with one, two equal
+    // tallies on a day the base doesn't have are two devices' separate work.
+    if(mbEq(lv,rv)&&(!hasB||mbEq(lv,bv))){ out[k]=rv; return; }
+    if(hasB&&bv!==undefined&&mbEq(lv,bv)){ if(rv!==undefined) out[k]=rv; return; }
+    if(hasB&&bv!==undefined&&mbEq(rv,bv)){ if(lv!==undefined) out[k]=lv; return; }
+    if(lv===undefined){ out[k]=rv; return; }
+    if(rv===undefined){ out[k]=lv; return; }
+    const o={};
+    new Set([...Object.keys(rv),...Object.keys(lv)]).forEach(f=>{
+      const bf=mbIsObj(bv)?bv[f]:undefined, lf=lv[f], rf=rv[f];
+      if(typeof lf==='number'||typeof rf==='number'){
+        o[f]=hasB ? Math.max(0,(lf!=null?lf:(bf||0))+(rf!=null?rf:(bf||0))-(bf||0)) : Math.max(lf||0,rf||0);
+      } else o[f]=lf!==undefined?lf:rf;
+    });
+    out[k]=o;
+  });
+  return out;
+}
+const MB_RULES={
+  cards:mbMergeKeyed(c=>c.id,mbMergeCard,true),
+  concepts:mbMergeKeyed(c=>c.id,(b,l,r,ctx)=>{
+    if(mbEq(l,r)) return r;
+    if(b!==undefined&&mbEq(l,b)) return r;
+    if(b!==undefined&&mbEq(r,b)) return l;
+    return String(l.updated||'')>String(r.updated||'')?l:r;
+  },false),
+  customGuidelines:mbMergeKeyed(c=>c.id,mbMergeItem,false),
+  readinessLog:mbMergeKeyed(x=>x.d,mbMergeItem,false),
+  iteReports:mbMergeKeyed(x=>x.year,mbMergeItem,false),
+  mksapReports:mbMergeKeyed(x=>String(x.product)+'||'+String(x.activity),mbMergeItem,false),
+  priteReports:mbMergeKeyed(x=>x.examDate,mbMergeItem,false),
+  reviewLog:(b,l,r,ctx)=>{
+    const out=mbMergeMulti(b,l,r,ctx,true);
+    if(out.length>REVIEW_LOG_MAX) out.splice(0,out.length-REVIEW_LOG_MAX);
+    return out;
+  },
+  dailyLog:mbMergeCounters,
+  critStats:mbMergeCounters,
+  streak:(b,l,r)=>{
+    if(mbEq(l,r)||!mbIsObj(l)) return r; if(!mbIsObj(r)) return l;
+    const a=l.lastDate||'', c=r.lastDate||'';
+    const w=a!==c?(a>c?l:r):((l.current||0)>=(r.current||0)?l:r);
+    return Object.assign({},w,{longest:Math.max(l.longest||0,r.longest||0,w.longest||0)});
+  },
+  aviary:(b,l,r)=>{
+    if(mbEq(l,r)||!mbIsObj(l)) return r; if(!mbIsObj(r)) return l;
+    const a=l.lastDate||'', c=r.lastDate||'';
+    if(a!==c) return a>c?l:r;
+    if((l.completed||0)!==(r.completed||0)) return (l.completed||0)>(r.completed||0)?l:r;
+    return (l.revealed||0)>=(r.revealed||0)?l:r;
+  },
+  legends:(b,l,r)=>{
+    if(mbEq(l,r)||!mbIsObj(l)) return r; if(!mbIsObj(r)) return l;
+    return ((l.earned||[]).length>(r.earned||[]).length)?l:r;
+  },
+  glReview:(b,l,r,ctx)=>mbMergeObjBy(b,l,r,ctx,(x,y)=>String((x&&x.date)||'')>=String((y&&y.date)||'')?x:y),
+  abBest:(b,l,r,ctx)=>mbMergeObjBy(b,l,r,ctx,(x,y)=>((x&&x.score)||0)>=((y&&y.score)||0)?x:y)
+};
+// Per-key object merge where a clash is settled by `pick(local, remote)`.
+function mbMergeObjBy(b,l,r,ctx,pick){
+  l=mbIsObj(l)?l:{}; r=mbIsObj(r)?r:{};
+  const hasB=!ctx.union&&mbIsObj(b), out={};
+  new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{
+    const bv=hasB?b[k]:undefined, lv=l[k], rv=r[k];
+    let v;
+    if(mbEq(lv,rv)) v=rv;
+    else if(lv===undefined) v=(bv!==undefined&&mbEq(rv,bv))?undefined:rv;
+    else if(rv===undefined) v=(bv!==undefined&&mbEq(lv,bv))?undefined:lv;
+    else if(bv!==undefined&&mbEq(lv,bv)) v=rv;
+    else if(bv!==undefined&&mbEq(rv,bv)) v=lv;
+    else v=pick(lv,rv);
+    if(v!==undefined) out[k]=v;
+  });
+  return out;
+}
+
+// ── Packing ───────────────────────────────────────────────────────────────
+async function mbPack(json){
+  if(typeof CompressionStream==='function'){
+    const s=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+    return {bytes:new Uint8Array(await new Response(s).arrayBuffer()), enc:'gzip'};
+  }
+  return {bytes:new TextEncoder().encode(json), enc:'utf8'};
+}
+async function mbUnpack(bytes,enc){
+  if(enc==='gzip'){
+    if(typeof DecompressionStream!=='function') throw mbErr('mb-old-browser');
+    const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(s).text();
+  }
+  return new TextDecoder().decode(bytes);
+}
+async function mbSha256(str){
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function mbDeviceLabel(){
+  const ua=navigator.userAgent||'';
+  if(/iPhone/.test(ua)) return 'iPhone';
+  if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)) return 'iPad';
+  if(/Android/.test(ua)) return 'Android';
+  if(/Mac/.test(ua)) return 'Mac';
+  if(/Windows/.test(ua)) return 'Windows PC';
+  if(/CrOS/.test(ua)) return 'Chromebook';
+  if(/Linux/.test(ua)) return 'Linux PC';
+  return 'browser';
+}
+
+// ── Firebase backend ──────────────────────────────────────────────────────
+// Everything the sync engine needs from the cloud, in nine calls. Tests swap
+// in a stand-in with the same shape via window.__MB_CLOUD_TEST__.
+async function mbLoadConfig(){
+  if(window.__MB_CLOUD_TEST__) return {test:true};
+  if(MB_FIREBASE_CONFIG) return MB_FIREBASE_CONFIG;
+  if(!/^https?:$/.test(location.protocol)){ MB_SYNC.availMsg='file'; return null; }
+  try{
+    const r=await fetch('/__/firebase/init.json',{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json();
+      if(j&&j.apiKey&&j.projectId){ try{ localStorage.setItem('mb-fb-config',JSON.stringify(j)); }catch(e){} return j; }
+    }
+  }catch(e){}
+  try{ const j=JSON.parse(localStorage.getItem('mb-fb-config')||'null'); if(j&&j.apiKey&&j.projectId) return j; }catch(e){}
+  MB_SYNC.availMsg='config';
+  return null;
+}
+async function mbLoadFirebase(config){
+  const u='https://www.gstatic.com/firebasejs/'+MB_FIREBASE_SDK+'/';
+  const [appM,authM,fsM]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-auth.js'),import(u+'firebase-firestore.js')]);
+  return mbFirebaseBackend(appM,authM,fsM,config);
+}
+function mbFirebaseBackend(appM,authM,fsM,config){
+  const app=appM.getApps().length?appM.getApps()[0]:appM.initializeApp(config);
+  const auth=authM.getAuth(app);
+  const db=fsM.getFirestore(app);
+  const metaRef=uid=>fsM.doc(db,'users',uid,'sync','meta');
+  const chunkRef=(uid,rev,i)=>fsM.doc(db,'users',uid,'chunks',rev+'_'+i);
+  const plain=s=>{ if(!s.exists()) return null; const d=s.data(); if(d&&d.at&&typeof d.at.toMillis==='function') d.at=d.at.toMillis(); return d; };
+  return {
+    onAuth:cb=>authM.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email||''}:null)),
+    signIn:(email,pw)=>authM.signInWithEmailAndPassword(auth,email,pw).then(()=>{}),
+    signUp:(email,pw)=>authM.createUserWithEmailAndPassword(auth,email,pw).then(()=>{}),
+    resetPassword:email=>authM.sendPasswordResetEmail(auth,email),
+    signOut:()=>authM.signOut(auth),
+    getMeta:async uid=>plain(await fsM.getDocFromServer(metaRef(uid))),
+    watchMeta:(uid,cb,onErr)=>fsM.onSnapshot(metaRef(uid),s=>cb(plain(s)),e=>{ if(onErr) onErr(e); }),
+    async readChunks(uid,meta){
+      const snaps=await Promise.all(Array.from({length:meta.n||0},(_,i)=>fsM.getDocFromServer(chunkRef(uid,meta.rev,i))));
+      return snaps.map(s=>{ if(!s.exists()) throw mbErr('mb-missing'); return s.data().b.toUint8Array(); });
+    },
+    async writeChunks(uid,rev,chunks){
+      await Promise.all(chunks.map((u8,i)=>fsM.setDoc(chunkRef(uid,rev,i),{b:fsM.Bytes.fromUint8Array(u8),i,rev})));
+    },
+    async deleteChunks(uid,rev,n){
+      await Promise.all(Array.from({length:n||0},(_,i)=>fsM.deleteDoc(chunkRef(uid,rev,i))));
+    },
+    async commitMeta(uid,expectedRev,meta){
+      await fsM.runTransaction(db,async tx=>{
+        const s=await tx.get(metaRef(uid));
+        const cur=s.exists()?(s.data().rev||null):null;
+        if(cur!==expectedRev) throw mbErr('mb-conflict');
+        tx.set(metaRef(uid),Object.assign({},meta,{at:fsM.serverTimestamp()}));
+      });
+    },
+    async deleteMeta(uid,expectedRev){
+      await fsM.runTransaction(db,async tx=>{
+        const s=await tx.get(metaRef(uid));
+        if(s.exists()&&(s.data().rev||null)!==expectedRev) throw mbErr('mb-conflict');
+        if(s.exists()) tx.delete(metaRef(uid));
+      });
+    }
+  };
+}
+async function mbEnsureBackend(){
+  if(MB_SYNC.backend) return MB_SYNC.backend;
+  if(MB_SYNC.loading) return MB_SYNC.loading;
+  MB_SYNC.loading=(async()=>{
+    try{
+      const cfg=await mbLoadConfig();
+      if(!cfg){ MB_SYNC.avail=false; return null; }
+      const be=window.__MB_CLOUD_TEST__?window.__MB_CLOUD_TEST__.create(cfg):await mbLoadFirebase(cfg);
+      MB_SYNC.backend=be; MB_SYNC.avail=true; MB_SYNC.error='';
+      be.onAuth(u=>mbOnAuth(u));
+      return be;
+    }catch(e){
+      console.warn('[MedBoard sync] could not load',e);
+      MB_SYNC.error='Couldn\'t load Cloud Sync — check your connection and try again.';
+      return null;
+    }finally{ MB_SYNC.loading=null; renderSyncPanel(); }
+  })();
+  return MB_SYNC.loading;
+}
+
+// ── Lifecycle ─────────────────────────────────────────────────────────────
+async function mbSyncBoot(){
+  try{ const b=await idbGet('syncBase'); if(b&&b.uid&&typeof b.json==='string') MB_SYNC.base=b; }catch(e){}
+  let on=false; try{ on=localStorage.getItem('mb-sync-on')==='1'; }catch(e){}
+  if(on) await mbEnsureBackend();
+  renderSyncPanel();
+}
+function mbOnAuth(u){
+  if(MB_SYNC.unwatch){ try{ MB_SYNC.unwatch(); }catch(e){} MB_SYNC.unwatch=null; }
+  MB_SYNC.user=u||null;
+  if(u){
+    try{ localStorage.setItem('mb-sync-on','1'); }catch(e){}
+    MB_SYNC.state='idle';
+    mbAttachWatch(u.uid);
+    mbSyncSoon('signin',0);
+  } else {
+    MB_SYNC.state='off'; MB_SYNC.linkChoice=null;
+    clearTimeout(MB_SYNC.timer); MB_SYNC.timer=null;
+  }
+  renderSyncPanel(); renderBackupNudge();
+}
+// Live listener on the meta document: another device publishing shows up here.
+function mbAttachWatch(uid){
+  if(MB_SYNC.unwatch){ try{ MB_SYNC.unwatch(); }catch(e){} }
+  MB_SYNC.watchDead=false;
+  MB_SYNC.unwatch=MB_SYNC.backend.watchMeta(uid,m=>mbOnRemoteMeta(uid,m),e=>{ MB_SYNC.watchDead=true; mbSyncFail(e); });
+}
+function mbOnRemoteMeta(uid,meta){
+  if(!MB_SYNC.user||MB_SYNC.user.uid!==uid) return;
+  MB_SYNC.lastMeta=meta;
+  const mine=(DB._sync&&DB._sync.uid===uid)?(DB._sync.rev||null):null;
+  if((meta?meta.rev:null)===mine){ renderSyncPanel(); return; }
+  if(document.visibilityState==='hidden'){ MB_SYNC.pendingRemote=true; return; }
+  mbSyncSoon('remote',800);
+}
+// Called from saveDB: book an upload shortly after the last change.
+function mbSyncNoteSave(){
+  MB_SYNC.seq++;
+  if(!MB_SYNC.user) return;
+  const now=Date.now();
+  if(!MB_SYNC.firstChangeAt) MB_SYNC.firstChangeAt=now;
+  mbSyncSoon('change',Math.max(0,Math.min(MB_SYNC_IDLE_MS,MB_SYNC.firstChangeAt+MB_SYNC_MAX_WAIT_MS-now)));
+}
+function mbSyncSoon(reason,ms){
+  const due=Date.now()+ms;
+  if(MB_SYNC.timer&&MB_SYNC.timerAt<=due&&!(reason==='change'&&MB_SYNC.timerReason==='change')) return;
+  clearTimeout(MB_SYNC.timer);
+  MB_SYNC.timerAt=due; MB_SYNC.timerReason=reason;
+  MB_SYNC.timer=setTimeout(()=>{ MB_SYNC.timer=null; mbSyncRun(reason); },ms);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!MB_SYNC.user) return;
+  if(document.visibilityState==='hidden'){ if(MB_SYNC.firstChangeAt||MB_SYNC.timerReason==='change') mbSyncRun('hide'); }
+  else if(MB_SYNC.pendingRemote||Date.now()-MB_SYNC.lastCheckAt>60000) mbSyncSoon('visible',300);
+});
+window.addEventListener('online',()=>{ if(MB_SYNC.user) mbSyncSoon('online',1000); });
+
+async function mbSyncRun(reason){
+  if(!MB_SYNC.user||!MB_SYNC.backend||MB_SYNC.asking) return;
+  if(MB_SYNC.running){ MB_SYNC.rerun=true; return; }
+  clearTimeout(MB_SYNC.timer); MB_SYNC.timer=null; MB_SYNC.timerReason='';
+  MB_SYNC.running=true; MB_SYNC.firstChangeAt=0;
+  MB_SYNC.state='syncing'; renderSyncPanel();
+  const work=async()=>{
+    for(let i=0;i<5;i++){
+      let r;
+      try{ r=await mbSyncOnce(reason); }
+      catch(e){ if(e&&e.code==='mb-retry'){ r='retry'; } else throw e; }
+      if(r!=='retry') return r;
+      await new Promise(res=>setTimeout(res,300+Math.random()*700));
+    }
+    throw mbErr('mb-busy');
+  };
+  try{
+    const r=(navigator.locks&&navigator.locks.request)?await navigator.locks.request('medboard-sync',work):await work();
+    MB_SYNC.lastCheckAt=Date.now();
+    if(r!=='later'){ MB_SYNC.pendingRemote=false; }
+    MB_SYNC.retryMs=0; MB_SYNC.error='';
+    MB_SYNC.state=MB_SYNC.user?'idle':'off';
+    if(MB_SYNC.user&&MB_SYNC.watchDead) mbAttachWatch(MB_SYNC.user.uid);
+  }catch(e){ mbSyncFail(e); }
+  finally{
+    MB_SYNC.running=false;
+    renderSyncPanel(); renderBackupNudge();
+    if(MB_SYNC.rerun){ MB_SYNC.rerun=false; if(MB_SYNC.user) mbSyncSoon('rerun',500); }
+  }
+}
+function mbSyncFail(e){
+  console.warn('[MedBoard sync]',e);
+  const code=String((e&&e.code)||'');
+  const offline=(typeof navigator.onLine==='boolean'&&!navigator.onLine)||/unavailable|network|offline|deadline/i.test(code);
+  MB_SYNC.state=offline?'offline':'error';
+  MB_SYNC.error=mbErrText(e);
+  const setup=/permission-denied|not-found|failed-precondition|unauthenticated|mb-schema|mb-old-browser/.test(code);
+  MB_SYNC.retryMs=setup?600000:Math.min(300000,Math.max(15000,(MB_SYNC.retryMs||0)*2));
+  if(MB_SYNC.user) mbSyncSoon('retry',MB_SYNC.retryMs);
+  renderSyncPanel();
+}
+function mbErrText(e){
+  const c=String((e&&e.code)||'');
+  if(/^auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)$/.test(c)) return 'Email or password is incorrect.';
+  if(c==='auth/email-already-in-use') return 'An account with this email already exists — use Sign in.';
+  if(c==='auth/weak-password') return 'Choose a password of at least 6 characters.';
+  if(c==='auth/invalid-email'||c==='auth/missing-email') return 'That email address doesn\'t look right.';
+  if(c==='auth/missing-password') return 'Enter your password.';
+  if(c==='auth/too-many-requests') return 'Too many attempts — wait a minute and try again.';
+  if(c==='auth/network-request-failed') return 'No connection — try again when you\'re online.';
+  if(c==='auth/operation-not-allowed') return 'Email sign-in isn\'t switched on for this site yet (Firebase console → Authentication → Sign-in method → Email/Password).';
+  if(c==='auth/admin-restricted-operation') return 'New accounts are switched off for this site — ask whoever runs it to add you.';
+  if(/permission-denied/.test(c)) return 'The cloud database refused access. Publish the Firestore security rules from the setup notes.';
+  if(/not-found|failed-precondition/.test(c)) return 'No Firestore database found for this project yet — create one in the Firebase console.';
+  if(/unauthenticated/.test(c)) return 'Your sign-in expired — sign out and back in.';
+  if(/unavailable|network|offline|deadline/i.test(c)) return 'Offline — your changes are kept here and will sync when you\'re back online.';
+  if(c==='mb-schema') return 'Your cloud copy was saved by a newer MedBoard. Reload this page to update, then sync again.';
+  if(c==='mb-old-browser') return 'This browser is too old for Cloud Sync — update it (iPhone: iOS 16.4 or later).';
+  if(c==='mb-busy') return 'Another device was syncing at the same moment — trying again shortly.';
+  return 'Sync didn\'t finish: '+((e&&e.message)||c||'unknown error');
+}
+
+// One pass: compare with the cloud, merge if needed, publish if needed.
+// Returns 'done', 'retry' (lost a race — run again), 'later' or 'stop'.
+async function mbSyncOnce(reason){
+  const be=MB_SYNC.backend, uid=MB_SYNC.user.uid;
+  const alive=()=>!!MB_SYNC.user&&MB_SYNC.user.uid===uid;
+  const hidden=()=>document.visibilityState==='hidden';
+  const meta=await be.getMeta(uid);
+  if(!alive()) return 'stop';
+  MB_SYNC.lastMeta=meta;
+  if(meta&&(meta.schema||1)>MB_SYNC_SCHEMA) throw mbErr('mb-schema');
+  await mbCleanupPending(uid,meta);
+  const linked=!!(DB._sync&&DB._sync.uid===uid);
+  const myRev=linked?(DB._sync.rev||null):null;
+  const base=(linked&&myRev&&MB_SYNC.base&&MB_SYNC.base.uid===uid&&MB_SYNC.base.rev===myRev)?MB_SYNC.base:null;
+
+  // Cloud is empty.
+  if(!meta){
+    if(linked&&myRev){
+      if(hidden()){ MB_SYNC.pendingRemote=true; return 'later'; }
+      if(!confirm('Your MedBoard cloud copy was deleted from another device.\n\nUpload this device\'s cards and progress to start a new cloud copy?\n\nCancel signs this device out of Cloud Sync.')){ await mbSignOut(); return 'stop'; }
+    }
+    const p=mbPayload();
+    if(mbIsPristine(p)){ mbSetLinked(uid,null); MB_SYNC.lastSyncAt=Date.now(); return 'done'; }
+    return await mbUpload(uid,JSON.stringify(p),(p.cards||[]).length,null);
+  }
+
+  // Cloud unchanged since this device's last sync: publish local changes, if any.
+  if(base&&meta.rev===myRev){
+    let p=mbPayload(), json=JSON.stringify(p);
+    if(json===base.json){ MB_SYNC.lastSyncAt=Date.now(); return 'done'; }
+    // A large deletion made here gets a second look before it reaches other devices.
+    if((base.cards||0)-(p.cards||[]).length>=MB_DELETE_CONFIRM){
+      const have=new Set((p.cards||[]).map(c=>c&&c.id));
+      const gone=(JSON.parse(base.json).cards||[]).filter(c=>c&&!have.has(c.id));
+      if(gone.length>=MB_DELETE_CONFIRM){
+        if(hidden()){ MB_SYNC.pendingRemote=true; return 'later'; }
+        if(!confirm(`You deleted ${gone.length} cards on this device.\n\nDelete them from your cloud copy and your other devices too?\n\nCancel puts them back here.`)){
+          const obj=JSON.parse(json); obj.cards=(obj.cards||[]).concat(gone);
+          p=mbCanon(obj); json=JSON.stringify(p);
+          mbApplyMerged(p);
+        }
+      }
+    }
+    return await mbUpload(uid,json,(p.cards||[]).length,meta);
+  }
+
+  // The cloud has a newer copy. (Merging while the app is being put away is
+  // fine; anything that needs a question waits until it's back on screen.)
+  const remoteJson=await mbDownload(uid,meta);
+  if(!alive()) return 'stop';
+  const remote=JSON.parse(remoteJson), remoteCards=(remote.cards||[]).length;
+  let choice=(MB_SYNC.linkChoice&&MB_SYNC.linkChoice.uid===uid)?MB_SYNC.linkChoice.choice:null;
+  if(!linked&&!choice){
+    const here=mbPayload();
+    if(!mbIsPristine(here)&&!mbIsPristine(remote)){
+      if(hidden()){ MB_SYNC.pendingRemote=true; return 'later'; }
+      choice=await mbAskFirstLink(mbCounts(here),meta);
+      if(!alive()) return 'stop';
+      if(choice==='cancel'){ await mbSignOut(); toast('Cloud Sync stays off on this device'); return 'stop'; }
+      MB_SYNC.linkChoice={uid,choice};
+    }
+  }
+  // From here to the apply step nothing awaits, so no edit can slip in between.
+  const localJson=mbPayloadJSON();
+  let merged=remote, res=null;
+  if(choice!=='cloud'&&!(base&&localJson===base.json)){       // this device has changes of its own
+    const local=JSON.parse(localJson);
+    if(!mbIsPristine(local)){
+      res=base?mbMergeAll(JSON.parse(base.json),local,remote,false):mbMergeAll(undefined,local,remote,true);
+      merged=res.out;
+    }
+  }
+  // Large deletions are confirmed once, on the device where they were made;
+  // other devices simply follow.
+  if(res&&res.localDeleted.length>=MB_DELETE_CONFIRM){
+    if(hidden()){ MB_SYNC.pendingRemote=true; return 'later'; }
+    if(!confirm(`You deleted ${res.localDeleted.length} cards on this device.\n\nDelete them from your cloud copy and your other devices too?\n\nCancel puts them back here.`)){
+      merged.cards=merged.cards.concat(res.localDeleted); merged=mbCanon(merged);
+    }
+  }
+  const mergedJson=merged===remote?remoteJson:JSON.stringify(merged);
+  if(mergedJson!==localJson){
+    mbApplyMerged(merged);
+    if(linked&&meta.by!==MB_SYNC.deviceId) toast('☁️ Updated from your other device');
+    else if(!linked) toast('☁️ Cloud copy loaded');
+  }
+  // This device now contains everything in the cloud revision, so that
+  // revision is the new base — even if publishing below loses a race.
+  mbSetBase(uid,meta.rev,remoteJson,remoteCards);
+  MB_SYNC.linkChoice=null;
+  if(mergedJson===remoteJson){ MB_SYNC.lastSyncAt=Date.now(); return 'done'; }
+  return await mbUpload(uid,mergedJson,(merged.cards||[]).length,meta);
+}
+async function mbDownload(uid,meta){
+  let parts;
+  try{ parts=await MB_SYNC.backend.readChunks(uid,meta); }
+  catch(e){ if(e&&e.code==='mb-missing') throw mbErr('mb-retry'); throw e; }
+  const total=parts.reduce((s,p)=>s+p.length,0), bytes=new Uint8Array(total);
+  let o=0; parts.forEach(p=>{ bytes.set(p,o); o+=p.length; });
+  const json=await mbUnpack(bytes,meta.enc);
+  if(meta.hash&&(await mbSha256(json))!==meta.hash) throw mbErr('mb-retry');   // caught a revision mid-replacement
+  return json;
+}
+async function mbUpload(uid,json,cardCount,oldMeta){
+  const be=MB_SYNC.backend;
+  const {bytes,enc}=await mbPack(json);
+  const hash=await mbSha256(json);
+  const rev=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  const chunks=[];
+  for(let i=0;i<bytes.length;i+=MB_CHUNK_BYTES) chunks.push(bytes.subarray(i,i+MB_CHUNK_BYTES));
+  if(!chunks.length) chunks.push(new Uint8Array(0));
+  await idbSet('syncPending',{uid,rev,n:chunks.length});
+  const meta={rev,n:chunks.length,enc,size:bytes.length,raw:json.length,hash,schema:MB_SYNC_SCHEMA,
+    app:APP_VERSION,device:mbDeviceLabel(),by:MB_SYNC.deviceId,cards:cardCount};
+  try{
+    // Firestore holds writes until it's back online; don't sit on "Syncing…" forever.
+    await Promise.race([be.writeChunks(uid,rev,chunks),new Promise((_,no)=>setTimeout(()=>no(mbErr('unavailable')),90000))]);
+    await be.commitMeta(uid,oldMeta?oldMeta.rev:null,meta);
+  }catch(e){
+    be.deleteChunks(uid,rev,chunks.length).catch(()=>{});
+    idbSet('syncPending',null);
+    if(e&&e.code==='mb-conflict') return 'retry';
+    throw e;
+  }
+  idbSet('syncPending',null);
+  if(oldMeta&&oldMeta.rev) be.deleteChunks(uid,oldMeta.rev,oldMeta.n||0).catch(()=>{});
+  mbSetBase(uid,rev,json,cardCount);
+  MB_SYNC.lastMeta=Object.assign({},meta,{at:Date.now()});
+  MB_SYNC.lastSyncAt=Date.now();
+  return 'done';
+}
+// A device that was closed mid-upload leaves orphan chunks; tidy them up.
+async function mbCleanupPending(uid,meta){
+  let p=null; try{ p=await idbGet('syncPending'); }catch(e){}
+  if(!p||p.uid!==uid) return;
+  if(!meta||p.rev!==meta.rev) MB_SYNC.backend.deleteChunks(uid,p.rev,p.n).catch(()=>{});
+  idbSet('syncPending',null);
+}
+function mbSetLinked(uid,rev){
+  DB._sync={uid,rev};
+  dbDirty=true; flushDB();
+}
+function mbSetBase(uid,rev,json,cards){
+  MB_SYNC.base={uid,rev,json,cards:cards||0};
+  idbSet('syncBase',MB_SYNC.base);
+  mbSetLinked(uid,rev);
+}
+// Swap in the merged collection. Device-only settings and the sync link stay.
+function mbApplyMerged(merged){
+  const keep={};
+  MB_LOCAL_SETTINGS.forEach(k=>{ if(DB.settings&&DB.settings[k]!==undefined) keep[k]=DB.settings[k]; });
+  const link=DB._sync;
+  PARKED={cards:[],reviewLog:[],concepts:[]};
+  const next={};
+  Object.keys(merged).forEach(k=>{ next[k]=merged[k]; });
+  next.settings=Object.assign({},merged.settings||{},keep);
+  if(link) next._sync=link;
+  DB=next;
+  normalizeDB();
+  // A study session in progress keeps pointing at the live card objects.
+  const byId=new Map();
+  DB.cards.forEach(c=>byId.set(c.id,c)); PARKED.cards.forEach(c=>byId.set(c.id,c));
+  if(Array.isArray(studyState.queue)) studyState.queue=studyState.queue.map(c=>(c&&byId.get(c.id))||c);
+  undoStack=[]; try{ updateUndoBtn(); }catch(e){}   // undo snapshots describe the old collection
+  invalidateImageIndex(); invalidateTagIndex(); invalidatePriorityCache(); invalidateGlIndex();
+  dbDirty=true; flushDB();
+  try{ applyExamCaps(); }catch(e){}
+  mbRefreshUI();
+}
+function mbRefreshUI(){
+  const a=document.querySelector('.page.active');
+  const page=a?a.id.replace(/^page-/,''):'dashboard';
+  try{
+    if(['dashboard','analytics','readiness','streak','ite','mksap','prite'].includes(page)) navigate(page);
+    else if(page==='browser') renderBrowser();
+    else if(page==='settings') renderSyncPanel();
+  }catch(e){ console.warn('[MedBoard sync] refresh',e); }
+}
+
+// ── First link on a device that already has its own cards ────────────────
+function mbAskFirstLink(here,meta){
+  return new Promise(resolve=>{
+    MB_SYNC.asking=true;
+    const ov=document.createElement('div');
+    ov.id='sync-choice';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:9500;padding:16px';
+    const n=x=>Number(x||0).toLocaleString();
+    ov.innerHTML=`<div style="background:#fff;border-radius:12px;max-width:440px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)">
+      <div style="font-weight:800;color:var(--navy);font-size:17px;margin-bottom:6px">This device and your cloud copy both have cards</div>
+      <div style="font-size:13px;color:#42506a;line-height:1.6;margin-bottom:14px">This device: <strong>${n(here.cards)} card${here.cards===1?'':'s'}</strong>, ${n(here.reviews)} review${here.reviews===1?'':'s'}<br>Cloud copy: <strong>${n(meta.cards)} card${meta.cards===1?'':'s'}</strong>${meta.device?' · last saved from '+escHtml(meta.device):''}</div>
+      <button class="btn-primary" data-v="merge" style="width:100%">Merge them</button>
+      <div style="font-size:12px;color:var(--muted);margin:5px 0 12px">Keeps every card from both. Matching cards become one, with progress from both kept.</div>
+      <button class="btn-secondary" data-v="cloud" style="width:100%">Use the cloud copy</button>
+      <div style="font-size:12px;color:var(--muted);margin:5px 0 12px">Replaces this device's cards and progress with the cloud copy.</div>
+      <button class="btn-secondary" data-v="cancel" style="width:100%">Not now</button>
+    </div>`;
+    ov.addEventListener('click',e=>{
+      const b=e.target.closest('button[data-v]'); if(!b) return;
+      let v=b.getAttribute('data-v');
+      if(v==='cloud'&&!confirm(`Replace this device's ${n(here.cards)} cards and progress with the cloud copy?`)) return;
+      ov.remove(); MB_SYNC.asking=false; resolve(v);
+    });
+    document.body.appendChild(ov);
+  });
+}
+
+// ── Account actions ───────────────────────────────────────────────────────
+function mbFormMsg(text,bad){
+  const el=document.getElementById('sync-msg'); if(!el) return;
+  el.textContent=text||''; el.style.color=bad?'#b91c1c':'#166534';
+}
+async function mbSignIn(create){
+  const email=(document.getElementById('sync-email').value||'').trim();
+  const pw=document.getElementById('sync-pass').value||'';
+  if(!email||!pw){ mbFormMsg('Enter your email and a password.',true); return; }
+  if(create&&pw.length<6){ mbFormMsg('Choose a password of at least 6 characters.',true); return; }
+  mbFormMsg('Connecting…');
+  const be=await mbEnsureBackend();
+  if(!be){ mbFormMsg(MB_SYNC.error||mbUnavailText(),true); return; }
+  try{
+    if(create) await be.signUp(email,pw); else await be.signIn(email,pw);
+    document.getElementById('sync-pass').value='';
+    mbFormMsg('');
+  }catch(e){ mbFormMsg(mbErrText(e),true); }
+}
+async function mbForgotPassword(){
+  const email=(document.getElementById('sync-email').value||'').trim();
+  if(!email){ mbFormMsg('Type your email above first.',true); return; }
+  const be=await mbEnsureBackend();
+  if(!be){ mbFormMsg(MB_SYNC.error||mbUnavailText(),true); return; }
+  try{ await be.resetPassword(email); mbFormMsg('If that email has an account, a reset link is on its way.'); }
+  catch(e){ mbFormMsg(mbErrText(e),true); }
+}
+async function mbSignOut(){
+  clearTimeout(MB_SYNC.timer); MB_SYNC.timer=null;
+  if(MB_SYNC.unwatch){ try{ MB_SYNC.unwatch(); }catch(e){} MB_SYNC.unwatch=null; }
+  try{ localStorage.removeItem('mb-sync-on'); }catch(e){}
+  MB_SYNC.user=null; MB_SYNC.state='off'; MB_SYNC.linkChoice=null; MB_SYNC.error='';
+  try{ if(MB_SYNC.backend) await MB_SYNC.backend.signOut(); }catch(e){}
+  renderSyncPanel(); renderBackupNudge();
+}
+function mbSignOutClick(){
+  if(!confirm('Sign out of Cloud Sync on this device?\n\nYour cards stay on this device and in your cloud copy.')) return;
+  mbSignOut(); toast('Signed out of Cloud Sync');
+}
+function mbSyncNow(){ if(MB_SYNC.user) mbSyncRun('manual'); }
+async function mbDeleteCloud(){
+  if(!MB_SYNC.user||!MB_SYNC.backend) return;
+  if(!confirm('Delete your MedBoard cloud copy?\n\nThis device keeps its cards. Other devices keep theirs too, but stop syncing until you choose to start a new cloud copy.')) return;
+  if(!confirm('Really delete the cloud copy? This cannot be undone.')) return;
+  const be=MB_SYNC.backend, uid=MB_SYNC.user.uid;
+  MB_SYNC.asking=true;
+  try{
+    const meta=await be.getMeta(uid);
+    if(meta){ await be.deleteMeta(uid,meta.rev); await be.deleteChunks(uid,meta.rev,meta.n).catch(()=>{}); }
+    MB_SYNC.base=null; idbSet('syncBase',null);
+    DB._sync=null; dbDirty=true; flushDB();
+    MB_SYNC.asking=false;
+    await mbSignOut();
+    toast('Cloud copy deleted — this device keeps its cards');
+  }catch(e){ MB_SYNC.asking=false; mbSyncFail(e); }
+}
+function mbSyncSignedIn(){ return !!MB_SYNC.user; }
+// The weekly backup reminder can rest while the cloud copy is fresh.
+function mbSyncHealthy(){ return !!MB_SYNC.user&&MB_SYNC.state!=='error'&&MB_SYNC.lastSyncAt>0&&Date.now()-MB_SYNC.lastSyncAt<7*86400000; }
+
+// ── Settings panel ────────────────────────────────────────────────────────
+function mbAgo(ms){
+  if(!ms) return '';
+  const s=Math.max(0,Math.round((Date.now()-ms)/1000));
+  if(s<45) return 'just now';
+  const m=Math.round(s/60); if(m<60) return m+' min ago';
+  const h=Math.round(m/60); if(h<24) return h+' h ago';
+  return Math.round(h/24)+' d ago';
+}
+function mbUnavailText(){
+  return MB_SYNC.availMsg==='file'
+    ? 'Cloud Sync works in the hosted app — open MedBoard from its web address rather than a downloaded file.'
+    : 'Cloud Sync isn\'t set up for this site yet.';
+}
+function renderSyncPanel(){
+  const sec=document.getElementById('sync-section'); if(!sec) return;
+  const show=(id,on)=>{ const el=document.getElementById(id); if(el) el.style.display=on?'':'none'; };
+  const signedIn=!!MB_SYNC.user;
+  const unavailable=MB_SYNC.avail===false;
+  show('sync-unavail',unavailable&&!signedIn);
+  const un=document.getElementById('sync-unavail'); if(un&&unavailable) un.textContent=mbUnavailText();
+  show('sync-form',!signedIn&&!unavailable);
+  show('sync-on',signedIn);
+  const bk=document.getElementById('backup-local-note');
+  if(bk) bk.textContent=signedIn
+    ? 'Cloud Sync is on, so your cards and progress are also kept in your cloud copy. A backup file is still a good safety net.'
+    : 'Your cards and progress live only in this browser. Back up regularly — a backup file lets you restore everything or move to another computer/browser.';
+  if(!signedIn){
+    if(MB_SYNC.error&&!unavailable) mbFormMsg(MB_SYNC.error,true);
+    return;
+  }
+  document.getElementById('sync-who').textContent='Signed in as '+(MB_SYNC.user.email||'your account');
+  const st=document.getElementById('sync-status');
+  const m=MB_SYNC.lastMeta;
+  const cloud=m?`Cloud copy: ${Number(m.cards||0).toLocaleString()} cards · saved ${mbAgo(m.at)||'—'}${m.device?' from '+m.device:''}.`:'';
+  let line, color='#42506a';
+  if(MB_SYNC.asking) line='Waiting for your choice…';
+  else if(MB_SYNC.state==='syncing') line='Syncing…';
+  else if(MB_SYNC.state==='offline'){ line=MB_SYNC.error; color='#b45309'; }
+  else if(MB_SYNC.state==='error'){ line=MB_SYNC.error; color='#b91c1c'; }
+  else if(MB_SYNC.lastSyncAt) line='✓ Up to date · checked '+mbAgo(MB_SYNC.lastSyncAt)+'.';
+  else line='Connecting…';
+  st.innerHTML=`<span style="color:${color}">${escHtml(line)}</span>${cloud?'<br>'+escHtml(cloud):''}`;
+  const btn=document.getElementById('sync-now-btn'); if(btn) btn.disabled=MB_SYNC.state==='syncing';
+}
+
+// ═══════════════════════════════════════════════════════════
 // WHAT'S NEW (v5.8)
 // ═══════════════════════════════════════════════════════════
 // Add an entry here with every release (newest first). After an update, users
 // see one short pop-up listing everything newer than the last version they
 // opened — several skipped versions are combined into one pop-up.
 const CHANGELOG=[
+  {v:'6.1', items:[
+    '☁️ <strong>Cloud Sync (beta):</strong> sign in under Settings → Cloud Sync on each device to keep cards and progress in step between phone and computer. Pictures stay on each device.'
+  ]},
   {v:'6.0', items:[
     '🩺 <strong>Rheumatology mode:</strong> 📘 Guidelines — new cards citing a guideline wait until you mark it reviewed (switch off on that page); 🧮 criteria drills; 💊 drug safety; 🧪 Antibody Escape; image of the day.',
     '🖼️ <strong>Image occlusion:</strong> Anki image-occlusion cards now import with their masks, or draw your own from Cards → Create. Cards can carry an image credit.'
@@ -13860,6 +14777,7 @@ async function init(){
 
   renderDashboard();
   conceptsOnReady();   // v4.5: pull anything the MedBoard Capture extension has waiting
+  mbSyncBoot();        // v6.1: Cloud Sync (does nothing until this device has signed in)
 
   setupStudyTimer();   // v5.8
 
@@ -13888,9 +14806,8 @@ async function init(){
 }
 
 // Seed starter cards into an empty collection (first launch or after a reset).
-function seedSampleCards(){
-  if(DB.cards.length>0 || PARKED.cards.length>0 || isRheumMode()) return;
-  const samples=[
+// The starter cards (also how Cloud Sync recognises an untouched install).
+const SAMPLE_CARDS=[
       ['What is the most common cause of community-acquired pneumonia?','Streptococcus pneumoniae (most common). Mycoplasma pneumoniae common in young adults (atypical). Also: H. influenzae, Legionella, viruses.','IM','Infectious Disease'],
       ['A patient with HTN is found to have elevated K+ and low aldosterone. Most likely cause?','Primary adrenal insufficiency (Addison disease) — deficiency of aldosterone + cortisol leads to hyperkalemia, hyponatremia, hypotension.','IM','Endocrinology, Diabetes & Metabolism'],
       ['What is the Framingham criterion for clinical heart failure diagnosis?','2 major OR 1 major + 2 minor criteria. Major: PND, neck vein distention, rales, cardiomegaly, acute pulmonary edema, S3 gallop, weight loss >4.5kg with tx.','IM','Cardiovascular Disease'],
@@ -13901,7 +14818,10 @@ function seedSampleCards(){
       ['What is the mechanism of lithium toxicity and at what level is it concerning?','Li+ replaces Na+ in renal tubules; toxicity occurs at levels >1.5 mEq/L (therapeutic 0.6–1.2). Toxicity: tremor, ataxia, confusion, seizures, cardiac arrhythmias. NSAIDs, ACEi, and dehydration increase levels.','Psych','Bipolar & Related Disorders'],
       ['Chest X-ray shows bilateral hilar lymphadenopathy and pulmonary infiltrates in a young Black woman with elevated ACE level. Diagnosis?','Sarcoidosis — non-caseating granulomas. Also consider: uveitis, skin lesions (lupus pernio), hypercalcemia. Diagnosis confirmed by biopsy.','IM','Pulmonary Disease'],
       ['What lab pattern is classic for SIADH?','Hyponatremia + low serum osmolality + urine Na >40 mEq/L + urine osmolality > serum osmolality. Treat with fluid restriction; severe/symptomatic: hypertonic saline.','IM','Nephrology & Urology'],
-    ];
+];
+function seedSampleCards(){
+  if(DB.cards.length>0 || PARKED.cards.length>0 || isRheumMode()) return;
+  const samples=SAMPLE_CARDS;
   samples.forEach(([f,b,s,c])=>DB.cards.push(newCard(f,b,s,c)));
   saveDB();
 }
