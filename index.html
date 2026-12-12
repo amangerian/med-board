@@ -335,6 +335,20 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
 @keyframes tmFall{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
 #whatsnew-overlay{position:fixed;inset:0;z-index:9980;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
 #whatsnew-overlay.show{display:flex}
+/* v6.3 backlog spreader */
+#spread-overlay{position:fixed;inset:0;z-index:9980;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
+#spread-overlay.show{display:flex}
+#spread-card{background:#fff;border-radius:16px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#spread-card .sp-head{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:16px 22px;font-size:17px;font-weight:800}
+#spread-card .sp-head small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}
+#spread-card .sp-body{padding:14px 22px 6px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.sp-days{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.sp-days button{border:1.5px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.sp-days button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sp-row{display:grid;grid-template-columns:72px 1fr 38px;white-space:nowrap;gap:8px;align-items:center;font-size:12.5px;margin-bottom:4px}
+.sp-bar{height:12px;border-radius:4px;background:#f1f5f9;overflow:hidden;display:flex}
+.sp-bar .ex{background:#94a3b8}.sp-bar .mv{background:var(--blue)}
+.sp-foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 22px 18px}
 #whatsnew-card{background:#fff;border-radius:16px;max-width:420px;width:100%;max-height:82vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:tmPop .35s ease-out both}
 #whatsnew-head{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:16px 22px;font-size:17px;font-weight:800}
 #whatsnew-head small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
@@ -702,7 +716,7 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
     <div class="nav-item" onclick="navigate('settings')"><span class="nav-icon">⚙️</span><span>Settings</span></div>
   </nav>
   <div id="sidebar-footer">
-    <div id="app-version" style="color:rgba(255,255,255,.4);font-size:11px;cursor:pointer" title="What's new in this version" onclick="showWhatsNew()">v6.2 · last updated 2026-12-12</div>
+    <div id="app-version" style="color:rgba(255,255,255,.4);font-size:11px;cursor:pointer" title="What's new in this version" onclick="showWhatsNew()">v6.3 · last updated 2026-12-12</div>
   </div>
 </div>
 
@@ -718,6 +732,8 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
     <button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="exportBackup()">Download backup</button>
     <button class="btn-secondary" style="padding:6px 12px;font-size:12px" onclick="snoozeBackupNudge()">Remind me later</button>
   </div>
+  <!-- v6.3 backlog spreader / new-card pause -->
+  <div id="backlog-nudge" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 15px;margin-bottom:14px"></div>
   <!-- v5.8 study timer: the countdown is only shown here, never on the Study screen -->
   <div id="dash-timer"></div>
   <div class="page-header" style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
@@ -1579,6 +1595,10 @@ front,back,subject,content_area,tags<br>
         <input type="number" id="set-new-per-day" min="1" max="100" onchange="saveSetting('newPerDay',this.value)">
       </div>
       <div class="setting-row">
+        <div><div class="setting-label">Spread out due reviews</div><div class="setting-desc">Fell behind? Move today's pile of due reviews across the next few days so each day is manageable</div></div>
+        <button class="btn-secondary" style="padding:7px 14px;font-size:12px" onclick="openSpread()">Spread…</button>
+      </div>
+      <div class="setting-row">
         <div><div class="setting-label">Daily review goal</div><div class="setting-desc">Target total reviews per day</div></div>
         <input type="number" id="set-daily-goal" min="1" max="500" onchange="saveSetting('dailyGoal',this.value)">
       </div>
@@ -2252,6 +2272,16 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 </div>
 
 <!-- v5.8: what's new after an update -->
+<div id="spread-overlay" role="dialog" aria-modal="true" aria-labelledby="spread-head" onclick="if(event.target===this)closeSpread()">
+  <div id="spread-card">
+    <div class="sp-head" id="spread-head"></div>
+    <div class="sp-body" id="spread-body"></div>
+    <div class="sp-foot">
+      <button class="btn-secondary" style="padding:8px 14px;font-size:13px" onclick="closeSpread()">Cancel</button>
+      <button class="btn-primary" style="padding:8px 16px;font-size:13px" id="spread-go" onclick="applySpread()">Spread them out</button>
+    </div>
+  </div>
+</div>
 <div id="whatsnew-overlay" role="dialog" aria-modal="true" aria-labelledby="whatsnew-head">
   <div id="whatsnew-card">
     <div id="whatsnew-head"></div>
@@ -2382,7 +2412,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 // ═══════════════════════════════════════════════════════════
 // Bump this on every release. The sidebar renders from it, and it re-checks
 // for an optional sw.js after an update. The other copy lives in sw.js (CACHE).
-const APP_VERSION='6.2';
+const APP_VERSION='6.3';
 const APP_UPDATED='2026-12-11';   // shown in the sidebar so users can see which build they have
 
 const ABIM_CATEGORIES = [
@@ -4137,7 +4167,7 @@ function getDueCards(filter='all'){
   const reviewDue=[];
   dueAll.forEach(c=>{ const k=noteKey(c); if(k){ if(notes.has(k)) return; notes.add(k); } reviewDue.push(c); });
   const introducedToday = DB.cards.filter(c=>c.introducedDate===t).length;
-  const remainingNew = Math.max(0, (DB.settings.newPerDay||10) - introducedToday);
+  const remainingNew = newCardsPaused() ? 0 : Math.max(0, (DB.settings.newPerDay||10) - introducedToday);
   const newPool = DB.cards
     .filter(c=>match(c) && (c.totalReviews||0)===0 && c.dueDate<=t)
     .sort((a,b)=>String(a.createdDate||'').localeCompare(String(b.createdDate||'')));
@@ -6043,6 +6073,7 @@ function renderDashboard(){
   document.getElementById('greeting').textContent=greet+(nm?', '+nm:'');
   renderDashWire();
   renderBackupNudge();
+  renderBacklogNudge();
   recordReadinessSnapshot();
   renderReadinessTrend(false);
 
@@ -9161,6 +9192,134 @@ function renderRetention(){
       }).join('')+`</div>`;
   }
 }
+// ═══════════════════════════════════════════════════════════
+// BACKLOG SPREADER (v6.3)
+// ═══════════════════════════════════════════════════════════
+// When due reviews pile up, move them across the next few days so no single
+// day is crushing. Days that already have reviews scheduled get fewer moved
+// cards ("water-filling"), so every day ends up near the same total.
+// Order: cards you're most likely to still remember go first (highest FSRS
+// retrievability); ones you've probably already forgotten go last. FSRS
+// simulations by its author found this order kept the most cards remembered
+// while clearing a backlog; due-date order (the old default) was among the
+// worst. Postponing is safe for the scheduler: a review always uses the real
+// time since the card was last seen.
+const BACKLOG_THRESHOLD=200, SPREAD_CHOICES=[3,5,7,10,14];
+let spreadDays=7;
+function backlogCards(){
+  const t=today();
+  return DB.cards.filter(c=>!c.suspended&&(c.totalReviews||0)>0&&c.dueDate&&c.dueDate<=t);
+}
+function cardRecallNow(c){
+  const st=fsrsStateOf(c); if(!st) return 0;
+  const t=today();
+  const last=c.lastReview ? String(c.lastReview).slice(0,10) : addDays(c.dueDate||t, -Math.max(1,Math.round(c.interval||1)));
+  return fsrsRetrievability(Math.max(0,diffDays(t,last)), st.s);
+}
+function newCardsPaused(d){
+  const u=DB.settings&&DB.settings.newPausedUntil;
+  return !!u && (d||today())<=u;
+}
+function planSpread(days){
+  const t=today(), back=backlogCards();
+  // Reviews already booked on each later day (today's are all in the backlog).
+  const load=[0];
+  for(let i=1;i<days;i++){ const d=addDays(t,i); load.push(DB.cards.filter(c=>!c.suspended&&(c.totalReviews||0)>0&&c.dueDate===d).length); }
+  // Smallest daily level L whose spare room holds the whole backlog.
+  let lo=0, hi=back.length+Math.max(...load);
+  while(lo<hi){ const mid=(lo+hi)>>1; if(load.reduce((s,x)=>s+Math.max(0,mid-x),0)>=back.length) hi=mid; else lo=mid+1; }
+  const room=load.map(x=>Math.max(0,lo-x));
+  const order=back.map(c=>({c,r:cardRecallNow(c)})).sort((a,b)=>b.r-a.r).map(x=>x.c);
+  const moves=[]; let di=0, used=0;
+  order.forEach(c=>{
+    while(di<days-1 && used>=room[di]){ di++; used=0; }
+    let nd=addDays(t,di);
+    // Never push a card past the last safe review before its exam.
+    const ex=examDateForCard(c);
+    if(ex){ const lim=addDays(ex,-EXAM_BUFFER_DAYS); if(nd>lim) nd=lim>t?lim:t; }
+    moves.push({c,nd}); used++;
+  });
+  const perDay=load.map((x,i)=>({d:addDays(t,i),existing:x,added:0}));
+  moves.forEach(m=>{ const i=diffDays(m.nd,t); if(perDay[i]) perDay[i].added++; });
+  return {moves,perDay,total:back.length};
+}
+function openSpread(){
+  const n=backlogCards().length;
+  if(!n){ toast('No reviews are due — nothing to spread'); return; }
+  // Default: the shortest spread that keeps a day at or under ~120 reviews.
+  spreadDays=SPREAD_CHOICES.find(k=>{ const p=planSpread(k); return Math.max(...p.perDay.map(r=>r.existing+r.added))<=120; })||14;
+  renderSpread();
+  document.getElementById('spread-overlay').classList.add('show');
+}
+function closeSpread(){ document.getElementById('spread-overlay').classList.remove('show'); }
+function renderSpread(){
+  const p=planSpread(spreadDays), t=today();
+  const keepPause=document.getElementById('spread-pause');
+  const pauseChecked=keepPause?keepPause.checked:true;
+  const max=Math.max(1,...p.perDay.map(r=>r.existing+r.added));
+  const lbl=d=>d===t?'Today':d===addDays(t,1)?'Tomorrow':(x=>x.toLocaleDateString(undefined,{weekday:'short'})+' '+x.getDate())(parseLocalDate(d));
+  document.getElementById('spread-head').innerHTML=`Spread ${p.total} due review${p.total===1?'':'s'}<small>about ${Math.max(...p.perDay.map(r=>r.existing+r.added))} a day at most</small>`;
+  document.getElementById('spread-body').innerHTML=`
+    <div style="font-weight:700;color:var(--navy)">Over how many days?</div>
+    <div class="sp-days">${SPREAD_CHOICES.map(k=>`<button class="${k===spreadDays?'on':''}" onclick="spreadDays=${k};renderSpread()">${k} days</button>`).join('')}</div>
+    ${p.perDay.map(r=>{ const tot=r.existing+r.added; return `<div class="sp-row"><span style="color:var(--muted)">${lbl(r.d)}</span>
+      <div class="sp-bar"><div class="ex" style="width:${r.existing/max*100}%"></div><div class="mv" style="width:${r.added/max*100}%"></div></div>
+      <strong style="text-align:right;color:var(--navy)">${tot}</strong></div>`; }).join('')}
+    <div style="font-size:11.5px;color:var(--muted);margin:4px 0 10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--blue)"></span> from the backlog &nbsp; <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#94a3b8"></span> already scheduled that day</div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer;margin-bottom:8px">
+      <input type="checkbox" id="spread-pause" ${pauseChecked?'checked':''} style="margin-top:3px">
+      <span><strong>Pause new cards</strong> until this is cleared (${lbl(addDays(t,spreadDays-1))}). New cards add reviews in the coming days, which is how backlogs grow.</span></label>
+    <div style="font-size:12px;color:var(--muted);line-height:1.45">Cards you're most likely to still remember come first; ones you've probably forgotten come last. Moving a card later doesn't confuse the scheduler, which uses the real time since your last review. Cards are never moved past the review window before an exam date you've set.</div>`;
+}
+let spreadUndo=null;
+function applySpread(){
+  const p=planSpread(spreadDays), t=today();
+  const pause=document.getElementById('spread-pause').checked;
+  spreadUndo={due:{}, pause:DB.settings.newPausedUntil||null};
+  let moved=0;
+  p.moves.forEach(({c,nd})=>{
+    if(nd===t) return;                       // today's share keeps its original (overdue) date
+    spreadUndo.due[c.id]=c.dueDate; c.dueDate=nd; moved++;
+  });
+  if(pause) DB.settings.newPausedUntil=addDays(t,spreadDays-1);
+  invalidatePriorityCache();
+  saveDB();
+  closeSpread();
+  renderDashboard();
+  toastWithUndo(`Moved ${moved} review${moved===1?'':'s'} across ${spreadDays} days — ${p.total-moved} left for today`,'undoSpread');
+}
+function undoSpread(){
+  if(!spreadUndo) return;
+  DB.cards.forEach(c=>{ if(spreadUndo.due[c.id]!==undefined) c.dueDate=spreadUndo.due[c.id]; });
+  if(spreadUndo.pause) DB.settings.newPausedUntil=spreadUndo.pause; else delete DB.settings.newPausedUntil;
+  spreadUndo=null;
+  invalidatePriorityCache();
+  saveDB(); renderDashboard(); toast('Spread undone');
+}
+function resumeNewCards(){
+  delete DB.settings.newPausedUntil; saveDB(); renderDashboard(); toast('New cards are back on');
+}
+function snoozeBacklogNudge(){ DB.settings.backlogNudgeSnooze=today(); saveDB(); renderBacklogNudge(); }
+function renderBacklogNudge(){
+  const el=document.getElementById('backlog-nudge'); if(!el) return;
+  const t=today(), n=backlogCards().length;
+  if(DB.settings.newPausedUntil && DB.settings.newPausedUntil<t){ delete DB.settings.newPausedUntil; saveDB(); }
+  if(n>BACKLOG_THRESHOLD && DB.settings.backlogNudgeSnooze!==t){
+    el.innerHTML=`<span style="font-size:13px;color:#1e3a8a"><strong>📚 ${n} reviews are due.</strong> That's a lot for one day. Spread them over the next few days?</span>
+      <button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="openSpread()">Spread them out</button>
+      <button class="btn-secondary" style="padding:6px 12px;font-size:12px" onclick="snoozeBacklogNudge()">Not today</button>`;
+    el.style.display='flex';
+  } else if(newCardsPaused()){
+    const u=DB.settings.newPausedUntil;
+    el.innerHTML=`<span style="font-size:13px;color:#1e3a8a">⏸ <strong>New cards paused</strong> through ${parseLocalDate(u).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} while you clear the backlog.</span>
+      <button class="btn-secondary" style="padding:6px 12px;font-size:12px" onclick="resumeNewCards()">Resume now</button>`;
+    el.style.display='flex';
+  } else el.style.display='none';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && document.getElementById('spread-overlay').classList.contains('show')){ e.preventDefault(); closeSpread(); }
+});
+
 function renderTrends(){
   renderRetention();
   const t=today();
@@ -9232,7 +9391,7 @@ function renderTrends(){
     // reviews: on Today count everything due-or-overdue; future days count that exact day
     const rev=DB.cards.filter(c=>!c.suspended&&(c.totalReviews||0)>0&&(i===0?c.dueDate<=d:c.dueDate===d)).length;
     reviewsDue.push(rev);
-    const room = i===0 ? Math.max(0,newPerDay-introducedToday) : newPerDay;
+    const room = newCardsPaused(d) ? 0 : i===0 ? Math.max(0,newPerDay-introducedToday) : newPerDay;
     const plan = Math.max(0,Math.min(room,newPool));
     newPlanned.push(plan);
     newPool=Math.max(0,newPool-plan);
@@ -14765,6 +14924,9 @@ function renderSyncPanel(){
 // see one short pop-up listing everything newer than the last version they
 // opened — several skipped versions are combined into one pop-up.
 const CHANGELOG=[
+  {v:'6.3', items:[
+    '📚 <strong>Spread a backlog:</strong> with 200+ reviews due, the dashboard offers to spread them over the next few days (or anytime from Settings → Study Preferences). Option to pause new cards until it\'s cleared.'
+  ]},
   {v:'6.2', items:[
     '🌱 <strong>Streak seeds:</strong> every 7 days in a row earns a seed (hold up to 3). A missed day uses one automatically and your streak survives. Covered days don\'t add to the count.'
   ]},
