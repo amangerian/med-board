@@ -702,7 +702,7 @@ body[data-specialty="Rheum"] #row-specialty-select{display:none!important}
     <div class="nav-item" onclick="navigate('settings')"><span class="nav-icon">⚙️</span><span>Settings</span></div>
   </nav>
   <div id="sidebar-footer">
-    <div id="app-version" style="color:rgba(255,255,255,.4);font-size:11px;cursor:pointer" title="Study timer (Settings → Study timer) and a What's-new pop-up after each update" onclick="showWhatsNew()">v5.8 · last updated 2026-11-23</div>
+    <div id="app-version" style="color:rgba(255,255,255,.4);font-size:11px;cursor:pointer" title="What's new in this version" onclick="showWhatsNew()">v6.2 · last updated 2026-12-12</div>
   </div>
 </div>
 
@@ -2065,10 +2065,11 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
     <h2>🔥 Streak &amp; Aviary</h2>
     <p>Every 7 study-days reveals a bird &mdash; and an unbroken run earns something else entirely</p>
   </div>
-  <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="stat-grid">
     <div class="stat-card"><div class="label">Current Streak</div><div class="value" id="streak-current">0</div><div class="sub">days in a row</div></div>
     <div class="stat-card"><div class="label">Longest Streak</div><div class="value" id="streak-longest">0</div><div class="sub">personal best</div></div>
     <div class="stat-card"><div class="label">Birds Earned</div><div class="value" id="streak-birds">0</div><div class="sub">in your aviary</div></div>
+    <div class="stat-card" title="Each seed covers one missed day automatically"><div class="label">Seeds 🌱</div><div class="value" id="streak-seeds">0</div><div class="sub" id="streak-seeds-sub">covers a missed day</div></div>
   </div>
   <div class="panel" style="margin-top:16px">
     <div style="font-weight:700;color:var(--navy);margin-bottom:6px">Your streak</div>
@@ -2381,7 +2382,7 @@ A: [answer]. Citation: Harrison's Principles of Internal Medicine, 21e, Ch. 245.
 // ═══════════════════════════════════════════════════════════
 // Bump this on every release. The sidebar renders from it, and it re-checks
 // for an optional sw.js after an update. The other copy lives in sw.js (CACHE).
-const APP_VERSION='6.1';
+const APP_VERSION='6.2';
 const APP_UPDATED='2026-12-11';   // shown in the sidebar so users can see which build they have
 
 const ABIM_CATEGORIES = [
@@ -3213,6 +3214,10 @@ function normalizeDB(){
   if(DB.settings.newCardMix!=='weighted' && DB.settings.newCardMix!=='even') DB.settings.newCardMix='weighted';
   DB.dailyLog=DB.dailyLog||{};
   DB.streak=DB.streak||{current:0,longest:0,lastDate:null};
+  // v6.2 seeds: a save from before seeds existed is credited for the live run
+  // it already has — one seed per full 7 days, up to the cap.
+  if(DB.streak.seeds==null) DB.streak.seeds=Math.min(SEED_CAP, Math.floor(currentStreak()/SEED_EVERY));
+  DB.streak.covered=DB.streak.covered||[];
   DB.aviary=DB.aviary||{revealed:0,current:0,earned:[],lastDate:null};
   // `completed` counts every week ever finished. Older saves de-duplicated the
   // earned list, so seed it from that list's length — the best record we have.
@@ -3307,13 +3312,41 @@ function undoDelete(){
   if(document.getElementById('page-dashboard').classList.contains('active')) renderDashboard();
   toast('Restored '+n+' card'+(n===1?'':'s'));
 }
-// Displayed streak: 0 when the chain is actually broken (last study day is
-// before yesterday). DB.streak.current only updates on review, so it goes
-// stale — never trust it directly for display.
+// ── Streak seeds (v6.2) ──────────────────────────────────────────────────
+// Every 7 study days in a row earns a 🌱 seed (bank holds at most 3). A missed
+// day is covered by a seed automatically, so the run survives. A covered day
+// does NOT add to the streak — the count (and the milestone legends keyed to
+// it) only ever counts real study days.
+// Seeds are spent lazily, on the next study day: until then the streak simply
+// reads as alive while the gap is coverable. That keeps the outcome the same
+// whether or not the app happened to be opened during the gap. A gap longer
+// than the bank ends the run; seeds already banked are kept for the next one.
+const SEED_EVERY=7, SEED_CAP=3;
+function daysBetween(a,b){ return Math.round((parseLocalDate(b)-parseLocalDate(a))/86400000); }
+// Whole days missed since the last study day (today isn't missed yet).
+function streakGap(){
+  const l=DB.streak&&DB.streak.lastDate;
+  return l ? Math.max(0, daysBetween(l, today())-1) : 0;
+}
+function streakAlive(){
+  const s=DB.streak; if(!s||!s.lastDate||!(s.current>0)) return false;
+  return streakGap()<=(s.seeds||0);
+}
+// Seeds still in the bank once any pending missed days are paid for.
+function seedsAvailable(){
+  const h=DB.streak.seeds||0;
+  return streakAlive() ? h-streakGap() : h;
+}
+// Displayed streak: 0 when the chain is actually broken (more missed days than
+// seeds). DB.streak.current only updates on review, so it goes stale — never
+// trust it directly for display.
 function currentStreak(){
-  const t=today(), l=DB.streak.lastDate;
-  if(!l) return 0;
-  return (l===t||l===addDays(t,-1))?(DB.streak.current||0):0;
+  return streakAlive() ? (DB.streak.current||0) : 0;
+}
+// " · 🌱2" next to the flames.
+function seedBadge(){
+  const n=seedsAvailable();
+  return `<span title="Streak seeds: each covers one missed day (earn one every ${SEED_EVERY} days in a row, hold up to ${SEED_CAP})" style="white-space:nowrap;font-size:.8em;color:#3f7a3a;font-weight:700"> · 🌱${n}</span>`;
 }
 function subjectBadge(s){return `<span class="subject-badge badge-${String(s||'IM').toLowerCase()}">${s==='IM'?'IM':s==='Psych'?'Psych':s==='Rheum'?'Rheum':'Both'}</span>`;}
 function stripHtml(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent||d.innerText||'';}
@@ -3956,15 +3989,31 @@ function calcNextInterval(card, grade){
 }
 
 function updateStreak(){
-  const t=today(), last=DB.streak.lastDate;
+  const s=DB.streak, t=today(), last=s.lastDate;
   if(last===t) return;
-  if(last===addDays(t,-1)||!last){
-    DB.streak.current=(DB.streak.current||0)+1;
-    DB.streak.longest=Math.max(DB.streak.longest||0,DB.streak.current);
-  } else if(last!==t){
-    DB.streak.current=1;
+  const msgs=[];
+  if(last && streakAlive()){
+    const gap=streakGap();
+    if(gap>0){
+      // Pay for the missed days now, and remember which days were covered.
+      s.seeds=(s.seeds||0)-gap;
+      s.covered=s.covered||[];
+      for(let i=1;i<=gap;i++) s.covered.push(addDays(last,i));
+      if(s.covered.length>30) s.covered.splice(0,s.covered.length-30);
+      msgs.push(gap===1?'🌱 A seed covered the day you missed — streak safe':`🌱 ${gap} seeds covered the days you missed — streak safe`);
+    }
+    s.current=(s.current||0)+1;
+  } else {
+    s.current=1;
   }
-  DB.streak.lastDate=t;
+  s.longest=Math.max(s.longest||0,s.current);
+  if(s.current%SEED_EVERY===0 && (s.seeds||0)<SEED_CAP){
+    s.seeds=(s.seeds||0)+1;
+    msgs.push(`🌱 ${s.current} days in a row — you earned a seed (${s.seeds}/${SEED_CAP})`);
+  }
+  s.lastDate=t;
+  // Let the review's own toast/aviary toast land first.
+  msgs.forEach((m,i)=>setTimeout(()=>toast(m),900+i*2800));
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -6026,7 +6075,7 @@ function renderDashboard(){
   document.getElementById('stat-retention').textContent=totR>0?Math.round(totC/totR*100)+'%':'—';
   // one visible flame per streak day — the stat card wraps, so show them all
   const st=currentStreak();
-  document.getElementById('stat-streak').innerHTML = st>0 ? renderFlames(st) : '0 🔥';
+  document.getElementById('stat-streak').innerHTML = (st>0 ? renderFlames(st) : '0 🔥') + (st>0||seedsAvailable()>0 ? seedBadge() : '');
   document.getElementById('stat-streak-days').textContent = st;
   renderDashboardBirds();
 
@@ -11334,6 +11383,19 @@ function milestoneHint(){
   return '';
 }
 
+// Seeds card on the Streak page: bank, what's pending, and when the next one comes.
+function renderSeedStat(st){
+  const s=DB.streak, have=seedsAvailable(), gap=streakAlive()?streakGap():0;
+  document.getElementById('streak-seeds').textContent=have+' / '+SEED_CAP;
+  let sub;
+  if(gap>0) sub=`${gap===1?'1 seed is':gap+' seeds are'} holding your streak — study today`;
+  else if(have>=SEED_CAP) sub='bank full · each covers a missed day';
+  else if(st>0){ const left=SEED_EVERY-(st%SEED_EVERY); sub=`next seed in ${left} study day${left===1?'':'s'}`; }
+  else sub=`study ${SEED_EVERY} days in a row to earn one`;
+  const cov=(s.covered||[]); const lastCov=cov[cov.length-1];
+  if(lastCov && !gap) sub+=` · last used ${parseLocalDate(lastCov).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
+  document.getElementById('streak-seeds-sub').textContent=sub;
+}
 function renderStreak(){
   renderLegends();
   const st=currentStreak(), lg=DB.streak.longest||0;
@@ -11341,7 +11403,8 @@ function renderStreak(){
   document.getElementById('streak-current').textContent=st;
   document.getElementById('streak-longest').textContent=lg;
   document.getElementById('streak-birds').textContent=(av.earned||[]).length;
-  document.getElementById('streak-flames').innerHTML=renderFlames(st);
+  document.getElementById('streak-flames').innerHTML=renderFlames(st)+seedBadge();
+  renderSeedStat(st);
   const curId=currentCreatureId();
   document.getElementById('streak-bird-name').innerHTML=birdNameRevealHtml(creatureById(curId).name, av.revealed||0);
   document.getElementById('streak-reveal-count').textContent=av.revealed||0;
@@ -13524,7 +13587,8 @@ const TUTORIAL_STEPS=[
     <p>Set your exam dates and get a weighted <strong>readiness %</strong> per exam, a pacing check (are you learning new cards fast enough to finish in time?), and a list of <strong>tested topics you have no card for</strong> — pulled from objectives you actually missed on the ITE and MKSAP.</p>`},
   {icon:'🔥',title:'Streak &amp; Aviary',body:`
     <p>Study every day to keep your streak. Each study day uncovers pieces of a mystery bird — <em>both its portrait and its name</em> reveal gradually over 7 days. Finish the week and the bird joins your aviary (and lives faintly on your dashboard, forever).</p>
-    <p style="margin-top:8px">Separately, an <strong>unbroken run</strong> of days earns a milestone bird at 10 days, then 20, then 30, and on. These are a different class of creature and nothing about one is shown before you've earned it — not its picture, not its name. Break the streak and you keep every one already earned, but the next still takes the full run: the 20-day bird only comes from 20 days in a row.</p>`},
+    <p style="margin-top:8px">Separately, an <strong>unbroken run</strong> of days earns a milestone bird at 10 days, then 20, then 30, and on. These are a different class of creature and nothing about one is shown before you've earned it — not its picture, not its name. Break the streak and you keep every one already earned, but the next still takes the full run: the 20-day bird only comes from 20 study days in one run.</p>
+    <p style="margin-top:8px"><strong>🌱 Seeds:</strong> every 7 days in a row earns a seed (you can hold 3). Miss a day and a seed covers it automatically, so the streak survives. A covered day doesn't add to your count, so milestones still take real study days. Miss more days than you have seeds and the streak resets, but your seeds stay banked.</p>`},
   {icon:'📲',title:'Install it as an app',body:()=>{
     // Highlight whichever platform they're actually on; keep the rest listed so
     // one person can walk a colleague through it on a different device.
@@ -14109,7 +14173,9 @@ const MB_RULES={
   streak:(b,l,r)=>{
     if(mbEq(l,r)||!mbIsObj(l)) return r; if(!mbIsObj(r)) return l;
     const a=l.lastDate||'', c=r.lastDate||'';
-    const w=a!==c?(a>c?l:r):((l.current||0)>=(r.current||0)?l:r);
+    // Same day and same run length: prefer the copy that still holds more seeds
+    // (one device may have spent a seed for a day the other actually studied).
+    const w=a!==c?(a>c?l:r):((l.current||0)!==(r.current||0)?((l.current||0)>(r.current||0)?l:r):((l.seeds||0)>=(r.seeds||0)?l:r));
     return Object.assign({},w,{longest:Math.max(l.longest||0,r.longest||0,w.longest||0)});
   },
   aviary:(b,l,r)=>{
@@ -14699,6 +14765,9 @@ function renderSyncPanel(){
 // see one short pop-up listing everything newer than the last version they
 // opened — several skipped versions are combined into one pop-up.
 const CHANGELOG=[
+  {v:'6.2', items:[
+    '🌱 <strong>Streak seeds:</strong> every 7 days in a row earns a seed (hold up to 3). A missed day uses one automatically and your streak survives. Covered days don\'t add to the count.'
+  ]},
   {v:'6.1', items:[
     '☁️ <strong>Cloud Sync (beta):</strong> sign in under Settings → Cloud Sync on each device to keep cards and progress in step between phone and computer. Pictures stay on each device.'
   ]},
